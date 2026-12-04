@@ -1,0 +1,22 @@
+{
+  "operation": "generate_scene",
+  "providerProfileId": "codex-local",
+  "projection": "three_quarter",
+  "logicalSize": [
+    512,
+    288
+  ],
+  "brief": "BUSHWHACKER Art Sandbox 02. Orthogonal top-down three-quarter view, never isometric. ZERO Sievert perspective and scale, Darkwood damp ominous atmosphere, Graveyard Keeper organic forms, Eastward purposeful pixel detail. Isolated swamp in a prolonged conflict. Worn damp materials, muted olive, peat and weathered bark, readable silhouettes. No fixed color-count limit: prioritize coherent tonal groups, material identity and readability, no dithering or random micro-noise. Soft overcast light from upper left; no baked cast shadow, no text or border. Single cohesive swamp screen study, not a sprite sheet. No protagonist: this is a composition reference only.",
+  "composition": "Orthogonal map, traversable muddy path through a small clearing. A shallow pool at upper left, reeds along a ragged shore, dark conifers framing sides, one broadleaf tree behind the clearing, low shrubs and small debris. Keep central hero-sized area and route readable. Avoid square terrain patches.",
+  "lighting": "Overcast wet dusk. Dark peripheral foliage, readable midtone path, restrained localized illumination around the empty hero area. No blown highlights.",
+  "requiredElements": [
+    "wet mud and grass",
+    "shallow swamp pool",
+    "organic ground transitions",
+    "conifer and broadleaf trees",
+    "shrubs and reeds",
+    "small rotten log and debris"
+  ],
+  "variants": 1,
+  "language": "en"
+}

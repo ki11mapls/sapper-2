@@ -1,0 +1,15 @@
+{
+  "operation": "generate_texture",
+  "providerProfileId": "codex-local",
+  "materialBrief": "Orthogonal top-down swamp ground for BUSHWHACKER. Darkwood mood, Graveyard Keeper organic detail, Eastward deliberate pixel clusters. Seamless both axes, no large landmarks, no directional cast shadows. Muted coherent colors, no fixed color count, no dither/noise. 64px image covers one 32-world-unit tile; hero height is 46.5 world units. Wet peat soil, trampled mud, subtle shallow footprints and scattered grit. Dark moist recesses, readable midtone route. Fully opaque.",
+  "logicalSize": [
+    64,
+    64
+  ],
+  "repeatAxes": {
+    "x": true,
+    "y": true
+  },
+  "variants": 1,
+  "language": "en"
+}

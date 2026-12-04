@@ -1,0 +1,153 @@
+{
+  "jobs": [
+    {
+      "id": "job_97348fffd72c4fafb6e6c14687943a61",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "kind": "export",
+      "state": "succeeded",
+      "stage": "publish",
+      "attemptCount": 1,
+      "maxAttempts": 3,
+      "cancelRequested": false,
+      "nextRunAt": "2026-12-03T16:07:37.871Z",
+      "createdAt": "2026-12-03T16:07:37.871Z",
+      "updatedAt": "2026-12-03T16:07:38.4Z",
+      "finishedAt": "2026-12-03T16:07:38.4Z",
+      "error": null,
+      "result": {
+        "exportId": "exp_6d341e445a68483fba2a189fece0eebd",
+        "zipSha256": "16c331c9a5b9a4ef3e7b2366c89fbead3745af22ef91462809a4b5a52a94197a",
+        "bytes": 3054,
+        "entries": 1
+      },
+      "request": {
+        "selection": [
+          "rev_ab1666860d904137ac0c918254a50cb6"
+        ],
+        "profile": "godot-v1"
+      },
+      "parts": [],
+      "summary": {
+        "submissions": 0,
+        "cost": [],
+        "uncertainParts": 0
+      },
+      "actions": {
+        "canCancel": false,
+        "canRetry": false,
+        "retryMayCharge": false
+      }
+    },
+    {
+      "id": "job_0bfce94de35e4dee8baefc1f70060f7a",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "kind": "generation",
+      "state": "succeeded",
+      "stage": "publish",
+      "attemptCount": 4,
+      "maxAttempts": 6,
+      "cancelRequested": false,
+      "nextRunAt": "2026-12-03T16:06:28.138Z",
+      "createdAt": "2026-12-03T16:01:55.656Z",
+      "updatedAt": "2026-12-03T16:06:28.885Z",
+      "finishedAt": "2026-12-03T16:06:28.885Z",
+      "error": null,
+      "result": {
+        "assetId": "ast_961012e1a5764e4c95d6977142487d3e",
+        "revisionIds": [
+          "rev_ab1666860d904137ac0c918254a50cb6"
+        ],
+        "cost": [
+          {
+            "unit": "generations",
+            "amount": 1
+          }
+        ]
+      },
+      "request": {
+        "plan": {
+          "planVersion": 1,
+          "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+          "styleRevisionId": "sty_93ba28c53eef4da29423e3bde8238ebb",
+          "recipeRevisionId": "builtin-character-base-v1",
+          "providerProfileId": "simulated",
+          "prompt": {
+            "brief": "PIPELINE SMOKE TEST ONLY. Single military swamp sapper, strict overhead 90 degree top-down view, facing screen south, transparent background. No isometric or three-quarter view. This simulated placeholder is not approved production artwork.",
+            "compiled": "Create one full-body pixel art character sprite for a 48×48 game cell. Character brief: PIPELINE SMOKE TEST ONLY. Single military swamp sapper, strict overhead 90 degree top-down view, facing screen south, transparent background. No isometric or three-quarter view. This simulated placeholder is not approved production artwork. Follow the brief for the subject and its anatomy; do not add outfits, gear, or props that the brief does not call for. Draw a single front-facing (south) idle pose at rest, with a readable silhouette and clear ground contact at the feet or base. Center the whole subject with a small clear margin and keep every part in view. Use a transparent background and an opaque character silhouette. No floor, cast shadow, scene, labels, borders, or additional poses. Use crisp square pixels, no anti-aliasing or blur. 1px dark outline, light from the NW, high detail. Prefer these colors: near black, dark gray, brown, gray, yellow, red.",
+            "language": "en"
+          },
+          "sources": [],
+          "requiredCapabilities": [
+            "text_to_image",
+            "alpha_output"
+          ],
+          "parts": [
+            {
+              "partKey": "image:v1",
+              "unit": "image",
+              "label": "Variante 1"
+            }
+          ],
+          "limits": {
+            "maxSubmissions": 1,
+            "costCeiling": null,
+            "estimate": {
+              "kind": "known",
+              "amount": {
+                "amount": 1,
+                "unit": "generations"
+              },
+              "basis": {
+                "en": "1 simulated generation(s), 1 per image",
+                "pt-BR": "1 geração(ões) simulada(s), 1 por imagem"
+              }
+            }
+          },
+          "operation": "generate_asset",
+          "params": {
+            "family": "character",
+            "kind": "base",
+            "logicalSize": [
+              48,
+              48
+            ],
+            "transparent": true,
+            "variants": 1,
+            "backgroundKey": null
+          }
+        },
+        "planDigest": "f8d7d47e4d868da40bfc2e0f425e1077041e2bceea7491efd09ae9c79c48168b",
+        "targetAssetId": "ast_961012e1a5764e4c95d6977142487d3e"
+      },
+      "parts": [
+        {
+          "partKey": "image:v1",
+          "remoteState": "completed",
+          "remoteId": "sim_df9176c9",
+          "submitCount": 1,
+          "rawSaved": true,
+          "processed": true,
+          "cost": {
+            "amount": 1,
+            "unit": "generations"
+          }
+        }
+      ],
+      "summary": {
+        "submissions": 1,
+        "cost": [
+          {
+            "unit": "generations",
+            "amount": 1
+          }
+        ],
+        "uncertainParts": 0
+      },
+      "actions": {
+        "canCancel": false,
+        "canRetry": false,
+        "retryMayCharge": false
+      }
+    }
+  ]
+}

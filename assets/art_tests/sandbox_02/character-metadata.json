@@ -1,0 +1,112 @@
+{
+  "source": "original raw candidate 001, 1254x1254",
+  "world_height": 46.5,
+  "world_width": 33.0,
+  "status": "unapproved_resolution_experiment",
+  "variants": [
+    {
+      "size": 48,
+      "path": "res://assets/art_tests/sandbox_02/character_48.png",
+      "opaque_bbox_exclusive": [
+        13,
+        9,
+        35,
+        38
+      ],
+      "pivot": [
+        23.5,
+        38
+      ],
+      "scale_for_equal_body": 1.603448275862069,
+      "scale_xy_for_equal_body": [
+        1.5,
+        1.603448275862069
+      ],
+      "visible_world_size": [
+        33.0,
+        46.5
+      ],
+      "partial_alpha_pixels": 417,
+      "visible_rgb_colors": 372,
+      "sha256": "d84777b6cb3bcc13a8bf91026f2c86844ceebe6e15de8fdf001149eaf726e879"
+    },
+    {
+      "size": 64,
+      "path": "res://assets/art_tests/sandbox_02/character_64.png",
+      "opaque_bbox_exclusive": [
+        17,
+        11,
+        46,
+        51
+      ],
+      "pivot": [
+        31.5,
+        51
+      ],
+      "scale_for_equal_body": 1.1625,
+      "scale_xy_for_equal_body": [
+        1.1379310344827587,
+        1.1625
+      ],
+      "visible_world_size": [
+        33.0,
+        46.5
+      ],
+      "partial_alpha_pixels": 764,
+      "visible_rgb_colors": 646,
+      "sha256": "00417b551d623758e98b2835196e618bda35dde7a0ecdf39bc89a53ffbc666cb"
+    },
+    {
+      "size": 96,
+      "path": "res://assets/art_tests/sandbox_02/character_96.png",
+      "opaque_bbox_exclusive": [
+        26,
+        18,
+        68,
+        75
+      ],
+      "pivot": [
+        47.0,
+        75
+      ],
+      "scale_for_equal_body": 0.8157894736842105,
+      "scale_xy_for_equal_body": [
+        0.7857142857142857,
+        0.8157894736842105
+      ],
+      "visible_world_size": [
+        33.0,
+        46.5
+      ],
+      "partial_alpha_pixels": 1582,
+      "visible_rgb_colors": 1273,
+      "sha256": "e33d0bf9a4e4b8b94dff08552e89fcec95d2267debdb3b4114bbd62fb5d5b92b"
+    },
+    {
+      "size": 128,
+      "path": "res://assets/art_tests/sandbox_02/character_128.png",
+      "opaque_bbox_exclusive": [
+        33,
+        22,
+        92,
+        102
+      ],
+      "pivot": [
+        62.5,
+        102
+      ],
+      "scale_for_equal_body": 0.58125,
+      "scale_xy_for_equal_body": [
+        0.559322033898305,
+        0.58125
+      ],
+      "visible_world_size": [
+        33.0,
+        46.5
+      ],
+      "partial_alpha_pixels": 3120,
+      "visible_rgb_colors": 2270,
+      "sha256": "993dc689ef4a05bb76de3508916d9262b5d374564cffeb9f0cfb62476e0a719b"
+    }
+  ]
+}

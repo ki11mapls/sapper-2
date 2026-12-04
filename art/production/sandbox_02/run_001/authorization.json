@@ -1,0 +1,7 @@
+{
+  "scope": "eleven prepared environment assets",
+  "userInstruction": "генерируй",
+  "automaticApproval": false,
+  "idempotency": "fixed per asset; never change key on an ambiguous response",
+  "optionalCompositionSubmitted": false
+}

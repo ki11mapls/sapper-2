@@ -1,0 +1,99 @@
+{
+  "job": {
+    "id": "job_37a0bf64aa7f4795a02339f2e3744b24",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "kind": "generation",
+    "state": "queued",
+    "stage": "prepare",
+    "attemptCount": 0,
+    "maxAttempts": 3,
+    "cancelRequested": false,
+    "nextRunAt": "2026-12-04T05:07:22.241Z",
+    "createdAt": "2026-12-04T05:07:22.241Z",
+    "updatedAt": "2026-12-04T05:07:22.241Z",
+    "finishedAt": null,
+    "error": null,
+    "result": null,
+    "request": {
+      "plan": {
+        "planVersion": 1,
+        "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+        "styleRevisionId": "sty_a7ec0126bae64d1aa3595dc58dc6bb47",
+        "recipeRevisionId": "builtin-item-icon-v1",
+        "providerProfileId": "codex-local",
+        "prompt": {
+          "brief": "Create production pixel art SPRITES/TILES, not a game screenshot. Match the attached BUSHWHACKER concept-board style: chunky readable pixel clusters, selective dark outlines, simplified sturdy shapes, olive gear, ochre vegetation, cool gray-blue water, warm brown timber. Orthogonal top-down three-quarter view, never isometric. No photographic speckles, painterly shading or anti-aliasing. No fixed color budget. No captions, text, frame or interface. EXACT ATLAS: 2 columns x 1 rows, cells 128x128px, total 256x128px, zero margin and zero spacing. Cell content never crosses a cell boundary. Two separate organic terrain edge overlays on transparent cells: LEFT irregular fringe of ochre bog grass and peat; RIGHT muddy wet shore fringe with a few ochre reeds, leaving transparent space for gray-blue water. Broken irregular crescent contours, large pixel groups, no square patch. Entire edge inside cell. The atlas/grid requirement overrides generic single-item wording.",
+          "compiled": "Pixel art item sprite for a 256×128 game icon: Create production pixel art SPRITES/TILES, not a game screenshot. Match the attached BUSHWHACKER concept-board style: chunky readable pixel clusters, selective dark outlines, simplified sturdy shapes, olive gear, ochre vegetation, cool gray-blue water, warm brown timber. Orthogonal top-down three-quarter view, never isometric. No photographic speckles, painterly shading or anti-aliasing. No fixed color budget. No captions, text, frame or interface. EXACT ATLAS: 2 columns x 1 rows, cells 128x128px, total 256x128px, zero margin and zero spacing. Cell content never crosses a cell boundary. Two separate organic terrain edge overlays on transparent cells: LEFT irregular fringe of ochre bog grass and peat; RIGHT muddy wet shore fringe with a few ochre reeds, leaving transparent space for gray-blue water. Broken irregular crescent contours, large pixel groups, no square patch. Entire edge inside cell. The atlas/grid requirement overrides generic single-item wording.. Single isolated object, centered, no frame, no inventory slot, no decorative border, no text. Transparent background. True pixel art: crisp square pixels on a coarse grid, no anti-aliasing, no blur. Image 1: style (lighting, outline, finish) — Match visual language only. Ignore all text, borders, infographic layout and unrelated objects.. Image 2: style (lighting, outline, finish) — Match visual language only. Ignore all text, borders, infographic layout and unrelated objects.. 1px dark outline, light from the NW, high detail. Prefer these colors: near black, dark gray, brown, gray, yellow, red.",
+          "language": "en"
+        },
+        "sources": [
+          {
+            "ordinal": 0,
+            "uploadId": "upl_10fa1f1bf2f24dfd95f93a89738880b1",
+            "sha256": "3b376650ad8939ae653c4ec1e3a2d7d8ae863939305133287c6c258682c0c3e4",
+            "role": "style"
+          },
+          {
+            "ordinal": 1,
+            "uploadId": "upl_0e8f0acbf3704a4e9104a6a7194d9d70",
+            "sha256": "7a5cce538039abba5786f671a2d794d3f3d825d96a943c1c1f7e3b50e5c36ff6",
+            "role": "style"
+          }
+        ],
+        "requiredCapabilities": [
+          "text_to_image",
+          "alpha_output",
+          "image_references"
+        ],
+        "parts": [
+          {
+            "partKey": "image:v1",
+            "unit": "image",
+            "label": "Variante 1"
+          }
+        ],
+        "limits": {
+          "maxSubmissions": 1,
+          "costCeiling": null,
+          "estimate": {
+            "kind": "known",
+            "amount": {
+              "amount": 1,
+              "unit": "generations"
+            },
+            "basis": {
+              "en": "1 Codex turn(s) with one image each, taken from the plan's quota (with API-key login, billed to the API account)",
+              "pt-BR": "1 turno(s) do Codex com uma imagem cada, descontado(s) da cota do plano (com login por chave de API, cobrado na conta da API)"
+            }
+          }
+        },
+        "operation": "generate_asset",
+        "params": {
+          "family": "item",
+          "kind": "misc",
+          "logicalSize": [
+            256,
+            128
+          ],
+          "transparent": true,
+          "variants": 1,
+          "backgroundKey": null
+        }
+      },
+      "planDigest": "0d69557cc7b48eb0a3659047934346713ab63ecc721f307cd97d2803b398b887",
+      "targetAssetId": "ast_5f7e422fdcf24a7b9402077220476e34"
+    },
+    "parts": [],
+    "summary": {
+      "submissions": 0,
+      "cost": [],
+      "uncertainParts": 0
+    },
+    "actions": {
+      "canCancel": true,
+      "canRetry": false,
+      "retryMayCharge": false
+    }
+  },
+  "created": true
+}

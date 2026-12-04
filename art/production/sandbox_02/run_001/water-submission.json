@@ -1,0 +1,58 @@
+{
+  "request": {
+    "targetAssetId": "ast_4393d7106277419f827ab1f091d10983",
+    "planDigest": "7788432f0917c3527ac7c1f483f95146408f5d1bc22dad37fcfbf98fe92bb778",
+    "plan": {
+      "planVersion": 1,
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "operation": "generate_texture",
+      "styleRevisionId": "sty_a7ec0126bae64d1aa3595dc58dc6bb47",
+      "recipeRevisionId": "builtin-texture-material-v1",
+      "providerProfileId": "codex-local",
+      "prompt": {
+        "brief": "Orthogonal top-down swamp ground for BUSHWHACKER. Darkwood mood, Graveyard Keeper organic detail, Eastward deliberate pixel clusters. Seamless both axes, no large landmarks, no directional cast shadows. Muted coherent colors, no fixed color count, no dither/noise. 64px image covers one 32-world-unit tile; hero height is 46.5 world units. Shallow stagnant swamp water, muted green brown reflections, restrained tiny ripples and submerged silt. No shore or land edges. Fully opaque.",
+        "compiled": "Pixel art material texture for a game, seen from directly above, flat ground: Orthogonal top-down swamp ground for BUSHWHACKER. Darkwood mood, Graveyard Keeper organic detail, Eastward deliberate pixel clusters. Seamless both axes, no large landmarks, no directional cast shadows. Muted coherent colors, no fixed color count, no dither/noise. 64px image covers one 32-world-unit tile; hero height is 46.5 world units. Shallow stagnant swamp water, muted green brown reflections, restrained tiny ripples and submerged silt. No shore or land edges. Fully opaque.. The whole image is the material, filling the frame edge to edge: no isolated object, no frame, no border, no vignette, no text. Even, continuous pattern meant to tile in both directions: what leaves one edge continues on the opposite edge. Crisp square pixels on a 64×64 grid, coherent colors, no fixed color count; suggested tones: near black, dark gray, brown, gray, yellow, red. Soft even light from the top left, no cast shadow, no lighting gradient across the image.",
+        "language": "en"
+      },
+      "sources": [],
+      "requiredCapabilities": [
+        "text_to_image"
+      ],
+      "parts": [
+        {
+          "partKey": "image:material-1",
+          "unit": "image",
+          "label": "Candidata 1"
+        }
+      ],
+      "limits": {
+        "maxSubmissions": 1,
+        "costCeiling": null,
+        "estimate": {
+          "kind": "known",
+          "amount": {
+            "amount": 1,
+            "unit": "generations"
+          },
+          "basis": {
+            "pt-BR": "1 turno(s) do Codex com uma imagem cada, descontado(s) da cota do plano (com login por chave de API, cobrado na conta da API)",
+            "en": "1 Codex turn(s) with one image each, taken from the plan's quota (with API-key login, billed to the API account)"
+          }
+        }
+      },
+      "params": {
+        "materialBrief": "Orthogonal top-down swamp ground for BUSHWHACKER. Darkwood mood, Graveyard Keeper organic detail, Eastward deliberate pixel clusters. Seamless both axes, no large landmarks, no directional cast shadows. Muted coherent colors, no fixed color count, no dither/noise. 64px image covers one 32-world-unit tile; hero height is 46.5 world units. Shallow stagnant swamp water, muted green brown reflections, restrained tiny ripples and submerged silt. No shore or land edges. Fully opaque.",
+        "logicalSize": [
+          64,
+          64
+        ],
+        "repeatAxes": {
+          "x": true,
+          "y": true
+        },
+        "seamThreshold": 1.5
+      }
+    }
+  },
+  "kind": "generation"
+}

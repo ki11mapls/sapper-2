@@ -1,0 +1,675 @@
+{
+  "asset": {
+    "id": "ast_71ced8fa782f49649cda8e25782a8b95",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "family": "item",
+    "kind": "misc",
+    "name": "Modular03_sapper",
+    "approvedRevisionId": null,
+    "archivedAt": null,
+    "createdAt": "2026-12-04T05:07:21.683Z",
+    "updatedAt": "2026-12-04T05:25:07.321Z"
+  },
+  "revisions": [
+    {
+      "id": "rev_9ecd96fd41734ccb9580c6c578793600",
+      "assetId": "ast_71ced8fa782f49649cda8e25782a8b95",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "number": 2,
+      "status": "candidate",
+      "predecessorId": null,
+      "styleRevisionId": "sty_a7ec0126bae64d1aa3595dc58dc6bb47",
+      "payload": {
+        "itemKey": "modular03_sapper",
+        "representations": [
+          {
+            "role": "icon",
+            "state": "default",
+            "fileId": "image",
+            "rect": [
+              0,
+              0,
+              256,
+              512
+            ],
+            "sourceOffset": [
+              0,
+              0
+            ],
+            "logicalSize": [
+              256,
+              512
+            ],
+            "pivot": [
+              128,
+              256
+            ]
+          }
+        ]
+      },
+      "payloadDigest": "16fc2603bc30de625662121ce16a0649ab4a36e52bc47f5825cae34df9485dc8",
+      "origin": "generation",
+      "jobAttemptId": "att_0dc56a6f5cea49a29367615b4ae75f79",
+      "technicalReport": {
+        "partKey": "image:v1",
+        "resultIndex": 0,
+        "candidatesInPart": 1,
+        "remoteId": null,
+        "requestedSize": [
+          256,
+          512
+        ],
+        "receivedSize": [
+          887,
+          1774
+        ],
+        "sizeMatches": true,
+        "fittedToLogical": {
+          "sourceSize": [
+            135,
+            271
+          ],
+          "targetSize": [
+            256,
+            512
+          ],
+          "factor": 0.5,
+          "method": "nearest_upscale",
+          "lossless": true,
+          "fittedSize": [
+            198,
+            512
+          ],
+          "offset": [
+            29,
+            0
+          ],
+          "contentRect": [
+            18,
+            11,
+            99,
+            256
+          ],
+          "alphaBinarized": 9609,
+          "palette": {
+            "policy": "guided",
+            "visiblePixels": 30444,
+            "visibleColorsBefore": 4601,
+            "offPalettePixels": 30444,
+            "offPaletteColorCount": 4601,
+            "offPaletteColors": [
+              "#000007",
+              "#000101",
+              "#000205",
+              "#010304",
+              "#010508",
+              "#020305",
+              "#020408",
+              "#030406",
+              "#030606",
+              "#040303",
+              "#040406",
+              "#050505",
+              "#050506",
+              "#050605",
+              "#050606",
+              "#050706",
+              "#050808",
+              "#050a0a",
+              "#060506",
+              "#060605",
+              "#060607",
+              "#060707",
+              "#060708",
+              "#060709",
+              "#060807",
+              "#060809",
+              "#060a0b",
+              "#070607",
+              "#070609",
+              "#070705",
+              "#070707",
+              "#070708",
+              "#070807",
+              "#070808",
+              "#070809",
+              "#070908",
+              "#070a0c",
+              "#070b0a",
+              "#070b0f",
+              "#080608",
+              "#080705",
+              "#080706",
+              "#080707",
+              "#08070a",
+              "#080807",
+              "#080808",
+              "#080809",
+              "#08080a",
+              "#08080b",
+              "#080906",
+              "#080908",
+              "#080909",
+              "#08090a",
+              "#080a09",
+              "#080a0a",
+              "#080a0b",
+              "#080a0c",
+              "#080b08",
+              "#090706",
+              "#090708",
+              "#090806",
+              "#090807",
+              "#090808",
+              "#090809"
+            ],
+            "changedPixels": 0,
+            "usedIndices": []
+          }
+        },
+        "steps": [
+          {
+            "operation": "unzoom",
+            "detected": true,
+            "agreementOver": "image",
+            "cell": [
+              6.529,
+              6.529
+            ],
+            "grid": [
+              135,
+              271
+            ],
+            "offset": [
+              1.81,
+              0
+            ],
+            "agreement": 0.9798,
+            "tried": [
+              {
+                "cell": 7.33,
+                "agreement": 0.9783,
+                "coarse": true
+              },
+              {
+                "cell": 6.57,
+                "agreement": 0.9798
+              }
+            ]
+          },
+          {
+            "operation": "fit_logical",
+            "sourceSize": [
+              135,
+              271
+            ],
+            "targetSize": [
+              256,
+              512
+            ],
+            "factor": 0.5,
+            "method": "nearest_upscale",
+            "lossless": true,
+            "fittedSize": [
+              198,
+              512
+            ],
+            "offset": [
+              29,
+              0
+            ],
+            "contentRect": [
+              18,
+              11,
+              99,
+              256
+            ],
+            "alphaBinarized": 9609,
+            "palette": {
+              "policy": "guided",
+              "visiblePixels": 30444,
+              "visibleColorsBefore": 4601,
+              "offPalettePixels": 30444,
+              "offPaletteColorCount": 4601,
+              "offPaletteColors": [
+                "#000007",
+                "#000101",
+                "#000205",
+                "#010304",
+                "#010508",
+                "#020305",
+                "#020408",
+                "#030406",
+                "#030606",
+                "#040303",
+                "#040406",
+                "#050505",
+                "#050506",
+                "#050605",
+                "#050606",
+                "#050706",
+                "#050808",
+                "#050a0a",
+                "#060506",
+                "#060605",
+                "#060607",
+                "#060707",
+                "#060708",
+                "#060709",
+                "#060807",
+                "#060809",
+                "#060a0b",
+                "#070607",
+                "#070609",
+                "#070705",
+                "#070707",
+                "#070708",
+                "#070807",
+                "#070808",
+                "#070809",
+                "#070908",
+                "#070a0c",
+                "#070b0a",
+                "#070b0f",
+                "#080608",
+                "#080705",
+                "#080706",
+                "#080707",
+                "#08070a",
+                "#080807",
+                "#080808",
+                "#080809",
+                "#08080a",
+                "#08080b",
+                "#080906",
+                "#080908",
+                "#080909",
+                "#08090a",
+                "#080a09",
+                "#080a0a",
+                "#080a0b",
+                "#080a0c",
+                "#080b08",
+                "#090706",
+                "#090708",
+                "#090806",
+                "#090807",
+                "#090808",
+                "#090809"
+              ],
+              "changedPixels": 0,
+              "usedIndices": []
+            }
+          }
+        ],
+        "partialAlpha": true,
+        "warnings": [
+          {
+            "en": "Guided palette: 30444 of 30444 visible pixels are outside the project palette. Colors were kept.",
+            "pt-BR": "Paleta guiada: 30444 de 30444 pixels visíveis estão fora da paleta do projeto. As cores foram mantidas."
+          }
+        ]
+      },
+      "createdAt": "2026-12-04T05:25:07.321Z",
+      "files": [
+        {
+          "id": "fil_a1bc6ee9da204e1fa077732ae7ac7a4e",
+          "role": "normalized",
+          "idx": 0,
+          "fileKey": "image",
+          "sha256": "36276546fe75d70b515c8a8b41429280ee353bab6475a10b63329aa0b1f94730",
+          "mime": "image/png",
+          "bytes": 30620,
+          "metadata": {
+            "width": 256,
+            "height": 512,
+            "rgbaSha256": "cfc386c8f0dfc9d0fc8b1cf5fe85c45803f6c33b4d4d78d0efc72cf67288b1f7"
+          }
+        },
+        {
+          "id": "fil_454158e5631c41ae87c466c3ea044915",
+          "role": "raw",
+          "idx": 0,
+          "fileKey": "raw",
+          "sha256": "746df4b596adb1d18edd84719e30b87c2fdc708a8c7bafc3c4937a43c5845d88",
+          "mime": "image/png",
+          "bytes": 678695,
+          "metadata": {
+            "source": "provider_raw",
+            "index": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "rev_eabb6e44a6124e58b224b4314e0d423d",
+      "assetId": "ast_71ced8fa782f49649cda8e25782a8b95",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "number": 1,
+      "status": "candidate",
+      "predecessorId": null,
+      "styleRevisionId": "sty_a7ec0126bae64d1aa3595dc58dc6bb47",
+      "payload": {
+        "itemKey": "modular03_sapper",
+        "representations": [
+          {
+            "role": "icon",
+            "state": "default",
+            "fileId": "image",
+            "rect": [
+              0,
+              0,
+              256,
+              512
+            ],
+            "sourceOffset": [
+              0,
+              0
+            ],
+            "logicalSize": [
+              256,
+              512
+            ],
+            "pivot": [
+              128,
+              256
+            ]
+          }
+        ]
+      },
+      "payloadDigest": "16fc2603bc30de625662121ce16a0649ab4a36e52bc47f5825cae34df9485dc8",
+      "origin": "generation",
+      "jobAttemptId": "att_7513df2e23984a8087ac20ce9b5acf0c",
+      "technicalReport": {
+        "partKey": "image:v1",
+        "resultIndex": 0,
+        "candidatesInPart": 1,
+        "remoteId": null,
+        "requestedSize": [
+          256,
+          512
+        ],
+        "receivedSize": [
+          887,
+          1774
+        ],
+        "sizeMatches": true,
+        "fittedToLogical": {
+          "sourceSize": [
+            161,
+            322
+          ],
+          "targetSize": [
+            256,
+            512
+          ],
+          "factor": 1,
+          "method": "center",
+          "lossless": true,
+          "fittedSize": [
+            117,
+            308
+          ],
+          "offset": [
+            69,
+            102
+          ],
+          "contentRect": [
+            22,
+            11,
+            117,
+            308
+          ],
+          "alphaBinarized": 13811,
+          "palette": {
+            "policy": "guided",
+            "visiblePixels": 11949,
+            "visibleColorsBefore": 5583,
+            "offPalettePixels": 11949,
+            "offPaletteColorCount": 5583,
+            "offPaletteColors": [
+              "#05070a",
+              "#060a0c",
+              "#07090d",
+              "#070b0c",
+              "#080808",
+              "#08090b",
+              "#080a09",
+              "#080a0d",
+              "#09080a",
+              "#0a070b",
+              "#0a0a0a",
+              "#0a0a0b",
+              "#0a0b09",
+              "#0a0b0c",
+              "#0a0f0f",
+              "#0b0a09",
+              "#0b0a0b",
+              "#0b0b09",
+              "#0b0b0a",
+              "#0b0b0b",
+              "#0b0b0d",
+              "#0b0c0c",
+              "#0b0c0d",
+              "#0b0d0c",
+              "#0c0a0d",
+              "#0c0b07",
+              "#0c0b0a",
+              "#0c0b0b",
+              "#0c0b0c",
+              "#0c0b0d",
+              "#0c0c0b",
+              "#0c0c0c",
+              "#0c0d0c",
+              "#0c0e0d",
+              "#0c0e0f",
+              "#0c0f0f",
+              "#0c1112",
+              "#0d090b",
+              "#0d0b09",
+              "#0d0b0b",
+              "#0d0c0b",
+              "#0d0c0c",
+              "#0d0c0d",
+              "#0d0c0e",
+              "#0d0d0b",
+              "#0d0d0c",
+              "#0d0d0d",
+              "#0d0e0b",
+              "#0d0e0c",
+              "#0d100e",
+              "#0d100f",
+              "#0d1011",
+              "#0d1110",
+              "#0e0a0b",
+              "#0e0a0d",
+              "#0e0b0a",
+              "#0e0c09",
+              "#0e0c0a",
+              "#0e0c0b",
+              "#0e0c0c",
+              "#0e0c0d",
+              "#0e0d0a",
+              "#0e0d0b",
+              "#0e0d0c"
+            ],
+            "changedPixels": 0,
+            "usedIndices": []
+          }
+        },
+        "steps": [
+          {
+            "operation": "unzoom",
+            "detected": true,
+            "agreementOver": "image",
+            "cell": [
+              5.494,
+              5.494
+            ],
+            "grid": [
+              161,
+              322
+            ],
+            "offset": [
+              1.59,
+              0
+            ],
+            "agreement": 0.9806,
+            "tried": [
+              {
+                "cell": 5.51,
+                "agreement": 0.9806
+              }
+            ]
+          },
+          {
+            "operation": "fit_logical",
+            "sourceSize": [
+              161,
+              322
+            ],
+            "targetSize": [
+              256,
+              512
+            ],
+            "factor": 1,
+            "method": "center",
+            "lossless": true,
+            "fittedSize": [
+              117,
+              308
+            ],
+            "offset": [
+              69,
+              102
+            ],
+            "contentRect": [
+              22,
+              11,
+              117,
+              308
+            ],
+            "alphaBinarized": 13811,
+            "palette": {
+              "policy": "guided",
+              "visiblePixels": 11949,
+              "visibleColorsBefore": 5583,
+              "offPalettePixels": 11949,
+              "offPaletteColorCount": 5583,
+              "offPaletteColors": [
+                "#05070a",
+                "#060a0c",
+                "#07090d",
+                "#070b0c",
+                "#080808",
+                "#08090b",
+                "#080a09",
+                "#080a0d",
+                "#09080a",
+                "#0a070b",
+                "#0a0a0a",
+                "#0a0a0b",
+                "#0a0b09",
+                "#0a0b0c",
+                "#0a0f0f",
+                "#0b0a09",
+                "#0b0a0b",
+                "#0b0b09",
+                "#0b0b0a",
+                "#0b0b0b",
+                "#0b0b0d",
+                "#0b0c0c",
+                "#0b0c0d",
+                "#0b0d0c",
+                "#0c0a0d",
+                "#0c0b07",
+                "#0c0b0a",
+                "#0c0b0b",
+                "#0c0b0c",
+                "#0c0b0d",
+                "#0c0c0b",
+                "#0c0c0c",
+                "#0c0d0c",
+                "#0c0e0d",
+                "#0c0e0f",
+                "#0c0f0f",
+                "#0c1112",
+                "#0d090b",
+                "#0d0b09",
+                "#0d0b0b",
+                "#0d0c0b",
+                "#0d0c0c",
+                "#0d0c0d",
+                "#0d0c0e",
+                "#0d0d0b",
+                "#0d0d0c",
+                "#0d0d0d",
+                "#0d0e0b",
+                "#0d0e0c",
+                "#0d100e",
+                "#0d100f",
+                "#0d1011",
+                "#0d1110",
+                "#0e0a0b",
+                "#0e0a0d",
+                "#0e0b0a",
+                "#0e0c09",
+                "#0e0c0a",
+                "#0e0c0b",
+                "#0e0c0c",
+                "#0e0c0d",
+                "#0e0d0a",
+                "#0e0d0b",
+                "#0e0d0c"
+              ],
+              "changedPixels": 0,
+              "usedIndices": []
+            }
+          }
+        ],
+        "partialAlpha": true,
+        "warnings": [
+          {
+            "en": "The object takes 117×308 of 256×512: the model drew with fewer cells than the requested size",
+            "pt-BR": "O objeto ocupa 117×308 de 256×512: o modelo desenhou com menos células que o tamanho pedido"
+          },
+          {
+            "en": "Guided palette: 11949 of 11949 visible pixels are outside the project palette. Colors were kept.",
+            "pt-BR": "Paleta guiada: 11949 de 11949 pixels visíveis estão fora da paleta do projeto. As cores foram mantidas."
+          }
+        ]
+      },
+      "createdAt": "2026-12-04T05:09:08.02Z",
+      "files": [
+        {
+          "id": "fil_7f2b2f35c8364112bb79417921c59c6f",
+          "role": "normalized",
+          "idx": 0,
+          "fileKey": "image",
+          "sha256": "f01528a9684d920fcf097145f9b7dde800766100eb4d1aca30e8541dea16a0e9",
+          "mime": "image/png",
+          "bytes": 35087,
+          "metadata": {
+            "width": 256,
+            "height": 512,
+            "rgbaSha256": "d11b803fe1b86dd88bdb292d3b49987a6099b929e30ab08af34362da12b52652"
+          }
+        },
+        {
+          "id": "fil_1f1dbc5cddc64b24b55bba18781e8085",
+          "role": "raw",
+          "idx": 0,
+          "fileKey": "raw",
+          "sha256": "7183239f377156ff7da7360b770e312ba61eb6363826767100d12692c52f1128",
+          "mime": "image/png",
+          "bytes": 671592,
+          "metadata": {
+            "source": "provider_raw",
+            "index": 0
+          }
+        }
+      ]
+    }
+  ],
+  "lineage": {}
+}

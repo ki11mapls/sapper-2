@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art_tests/pixel_studio/simulated_sapper_48.png" id="ext_1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("ext_1")
+region = Rect2(0, 0, 48, 48)
+filter_clip = true
+
+[node name="S" type="Node2D"]
+texture_filter = 1
+metadata/revision_id = "rev_ab1666860d904137ac0c918254a50cb6"
+metadata/logical_size = Vector2i(48, 48)
+metadata/pivot = Vector2i(29, 42)
+metadata/direction = "S"
+metadata/state = "default"
+
+[node name="Art" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(-29, -42)
+texture = SubResource("AtlasTexture_1")

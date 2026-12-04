@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "pixel-studio": {
+      "commit": "cd5a9ca4e07669ab8090c396f50ce6d1d9761a95",
+      "computedHash": "ce5664040bd64cec56cc5b145373bedc394f6b786b492ea517ed5bd6221940d0",
+      "skillPath": "skills/pixel-studio/SKILL.md",
+      "source": "alanfrigo/pixel-studio",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -1,0 +1,10 @@
+{
+  "generation": {"dangerous":22,"benign":14,"sector_dangerous":8,"sector_benign":4,"sector_size":6},
+  "economy": {"initial":500,"clearance_reward":350,"corridor_reward":300,"benign_bonus":15,"failure_penalty":50,"service_cost":35},
+  "player": {"speed":100,"health":100,"damage":34,"modules":90},
+  "equipment": [
+    {"id":"pulse","name":"М-01 / ИМПУЛЬС","description":"Сумма всех активных аномалий в 3×3. Тип и координаты неизвестны.","price":0,"capacity":320,"cost":2,"cooldown":0.28},
+    {"id":"distance","name":"Д-02 / ДИСТАНЦИЯ","description":"Манхэттенское расстояние до ближайшей активной аномалии. Без направления.","price":200,"capacity":240,"cost":3,"cooldown":0.4},
+    {"id":"classify","name":"К-03 / СПЕКТР","description":"Число опасных и безопасных аномалий в 3×3 отдельно.","price":350,"capacity":240,"cost":6,"cooldown":0.6}
+  ]
+}

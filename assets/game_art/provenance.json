@@ -1,0 +1,191 @@
+{
+  "source": "assets/art_tests/modular_03/cells",
+  "integration": "main dugout and swamp scenes",
+  "files": [
+    {
+      "path": "assets/game_art/equipment_canister.png",
+      "source": "assets/art_tests/modular_03/cells/equipment_canister.png",
+      "sha256": "64dc1df15f313ead3d3675e0f6217a02928a32220562c229f37268ae956b64b3"
+    },
+    {
+      "path": "assets/game_art/equipment_detector.png",
+      "source": "assets/art_tests/modular_03/cells/equipment_detector.png",
+      "sha256": "d5e0e706e69ae17eddfcdf024f896eae647f63126d7694589d59bc88d36c3543"
+    },
+    {
+      "path": "assets/game_art/equipment_flag.png",
+      "source": "assets/art_tests/modular_03/cells/equipment_flag.png",
+      "sha256": "468e4b3eb578363082c88be5c192b19c2eced8052d0a6c2ec0404639c875fe0b"
+    },
+    {
+      "path": "assets/game_art/equipment_map.png",
+      "source": "assets/art_tests/modular_03/cells/equipment_map.png",
+      "sha256": "16f9c73d6726adb43b9648c0bd78f7229ef7970b36aa13ceaa9875f18b14f497"
+    },
+    {
+      "path": "assets/game_art/equipment_radio.png",
+      "source": "assets/art_tests/modular_03/cells/equipment_radio.png",
+      "sha256": "f35e58dee9fda75b43a9e5822a9ca14d6d8b23a185864e1e632a1d0f41569ecb"
+    },
+    {
+      "path": "assets/game_art/equipment_reel.png",
+      "source": "assets/art_tests/modular_03/cells/equipment_reel.png",
+      "sha256": "b35fad2a82848b38162ed9a23740ecbf1f3f0cb6d90981ddc885ad1601990627"
+    },
+    {
+      "path": "assets/game_art/furniture_bed.png",
+      "source": "assets/art_tests/modular_03/cells/furniture_bed.png",
+      "sha256": "a1fbdbd88e2ddad4584714ae2a269ea620342c6dfdade83c99732e0686fd5675"
+    },
+    {
+      "path": "assets/game_art/furniture_bench.png",
+      "source": "assets/art_tests/modular_03/cells/furniture_bench.png",
+      "sha256": "469204f2a7635bbf36fd4684cead97178d7c101d55bb7498f356b22595ffe2c2"
+    },
+    {
+      "path": "assets/game_art/furniture_cabinet.png",
+      "source": "assets/art_tests/modular_03/cells/furniture_cabinet.png",
+      "sha256": "826becd48b33993f02061c76e2ae0956e13dc6b24673a0f12c8ce5b0321df624"
+    },
+    {
+      "path": "assets/game_art/furniture_crates.png",
+      "source": "assets/art_tests/modular_03/cells/furniture_crates.png",
+      "sha256": "8ebf1858167cab268db4eeb2c84d6d60c1047686560e2330816d95eda1486c0a"
+    },
+    {
+      "path": "assets/game_art/furniture_lamp.png",
+      "source": "assets/art_tests/modular_03/cells/furniture_lamp.png",
+      "sha256": "c47e47093676d87ba933e09a21af6cb20410cd42b2dddf56a607e6d1895f9491"
+    },
+    {
+      "path": "assets/game_art/furniture_table.png",
+      "source": "assets/art_tests/modular_03/cells/furniture_table.png",
+      "sha256": "8e4f0e37e3cab9b3339acaeef85b9df9ae56e2a9f4bbefae648bd2c1ce509e1d"
+    },
+    {
+      "path": "assets/game_art/outside_log.png",
+      "source": "assets/art_tests/modular_03/cells/outside_log.png",
+      "sha256": "7273c345259032b50444af51b0074f70787ad48c2e418c84fc63feb957c0214a"
+    },
+    {
+      "path": "assets/game_art/outside_pipe.png",
+      "source": "assets/art_tests/modular_03/cells/outside_pipe.png",
+      "sha256": "cc66b0c32453db1124e5d183d10f74dbd579b8b25f4fbaac2215a4fa7f6da382"
+    },
+    {
+      "path": "assets/game_art/outside_stump.png",
+      "source": "assets/art_tests/modular_03/cells/outside_stump.png",
+      "sha256": "280fb70ddfc50cd6eefc07e40f37240dce390dd742ff362c9c4d20c69078f2e4"
+    },
+    {
+      "path": "assets/game_art/outside_tank.png",
+      "source": "assets/art_tests/modular_03/cells/outside_tank.png",
+      "sha256": "08354c2f176937bd9492bd13a8e349fd5e12d014bcc8a4df017f247f2db2d845"
+    },
+    {
+      "path": "assets/game_art/pump_pump.png",
+      "source": "assets/art_tests/modular_03/cells/pump_pump.png",
+      "sha256": "c4ee34e1cbb125ca56cc56ec57d51ee9b142f37d967f99ce0e0e2f9ca35f1983"
+    },
+    {
+      "path": "assets/game_art/sapper_E_idle.png",
+      "source": "assets/art_tests/modular_03/cells/sapper_E_idle.png",
+      "sha256": "a8cde87c1e84341b4fe85590c46a80bc4a73550a9181b656c2f0f1df4f11ed32"
+    },
+    {
+      "path": "assets/game_art/sapper_E_step.png",
+      "source": "assets/art_tests/modular_03/cells/sapper_E_step.png",
+      "sha256": "1374f2436a3565404157bc930a1d056757e39f13ea99986629e82417dd9523f6"
+    },
+    {
+      "path": "assets/game_art/sapper_N_idle.png",
+      "source": "assets/art_tests/modular_03/cells/sapper_N_idle.png",
+      "sha256": "3d0084a9e397814b6d3c4fe2c17f897a9e6d2163c1e020f159dfc907f8d50566"
+    },
+    {
+      "path": "assets/game_art/sapper_N_step.png",
+      "source": "assets/art_tests/modular_03/cells/sapper_N_step.png",
+      "sha256": "8f843fcf826ab04086f565f0b8bd4324ff3fe11ef70889c77dac96b31ca6a9d2"
+    },
+    {
+      "path": "assets/game_art/sapper_S_idle.png",
+      "source": "assets/art_tests/modular_03/cells/sapper_S_idle.png",
+      "sha256": "f7557469bf75cf0817064b2a35f145c4f37237e659cd553e0ca9eaf2ce72e519"
+    },
+    {
+      "path": "assets/game_art/sapper_S_step.png",
+      "source": "assets/art_tests/modular_03/cells/sapper_S_step.png",
+      "sha256": "a02cfb094d8f0882c01fc1b1bcd10fc0ed0b6cec5d31a863f8501e4f5db820c9"
+    },
+    {
+      "path": "assets/game_art/sapper_W_idle.png",
+      "source": "assets/art_tests/modular_03/cells/sapper_W_idle.png",
+      "sha256": "f3d45339b8d4feff7f7d4536b8f700c53f7211f5cbea9b31f7c05a0e48e40e47"
+    },
+    {
+      "path": "assets/game_art/sapper_W_step.png",
+      "source": "assets/art_tests/modular_03/cells/sapper_W_step.png",
+      "sha256": "6751dc2f9c8709f307bf7b9732e1f741b137fee07c49345de317450680c9edb2"
+    },
+    {
+      "path": "assets/game_art/terrain_floor.png",
+      "source": "assets/art_tests/modular_03/cells/terrain_floor.png",
+      "sha256": "e7392a3744ea49387debd9f0e11e789bc5f8cca84bda3d312ca3e33659c921ca"
+    },
+    {
+      "path": "assets/game_art/terrain_grass.png",
+      "source": "assets/art_tests/modular_03/cells/terrain_grass.png",
+      "sha256": "96d13f609e6f4c7c93c1128419b0958b387c01c390c2fd07b002ea81acdb0cce"
+    },
+    {
+      "path": "assets/game_art/terrain_mud.png",
+      "source": "assets/art_tests/modular_03/cells/terrain_mud.png",
+      "sha256": "7b21e5de80f6f3d9baa62ce193c6e8d69ea4b8fcdac6faa61306f36662c27ccb"
+    },
+    {
+      "path": "assets/game_art/terrain_path.png",
+      "source": "assets/art_tests/modular_03/cells/terrain_path.png",
+      "sha256": "f24358c22b4b7574f97aa2dc6254891cd225e1972e401ce58de1240da589d717"
+    },
+    {
+      "path": "assets/game_art/terrain_wall.png",
+      "source": "assets/art_tests/modular_03/cells/terrain_wall.png",
+      "sha256": "055a319bef7ee3edfcce296f6b706a44b3abdde9ec8e8cbf92389643681b9e21"
+    },
+    {
+      "path": "assets/game_art/terrain_water.png",
+      "source": "assets/art_tests/modular_03/cells/terrain_water.png",
+      "sha256": "d8b4374b6d0a97122569ecf69374010cc14e7247990e2e8aec20db1254c82d64"
+    },
+    {
+      "path": "assets/game_art/transitions_grass_edge.png",
+      "source": "assets/art_tests/modular_03/cells/transitions_grass_edge.png",
+      "sha256": "9fd12f3fb185afefab15064356b97deadaa662cdf7c1792819b1504a66442313"
+    },
+    {
+      "path": "assets/game_art/transitions_water_edge.png",
+      "source": "assets/art_tests/modular_03/cells/transitions_water_edge.png",
+      "sha256": "85b4e6ddf3c84eb41f0723a075e4871e6c9ef788bf4cb315e6b175311b340d0f"
+    },
+    {
+      "path": "assets/game_art/vegetation_broadleaf.png",
+      "source": "assets/art_tests/modular_03/cells/vegetation_broadleaf.png",
+      "sha256": "281d9b65faebd63df748e9bbb040d59364e248e88b1c89625e799fce3a01c604"
+    },
+    {
+      "path": "assets/game_art/vegetation_bush.png",
+      "source": "assets/art_tests/modular_03/cells/vegetation_bush.png",
+      "sha256": "c3caf55ab9350314000da9c8fa9be73dcac6fff38de654bb1a27adbc760a5694"
+    },
+    {
+      "path": "assets/game_art/vegetation_pine.png",
+      "source": "assets/art_tests/modular_03/cells/vegetation_pine.png",
+      "sha256": "9ab944c96af2dd5b3f4cb8f11bbd8eaf53be63f5b8fda5375d761b59d4f2c981"
+    },
+    {
+      "path": "assets/game_art/vegetation_reeds.png",
+      "source": "assets/art_tests/modular_03/cells/vegetation_reeds.png",
+      "sha256": "967a949845576574f10a8a0320814e90609c7e26e2c9d8d7f1e8e535bb8db62e"
+    }
+  ]
+}

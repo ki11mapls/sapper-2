@@ -1,0 +1,193 @@
+{
+  "asset": {
+    "id": "ast_961012e1a5764e4c95d6977142487d3e",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "family": "character",
+    "kind": "base",
+    "name": "SMOKE_TEST_ONLY_sapper_48",
+    "approvedRevisionId": "rev_ab1666860d904137ac0c918254a50cb6",
+    "archivedAt": null,
+    "createdAt": "2026-12-03T16:01:54.701Z",
+    "updatedAt": "2026-12-03T16:07:36.844Z"
+  },
+  "revision": {
+    "id": "rev_ab1666860d904137ac0c918254a50cb6",
+    "assetId": "ast_961012e1a5764e4c95d6977142487d3e",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "number": 1,
+    "status": "approved",
+    "predecessorId": null,
+    "styleRevisionId": "sty_93ba28c53eef4da29423e3bde8238ebb",
+    "payload": {
+      "logicalSize": [
+        48,
+        48
+      ],
+      "groundOrigin": [
+        29,
+        42
+      ],
+      "state": "default",
+      "predecessorRevisionId": null,
+      "subject": "character",
+      "views": [
+        {
+          "direction": "S",
+          "fileId": "image",
+          "rect": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "sourceOffset": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "payloadDigest": "c3b828ae8b7c58698a5937547c0dc068613abc85e0bb5a4f1ae8048463758e43",
+    "origin": "generation",
+    "jobAttemptId": "att_ba58726924ba4bcf8ed3d20dd7fa6ec6",
+    "technicalReport": {
+      "partKey": "image:v1",
+      "resultIndex": 0,
+      "candidatesInPart": 1,
+      "remoteId": "sim_df9176c9",
+      "requestedSize": [
+        48,
+        48
+      ],
+      "receivedSize": [
+        48,
+        48
+      ],
+      "sizeMatches": true,
+      "fittedToLogical": {
+        "sourceSize": [
+          48,
+          48
+        ],
+        "targetSize": [
+          48,
+          48
+        ],
+        "factor": 1,
+        "method": "identity",
+        "lossless": true,
+        "fittedSize": [
+          48,
+          48
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "contentRect": null,
+        "alphaBinarized": 0,
+        "groundOrigin": [
+          29,
+          42
+        ],
+        "palette": {
+          "policy": "guided",
+          "visiblePixels": 729,
+          "visibleColorsBefore": 3,
+          "offPalettePixels": 729,
+          "offPaletteColorCount": 3,
+          "offPaletteColors": [
+            "#1f2632",
+            "#a2a76f",
+            "#e8f2e2"
+          ],
+          "changedPixels": 0,
+          "usedIndices": []
+        }
+      },
+      "steps": [
+        {
+          "operation": "fit_logical",
+          "sourceSize": [
+            48,
+            48
+          ],
+          "targetSize": [
+            48,
+            48
+          ],
+          "factor": 1,
+          "method": "identity",
+          "lossless": true,
+          "fittedSize": [
+            48,
+            48
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "contentRect": null,
+          "alphaBinarized": 0,
+          "groundOrigin": [
+            29,
+            42
+          ],
+          "palette": {
+            "policy": "guided",
+            "visiblePixels": 729,
+            "visibleColorsBefore": 3,
+            "offPalettePixels": 729,
+            "offPaletteColorCount": 3,
+            "offPaletteColors": [
+              "#1f2632",
+              "#a2a76f",
+              "#e8f2e2"
+            ],
+            "changedPixels": 0,
+            "usedIndices": []
+          }
+        }
+      ],
+      "partialAlpha": false,
+      "warnings": [
+        {
+          "en": "Guided palette: 729 of 729 visible pixels are outside the project palette. Colors were kept.",
+          "pt-BR": "Paleta guiada: 729 de 729 pixels visíveis estão fora da paleta do projeto. As cores foram mantidas."
+        }
+      ]
+    },
+    "createdAt": "2026-12-03T16:06:28.883Z",
+    "files": [
+      {
+        "id": "fil_fae9a72b87a64afbb03d1173848f6a89",
+        "role": "raw",
+        "idx": 0,
+        "fileKey": "raw",
+        "sha256": "916681237a36a878db6d3e0b2a144af179c707f44a8d3edb9e4d07368ee663e6",
+        "mime": "image/png",
+        "bytes": 9332,
+        "metadata": {
+          "source": "provider_raw",
+          "remoteId": "sim_df9176c9",
+          "index": 0
+        }
+      },
+      {
+        "id": "fil_b55023f7c4014de883c5fad41443e4d6",
+        "role": "view",
+        "idx": 0,
+        "fileKey": "image",
+        "sha256": "ddd0508210127d4919bf229e142c89f48dcdbe9c025b360217ab7cbe35527a14",
+        "mime": "image/png",
+        "bytes": 242,
+        "metadata": {
+          "width": 48,
+          "height": 48,
+          "rgbaSha256": "63a8fbb214a774b44b61d04ad9268cd7d9164d27d9182e2f993860a3d0d5db01"
+        }
+      }
+    ]
+  },
+  "affectedDependents": []
+}

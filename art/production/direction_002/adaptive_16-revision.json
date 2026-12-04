@@ -1,0 +1,161 @@
+{
+  "revision": {
+    "id": "rev_f8a04832491b46bbb60c32efacdd7e6e",
+    "assetId": "ast_d30809b896d54a60810d1fd73e860ff6",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "number": 2,
+    "status": "candidate",
+    "predecessorId": "rev_dfcba03b4b904c5e88df8f8adaaf2316",
+    "styleRevisionId": "sty_93ba28c53eef4da29423e3bde8238ebb",
+    "payload": {
+      "logicalSize": [
+        48,
+        48
+      ],
+      "groundOrigin": [
+        24,
+        39
+      ],
+      "state": "default",
+      "predecessorRevisionId": null,
+      "subject": "character",
+      "views": [
+        {
+          "direction": "S",
+          "fileId": "image",
+          "rect": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "sourceOffset": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "payloadDigest": "c589d49c79774309138dc6e2a667662b41a8209754c0e5260f3ce6a6a88144c2",
+    "origin": "local_process",
+    "jobAttemptId": null,
+    "technicalReport": {
+      "operation": "apply_palette",
+      "cacheKey": "ab50c46fa1a465e7da53b20f40ba8747c1481ff433dfde41f5e00fcf002bda7c",
+      "jobId": "job_60ca476baad340b69b6601c709121b2c",
+      "replacedFile": "image",
+      "report": {
+        "visiblePixels": 407,
+        "visibleColorsBefore": 359,
+        "offPalettePixels": 399,
+        "offPaletteColorCount": 357,
+        "offPaletteColors": [
+          "#080808",
+          "#080908",
+          "#080909",
+          "#08090a",
+          "#090908",
+          "#090909",
+          "#090a0c",
+          "#0a0c0b",
+          "#0a0d0d",
+          "#0b0a09",
+          "#0b0a0b",
+          "#0b0b0b",
+          "#0b0c0b",
+          "#0b0c0c",
+          "#0c0c0b",
+          "#0c0c0c",
+          "#0c0d0c",
+          "#0c0d0d",
+          "#0c0e0e",
+          "#0d0d0b",
+          "#0d0d0c",
+          "#0d0e0d",
+          "#0d0e0e",
+          "#0d0e0f",
+          "#0d0f0e",
+          "#0e0e0e",
+          "#0e0f0e",
+          "#0f0f0e",
+          "#0f0f0f",
+          "#0f0f10",
+          "#0f100e",
+          "#0f1010",
+          "#0f1110",
+          "#10100d",
+          "#10110f",
+          "#101110",
+          "#101112",
+          "#101211",
+          "#111111",
+          "#111212",
+          "#111314",
+          "#121313",
+          "#131211",
+          "#131412",
+          "#131512",
+          "#141412",
+          "#151613",
+          "#171612",
+          "#191915",
+          "#1a1915",
+          "#1a1918",
+          "#1b1b16",
+          "#1b1d15",
+          "#1c1c16",
+          "#1d1a14",
+          "#1d1b14",
+          "#1d1b15",
+          "#1d1c16",
+          "#1d1f19",
+          "#1e1a1a",
+          "#1e1b16",
+          "#1e1e15",
+          "#1f1d18",
+          "#1f2019"
+        ],
+        "changedPixels": 399,
+        "usedIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "metric": "srgb8_squared",
+        "tieBreak": "lowest_index"
+      },
+      "warnings": []
+    },
+    "createdAt": "2026-12-03T16:25:18.075Z",
+    "files": [
+      {
+        "id": "fil_af377219c2c0447eb427d486b35ca15d",
+        "role": "processed",
+        "idx": 0,
+        "fileKey": "image",
+        "sha256": "7d8d72f70d5d94148a05f7703b54bb1ced451fd1075b45946aa9697ae3f98d68",
+        "mime": "image/png",
+        "bytes": 1329,
+        "metadata": {
+          "width": 48,
+          "height": 48,
+          "rgbaSha256": "0bfbaf5b30153a13617b5fa938ea212df285ebc8dc06a75d0af111d97699f170",
+          "producedBy": "apply_palette"
+        }
+      }
+    ]
+  }
+}

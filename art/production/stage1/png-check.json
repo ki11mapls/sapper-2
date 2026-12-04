@@ -1,0 +1,19 @@
+{
+  "size": [
+    48,
+    48
+  ],
+  "mode": "RGBA",
+  "alpha_values": [
+    0,
+    255
+  ],
+  "content_bbox": [
+    12,
+    9,
+    39,
+    42
+  ],
+  "visible_pixels": 729,
+  "visible_colors": 3
+}

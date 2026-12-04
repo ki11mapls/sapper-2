@@ -1,0 +1,28 @@
+{
+  "operation": "generate_asset",
+  "providerProfileId": "codex-local",
+  "language": "en",
+  "brief": "Create production pixel art SPRITES/TILES, not a game screenshot. Match the attached BUSHWHACKER concept-board style: chunky readable pixel clusters, selective dark outlines, simplified sturdy shapes, olive gear, ochre vegetation, cool gray-blue water, warm brown timber. Orthogonal top-down three-quarter view, never isometric. No photographic speckles, painterly shading or anti-aliasing. No fixed color budget. No captions, text, frame or interface. EXACT ATLAS: 2 columns x 2 rows, cells 256x256px, total 512x512px, zero margin and zero spacing. Cell content never crosses a cell boundary. Four isolated objects on transparent cells. Top-left: entire irregular dark green conifer, roots visible. Top-right: entire gnarled deciduous tree, muted ochre foliage, roots visible. Bottom-left: low olive shrub with chunky leaf groups. Bottom-right: ochre reed clump with cattails. Each plant stays fully inside its own cell with 10px transparent clearance; no scenery or ground shadow. The atlas/grid requirement overrides generic single-item wording.",
+  "references": [
+    {
+      "uploadId": "upl_10fa1f1bf2f24dfd95f93a89738880b1",
+      "role": "style",
+      "instruction": "Match visual language only. Ignore all text, borders, infographic layout and unrelated objects."
+    },
+    {
+      "uploadId": "upl_0e8f0acbf3704a4e9104a6a7194d9d70",
+      "role": "style",
+      "instruction": "Match visual language only. Ignore all text, borders, infographic layout and unrelated objects."
+    }
+  ],
+  "params": {
+    "family": "item",
+    "kind": "misc",
+    "logicalSize": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "variants": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "operation": "generate_asset",
+  "providerProfileId": "codex-local",
+  "language": "en",
+  "params": {
+    "transparent": true,
+    "logicalSize": [
+      48,
+      48
+    ],
+    "variants": 1,
+    "kind": "base",
+    "family": "character"
+  },
+  "brief": "One adult military sapper, neutral idle pose, facing screen south, for BUSHWHACKER: Professional Selection. STRICT orthographic bird's-eye camera directly overhead, optical axis 90 degrees to the ground (zero tilt). Hotline Miami camera reference only. See the TOP of the helmet, shoulders and compact torso; boots are foreshortened. South means ground-plane orientation, never an eye-level front portrait. No visible face, no upright paper-doll anatomy, no isometric or three-quarter projection.\nDark detailed military pixel art in an isolated swamp during a prolonged conflict. Worn olive helmet, muddy faded field uniform, compact weathered load-bearing vest, small pouches, gloves, wet scuffed boots. Arms relaxed with a readable silhouette; no held tool, rifle, insignia, flag or text. Equipment details must remain readable at native size, avoid random noisy pixels.\nNative logical canvas 48x48 pixels; provisional occupied footprint about 28-34 pixels, centered with at least 3 transparent pixels of clearance. One character, one pose only. Crisp square pixels, binary transparent background, opaque silhouette, nearest-neighbor aesthetic. No anti-aliasing, blur, gradient, floor, scenery, baked cast shadow, border or contact sheet. Restrained selective dark contour, dim diffuse overcast light with subtle NW highlights, worn fabric and damp metal.\nRecommended colors: #1A1A17 #2E3328 #4A5541 #7A6A53 #9C8F7A #C3B99F #8B3A36 #D46A4F. Additional muted colors allowed; warm accents sparingly. Preserve tonal separation from dark swamp terrain. The overhead camera instruction takes precedence over generic front-facing wording."
+}

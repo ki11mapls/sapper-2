@@ -1,0 +1,112 @@
+{
+  "job": {
+    "id": "job_403b61747c3445cda588ec707fc53dbf",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "kind": "generation",
+    "state": "succeeded",
+    "stage": "publish",
+    "attemptCount": 1,
+    "maxAttempts": 3,
+    "cancelRequested": false,
+    "nextRunAt": "2026-12-03T16:58:02.833Z",
+    "createdAt": "2026-12-03T16:58:02.833Z",
+    "updatedAt": "2026-12-03T17:09:04.831Z",
+    "finishedAt": "2026-12-03T17:09:04.831Z",
+    "error": null,
+    "result": {
+      "assetId": "ast_c59d6d620e7d4c9790feefde61c5e3e7",
+      "revisionIds": [
+        "rev_816df5ec83a84d4b8e40cdd994f7ec9f"
+      ],
+      "cost": [
+        {
+          "unit": "generations",
+          "amount": 1
+        }
+      ]
+    },
+    "request": {
+      "plan": {
+        "planVersion": 1,
+        "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+        "styleRevisionId": "sty_a7ec0126bae64d1aa3595dc58dc6bb47",
+        "recipeRevisionId": "builtin-map-object-image-v1",
+        "providerProfileId": "codex-local",
+        "prompt": {
+          "brief": "BUSHWHACKER Art Sandbox 02. Orthogonal top-down three-quarter view, never isometric. ZERO Sievert perspective and scale, Darkwood damp ominous atmosphere, Graveyard Keeper organic forms, Eastward purposeful pixel detail. Isolated swamp in a prolonged conflict. Worn damp materials, muted olive, peat and weathered bark, readable silhouettes. No fixed color-count limit: prioritize coherent tonal groups, material identity and readability, no dithering or random micro-noise. Soft overcast light from upper left; no baked cast shadow, no text or border. Canvas 320x384 pixels represents 160x192 world units at provisional density 2. Hero height 46.5 world units. One swamp alder or birch, gnarled damp trunk, irregular sparse leafy canopy and readable large foliage clusters; some thin dead branches. Occupied height about 155-180 world units. Entire tree on transparent background.",
+          "compiled": "A single pixel art map object for a game, three-quarter top-down view: BUSHWHACKER Art Sandbox 02. Orthogonal top-down three-quarter view, never isometric. ZERO Sievert perspective and scale, Darkwood damp ominous atmosphere, Graveyard Keeper organic forms, Eastward purposeful pixel detail. Isolated swamp in a prolonged conflict. Worn damp materials, muted olive, peat and weathered bark, readable silhouettes. No fixed color-count limit: prioritize coherent tonal groups, material identity and readability, no dithering or random micro-noise. Soft overcast light from upper left; no baked cast shadow, no text or border. Canvas 320x384 pixels represents 160x192 world units at provisional density 2. Hero height 46.5 world units. One swamp alder or birch, gnarled damp trunk, irregular sparse leafy canopy and readable large foliage clusters; some thin dead branches. Occupied height about 155-180 world units. Entire tree on transparent background.. Whole object visible and centered, standing on the bottom of the frame, nothing else. Transparent background. Crisp square pixels on a 320×384 grid, coherent colors, no fixed color count; suggested tones: near black, dark gray, brown, gray, yellow, red. Light from the top left.",
+          "language": "en"
+        },
+        "sources": [],
+        "requiredCapabilities": [
+          "text_to_image",
+          "alpha_output"
+        ],
+        "parts": [
+          {
+            "partKey": "image:object-1",
+            "unit": "image",
+            "label": "Prop · candidata 1"
+          }
+        ],
+        "limits": {
+          "maxSubmissions": 1,
+          "costCeiling": null,
+          "estimate": {
+            "kind": "known",
+            "amount": {
+              "amount": 1,
+              "unit": "generations"
+            },
+            "basis": {
+              "en": "1 Codex turn(s) with one image each, taken from the plan's quota (with API-key login, billed to the API account)",
+              "pt-BR": "1 turno(s) do Codex com uma imagem cada, descontado(s) da cota do plano (com login por chave de API, cobrado na conta da API)"
+            }
+          }
+        },
+        "operation": "generate_map_object",
+        "params": {
+          "logicalSize": [
+            320,
+            384
+          ],
+          "projection": "three_quarter",
+          "transparent": true,
+          "backgroundKey": null,
+          "variants": 1
+        }
+      },
+      "planDigest": "bcf727005ddce5d182825a2e3d710a9fb3b32b26c789c831f7375cf8da5c1692",
+      "targetAssetId": "ast_c59d6d620e7d4c9790feefde61c5e3e7"
+    },
+    "parts": [
+      {
+        "partKey": "image:object-1",
+        "remoteState": "completed",
+        "remoteId": null,
+        "submitCount": 1,
+        "rawSaved": true,
+        "processed": true,
+        "cost": {
+          "amount": 1,
+          "unit": "generations"
+        }
+      }
+    ],
+    "summary": {
+      "submissions": 1,
+      "cost": [
+        {
+          "unit": "generations",
+          "amount": 1
+        }
+      ],
+      "uncertainParts": 0
+    },
+    "actions": {
+      "canCancel": false,
+      "canRetry": false,
+      "retryMayCharge": false
+    }
+  }
+}

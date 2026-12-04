@@ -1,0 +1,57 @@
+{
+  "request": {
+    "targetAssetId": "ast_1c7db460fd1d4a688cb1f6331ccaaab9",
+    "planDigest": "1444eb92a5cf744f5dbcebf781c62d7b5a4454a20595becaa4addfac835bd2b3",
+    "plan": {
+      "planVersion": 1,
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "operation": "generate_map_object",
+      "styleRevisionId": "sty_a7ec0126bae64d1aa3595dc58dc6bb47",
+      "recipeRevisionId": "builtin-map-object-image-v1",
+      "providerProfileId": "codex-local",
+      "prompt": {
+        "brief": "BUSHWHACKER Art Sandbox 02. Orthogonal top-down three-quarter view, never isometric. ZERO Sievert perspective and scale, Darkwood damp ominous atmosphere, Graveyard Keeper organic forms, Eastward purposeful pixel detail. Isolated swamp in a prolonged conflict. Worn damp materials, muted olive, peat and weathered bark, readable silhouettes. No fixed color-count limit: prioritize coherent tonal groups, material identity and readability, no dithering or random micro-noise. Soft overcast light from upper left; no baked cast shadow, no text or border. Canvas 128x128 pixels represents 64x64 world units at provisional density 2. Hero height 46.5 world units. One irregular crescent muddy shoreline fringe, isolated on transparent background. Peat tongues, wet silt, small puddle pockets, moss and short rootlets. No geometric straight edge, no opaque water rectangle, not an autotile atlas.",
+        "compiled": "A single pixel art map object for a game, three-quarter top-down view: BUSHWHACKER Art Sandbox 02. Orthogonal top-down three-quarter view, never isometric. ZERO Sievert perspective and scale, Darkwood damp ominous atmosphere, Graveyard Keeper organic forms, Eastward purposeful pixel detail. Isolated swamp in a prolonged conflict. Worn damp materials, muted olive, peat and weathered bark, readable silhouettes. No fixed color-count limit: prioritize coherent tonal groups, material identity and readability, no dithering or random micro-noise. Soft overcast light from upper left; no baked cast shadow, no text or border. Canvas 128x128 pixels represents 64x64 world units at provisional density 2. Hero height 46.5 world units. One irregular crescent muddy shoreline fringe, isolated on transparent background. Peat tongues, wet silt, small puddle pockets, moss and short rootlets. No geometric straight edge, no opaque water rectangle, not an autotile atlas.. Whole object visible and centered, standing on the bottom of the frame, nothing else. Transparent background. Crisp square pixels on a 128×128 grid, coherent colors, no fixed color count; suggested tones: near black, dark gray, brown, gray, yellow, red. Light from the top left.",
+        "language": "en"
+      },
+      "sources": [],
+      "requiredCapabilities": [
+        "text_to_image",
+        "alpha_output"
+      ],
+      "parts": [
+        {
+          "partKey": "image:object-1",
+          "unit": "image",
+          "label": "Prop · candidata 1"
+        }
+      ],
+      "limits": {
+        "maxSubmissions": 1,
+        "costCeiling": null,
+        "estimate": {
+          "kind": "known",
+          "amount": {
+            "amount": 1,
+            "unit": "generations"
+          },
+          "basis": {
+            "pt-BR": "1 turno(s) do Codex com uma imagem cada, descontado(s) da cota do plano (com login por chave de API, cobrado na conta da API)",
+            "en": "1 Codex turn(s) with one image each, taken from the plan's quota (with API-key login, billed to the API account)"
+          }
+        }
+      },
+      "params": {
+        "logicalSize": [
+          128,
+          128
+        ],
+        "projection": "three_quarter",
+        "transparent": true,
+        "backgroundKey": null,
+        "variants": 1
+      }
+    }
+  },
+  "kind": "generation"
+}

@@ -1,0 +1,48 @@
+{
+  "job": {
+    "id": "job_66d81305ebfc4858adf595002a36948e",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "kind": "local_process",
+    "state": "queued",
+    "stage": "prepare",
+    "attemptCount": 0,
+    "maxAttempts": 3,
+    "cancelRequested": false,
+    "nextRunAt": "2026-12-03T16:40:59.682Z",
+    "createdAt": "2026-12-03T16:40:59.682Z",
+    "updatedAt": "2026-12-03T16:40:59.682Z",
+    "finishedAt": null,
+    "error": null,
+    "result": null,
+    "request": {
+      "operation": "make_thumbnail",
+      "inputs": [
+        {
+          "role": "source",
+          "ref": {
+            "kind": "revision",
+            "revisionId": "rev_dfcba03b4b904c5e88df8f8adaaf2316",
+            "fileKey": "raw"
+          },
+          "sha256": "3caddaf83bd5b9c1c47ee47f228e00f15ae5fd37e89e2e01f6a7847f8479fa18"
+        }
+      ],
+      "recipe": {
+        "maxSize": 48,
+        "version": 1
+      }
+    },
+    "parts": [],
+    "summary": {
+      "submissions": 0,
+      "cost": [],
+      "uncertainParts": 0
+    },
+    "actions": {
+      "canCancel": true,
+      "canRetry": false,
+      "retryMayCharge": false
+    }
+  },
+  "created": true
+}

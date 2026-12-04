@@ -1,0 +1,28 @@
+{
+  "operation": "generate_asset",
+  "providerProfileId": "codex-local",
+  "language": "en",
+  "brief": "Create production pixel art SPRITES/TILES, not a game screenshot. Match the attached BUSHWHACKER concept-board style: chunky readable pixel clusters, selective dark outlines, simplified sturdy shapes, olive gear, ochre vegetation, cool gray-blue water, warm brown timber. Orthogonal top-down three-quarter view, never isometric. No photographic speckles, painterly shading or anti-aliasing. No fixed color budget. No captions, text, frame or interface. EXACT ATLAS: 1 columns x 1 rows, cells 384x384px, total 384x384px, zero margin and zero spacing. Cell content never crosses a cell boundary. One isolated derelict low concrete pump-station building, three-quarter view on orthogonal ground. Shallow gray roof, stained muted violet-gray walls, dark doorway in lower-left part of front wall, two small windows, rusty exterior pipe on right. Fits within 384x384 transparent canvas with margin, footprint rectangular, NO isometric diamond. Match concept board pumping-station exterior. No trees, ground or background. The atlas/grid requirement overrides generic single-item wording.",
+  "references": [
+    {
+      "uploadId": "upl_10fa1f1bf2f24dfd95f93a89738880b1",
+      "role": "style",
+      "instruction": "Match visual language only. Ignore all text, borders, infographic layout and unrelated objects."
+    },
+    {
+      "uploadId": "upl_0e8f0acbf3704a4e9104a6a7194d9d70",
+      "role": "style",
+      "instruction": "Match visual language only. Ignore all text, borders, infographic layout and unrelated objects."
+    }
+  ],
+  "params": {
+    "family": "item",
+    "kind": "misc",
+    "logicalSize": [
+      384,
+      384
+    ],
+    "transparent": true,
+    "variants": 1
+  }
+}

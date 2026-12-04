@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+  "profile": "portable-v1",
+  "generator": {
+    "name": "pixel-studio",
+    "version": "0.1.0"
+  },
+  "files": [
+    {
+      "fileId": "smoke-test-only-sapper-48-r1-image",
+      "path": "characters/smoke-test-only-sapper-48-r1-image.png",
+      "bytes": 242,
+      "sha256": "ddd0508210127d4919bf229e142c89f48dcdbe9c025b360217ab7cbe35527a14",
+      "mime": "image/png",
+      "width": 48,
+      "height": 48
+    }
+  ],
+  "entries": [
+    {
+      "assetId": "ast_961012e1a5764e4c95d6977142487d3e",
+      "revisionId": "rev_ab1666860d904137ac0c918254a50cb6",
+      "family": "character",
+      "kind": "base",
+      "name": "SMOKE_TEST_ONLY_sapper_48",
+      "dependencies": [],
+      "payload": {
+        "logicalSize": [
+          48,
+          48
+        ],
+        "groundOrigin": [
+          29,
+          42
+        ],
+        "state": "default",
+        "predecessorRevisionId": null,
+        "subject": "character",
+        "views": [
+          {
+            "direction": "S",
+            "fileId": "smoke-test-only-sapper-48-r1-image",
+            "rect": [
+              0,
+              0,
+              48,
+              48
+            ],
+            "sourceOffset": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

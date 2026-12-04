@@ -1,0 +1,182 @@
+{
+  "status": "generated_candidates_not_approved",
+  "character_scale": 1.5,
+  "hero_visible_height_world": 46.5,
+  "provisional_environment_pixels_per_world_unit": 2,
+  "tile_world_units": 32,
+  "asset_resolution_not_approved": true,
+  "assets": [
+    {
+      "key": "mud",
+      "title": "Грязная земля",
+      "pixels": [
+        64,
+        64
+      ],
+      "world_units": [
+        32,
+        32
+      ],
+      "type": "surface",
+      "input": "mud-input.json",
+      "planned_images": 1
+    },
+    {
+      "key": "grass",
+      "title": "Трава",
+      "pixels": [
+        64,
+        64
+      ],
+      "world_units": [
+        32,
+        32
+      ],
+      "type": "surface",
+      "input": "grass-input.json",
+      "planned_images": 1
+    },
+    {
+      "key": "water",
+      "title": "Болотная вода",
+      "pixels": [
+        64,
+        64
+      ],
+      "world_units": [
+        32,
+        32
+      ],
+      "type": "surface",
+      "input": "water-input.json",
+      "planned_images": 1
+    },
+    {
+      "key": "edge_grass_mud",
+      "title": "Органический переход трава/грязь",
+      "pixels": [
+        128,
+        128
+      ],
+      "world_units": [
+        64,
+        64
+      ],
+      "type": "transition",
+      "input": "edge_grass_mud-input.json",
+      "planned_images": 1
+    },
+    {
+      "key": "edge_water_mud",
+      "title": "Органический переход вода/грязь",
+      "pixels": [
+        128,
+        128
+      ],
+      "world_units": [
+        64,
+        64
+      ],
+      "type": "transition",
+      "input": "edge_water_mud-input.json",
+      "planned_images": 1
+    },
+    {
+      "key": "pine",
+      "title": "Хвойное дерево",
+      "pixels": [
+        256,
+        384
+      ],
+      "world_units": [
+        128,
+        192
+      ],
+      "type": "prop",
+      "input": "pine-input.json",
+      "planned_images": 1
+    },
+    {
+      "key": "broadleaf",
+      "title": "Лиственное дерево",
+      "pixels": [
+        320,
+        384
+      ],
+      "world_units": [
+        160,
+        192
+      ],
+      "type": "prop",
+      "input": "broadleaf-input.json",
+      "planned_images": 1
+    },
+    {
+      "key": "bush",
+      "title": "Кустарник",
+      "pixels": [
+        128,
+        96
+      ],
+      "world_units": [
+        64,
+        48
+      ],
+      "type": "prop",
+      "input": "bush-input.json",
+      "planned_images": 1
+    },
+    {
+      "key": "reeds",
+      "title": "Камыши",
+      "pixels": [
+        96,
+        160
+      ],
+      "world_units": [
+        48,
+        80
+      ],
+      "type": "prop",
+      "input": "reeds-input.json",
+      "planned_images": 1
+    },
+    {
+      "key": "fallen_log",
+      "title": "Декор: упавший ствол",
+      "pixels": [
+        160,
+        96
+      ],
+      "world_units": [
+        80,
+        48
+      ],
+      "type": "prop",
+      "input": "fallen_log-input.json",
+      "planned_images": 1
+    },
+    {
+      "key": "small_debris",
+      "title": "Декор: малая деталь",
+      "pixels": [
+        64,
+        64
+      ],
+      "world_units": [
+        32,
+        32
+      ],
+      "type": "prop",
+      "input": "small_debris-input.json",
+      "planned_images": 1
+    }
+  ],
+  "optional_composition": {
+    "input": "optional_composition-input.json",
+    "purpose": "composition_reference_not_final_game_screen",
+    "planned_images": 1,
+    "generated": false
+  },
+  "production_batch": "run_001"
+}

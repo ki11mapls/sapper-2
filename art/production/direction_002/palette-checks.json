@@ -1,0 +1,34 @@
+{
+  "adaptive_16": {
+    "colors": 16,
+    "alpha_unchanged": true,
+    "size": [
+      48,
+      48
+    ]
+  },
+  "adaptive_24": {
+    "colors": 24,
+    "alpha_unchanged": true,
+    "size": [
+      48,
+      48
+    ]
+  },
+  "directed_16": {
+    "colors": 14,
+    "alpha_unchanged": true,
+    "size": [
+      48,
+      48
+    ]
+  },
+  "original_359": {
+    "colors": 359,
+    "alpha_unchanged": true,
+    "size": [
+      48,
+      48
+    ]
+  }
+}

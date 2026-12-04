@@ -1,0 +1,72 @@
+{
+  "job": {
+    "id": "job_87fc0e665f8243b498118e6d6637eb26",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "kind": "local_process",
+    "state": "succeeded",
+    "stage": "publish",
+    "attemptCount": 1,
+    "maxAttempts": 3,
+    "cancelRequested": false,
+    "nextRunAt": "2026-12-03T16:40:59.806Z",
+    "createdAt": "2026-12-03T16:40:59.806Z",
+    "updatedAt": "2026-12-03T16:41:00.402Z",
+    "finishedAt": "2026-12-03T16:41:00.402Z",
+    "error": null,
+    "result": {
+      "cacheKey": "3084251b1f20ef75b291ae25e5c7d10cb3baf770d7812f4f06258a98362472ce",
+      "cacheHit": false,
+      "operation": "make_thumbnail",
+      "status": "ok",
+      "outputs": [
+        {
+          "index": 0,
+          "role": "thumbnail",
+          "sha256": "159e9ef7290c861e862b76fa008b4626dc64ef152f478a798175d40dfe97e34c",
+          "width": 62,
+          "height": 62,
+          "rgbaSha256": "5496b8c660248f212a7b66155083dbe70f1c75aecdb7194c40fae505b4e16dee"
+        }
+      ],
+      "report": {
+        "factor": 20,
+        "upscale": false,
+        "size": [
+          62,
+          62
+        ],
+        "flattenedOnto": null
+      },
+      "warnings": []
+    },
+    "request": {
+      "operation": "make_thumbnail",
+      "inputs": [
+        {
+          "role": "source",
+          "ref": {
+            "kind": "revision",
+            "revisionId": "rev_dfcba03b4b904c5e88df8f8adaaf2316",
+            "fileKey": "raw"
+          },
+          "sha256": "3caddaf83bd5b9c1c47ee47f228e00f15ae5fd37e89e2e01f6a7847f8479fa18"
+        }
+      ],
+      "recipe": {
+        "maxSize": 64,
+        "version": 1
+      }
+    },
+    "parts": [],
+    "summary": {
+      "submissions": 0,
+      "cost": [],
+      "uncertainParts": 0
+    },
+    "actions": {
+      "canCancel": false,
+      "canRetry": false,
+      "retryMayCharge": false
+    }
+  }
+}

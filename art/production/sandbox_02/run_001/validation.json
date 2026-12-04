@@ -1,0 +1,22 @@
+{
+  "generated_assets": 11,
+  "submissions": 11,
+  "reported_cost": {
+    "amount": 11,
+    "unit": "generations"
+  },
+  "optional_composition_generated": false,
+  "raw_files_sha256_verified": 11,
+  "normalized_files_sha256_verified": 11,
+  "all_revisions_candidate": true,
+  "auto_approval": false,
+  "surface_seams_passed_axes": [
+    "x",
+    "y"
+  ],
+  "godot_assembly_rendered": true,
+  "gallery_rendered": true,
+  "protected_game_files_unchanged": 82,
+  "provider_settings_unchanged": true,
+  "final_art_approval": false
+}

@@ -1,0 +1,428 @@
+[
+  {
+    "key": "mud",
+    "revision": "rev_59dad463c88542abb69ce40c3d629bf4",
+    "size": [
+      64,
+      64
+    ],
+    "bbox_alpha128": [
+      0,
+      0,
+      64,
+      64
+    ],
+    "alpha_minmax": [
+      255,
+      255
+    ],
+    "partial_alpha_pixels": 0,
+    "visible_rgb_colors": 1501,
+    "warnings_en": [
+      "Non-integer factor 2.38: each pixel gets its block's majority color; thin outlines may disappear — review it"
+    ],
+    "content_size": [
+      64,
+      64
+    ],
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "seams": {
+      "x": true,
+      "y": true
+    },
+    "seam_ratio": {
+      "x": 1.177,
+      "y": 0.868
+    }
+  },
+  {
+    "key": "grass",
+    "revision": "rev_788a0404c5824d349a911828df9cf114",
+    "size": [
+      64,
+      64
+    ],
+    "bbox_alpha128": [
+      0,
+      0,
+      64,
+      64
+    ],
+    "alpha_minmax": [
+      255,
+      255
+    ],
+    "partial_alpha_pixels": 0,
+    "visible_rgb_colors": 760,
+    "warnings_en": [
+      "Non-integer factor 2.44: each pixel gets its block's majority color; thin outlines may disappear — review it"
+    ],
+    "content_size": [
+      64,
+      64
+    ],
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "seams": {
+      "x": true,
+      "y": true
+    },
+    "seam_ratio": {
+      "x": 0.8,
+      "y": 0.902
+    }
+  },
+  {
+    "key": "water",
+    "revision": "rev_1661e751ab4348d1b7533e7fcc47f6bc",
+    "size": [
+      64,
+      64
+    ],
+    "bbox_alpha128": [
+      0,
+      0,
+      64,
+      64
+    ],
+    "alpha_minmax": [
+      255,
+      255
+    ],
+    "partial_alpha_pixels": 0,
+    "visible_rgb_colors": 1137,
+    "warnings_en": [
+      "Non-integer factor 19.59: each pixel gets its block's majority color; thin outlines may disappear — review it"
+    ],
+    "content_size": [
+      64,
+      64
+    ],
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "seams": {
+      "x": true,
+      "y": true
+    },
+    "seam_ratio": {
+      "x": 0.821,
+      "y": 0.933
+    }
+  },
+  {
+    "key": "edge_grass_mud",
+    "revision": "rev_59513f34cf2749878913e67f79c7954b",
+    "size": [
+      128,
+      128
+    ],
+    "bbox_alpha128": [
+      0,
+      28,
+      127,
+      101
+    ],
+    "alpha_minmax": [
+      0,
+      255
+    ],
+    "partial_alpha_pixels": 0,
+    "visible_rgb_colors": 2731,
+    "warnings_en": [
+      "Non-integer factor 1.81: each pixel gets its block's majority color; thin outlines may disappear — review it",
+      "Empty collision and 1×1 footprint until review: the prompt does not create reliable collision"
+    ],
+    "content_size": [
+      127,
+      73
+    ],
+    "margins": [
+      0,
+      28,
+      1,
+      27
+    ],
+    "support_point": [
+      64,
+      128
+    ]
+  },
+  {
+    "key": "edge_water_mud",
+    "revision": "rev_dae4c5580f7a44478e4db8188650bc47",
+    "size": [
+      128,
+      128
+    ],
+    "bbox_alpha128": [
+      0,
+      32,
+      128,
+      95
+    ],
+    "alpha_minmax": [
+      0,
+      255
+    ],
+    "partial_alpha_pixels": 0,
+    "visible_rgb_colors": 2067,
+    "warnings_en": [
+      "Non-integer factor 1.78: each pixel gets its block's majority color; thin outlines may disappear — review it",
+      "Empty collision and 1×1 footprint until review: the prompt does not create reliable collision"
+    ],
+    "content_size": [
+      128,
+      63
+    ],
+    "margins": [
+      0,
+      32,
+      0,
+      33
+    ],
+    "support_point": [
+      64,
+      128
+    ]
+  },
+  {
+    "key": "pine",
+    "revision": "rev_4faacfc4fa0d4ffb99c0d88abf29c374",
+    "size": [
+      256,
+      384
+    ],
+    "bbox_alpha128": [
+      41,
+      23,
+      215,
+      360
+    ],
+    "alpha_minmax": [
+      0,
+      255
+    ],
+    "partial_alpha_pixels": 0,
+    "visible_rgb_colors": 7384,
+    "warnings_en": [
+      "Empty collision and 1×1 footprint until review: the prompt does not create reliable collision"
+    ],
+    "content_size": [
+      174,
+      337
+    ],
+    "margins": [
+      41,
+      23,
+      41,
+      24
+    ],
+    "support_point": [
+      128,
+      360
+    ]
+  },
+  {
+    "key": "broadleaf",
+    "revision": "rev_816df5ec83a84d4b8e40cdd994f7ec9f",
+    "size": [
+      320,
+      384
+    ],
+    "bbox_alpha128": [
+      73,
+      62,
+      246,
+      321
+    ],
+    "alpha_minmax": [
+      0,
+      255
+    ],
+    "partial_alpha_pixels": 0,
+    "visible_rgb_colors": 10267,
+    "warnings_en": [
+      "The object takes 173×259 of 320×384: the model drew with fewer cells than the requested size",
+      "Empty collision and 1×1 footprint until review: the prompt does not create reliable collision"
+    ],
+    "content_size": [
+      173,
+      259
+    ],
+    "margins": [
+      73,
+      62,
+      74,
+      63
+    ],
+    "support_point": [
+      160,
+      321
+    ]
+  },
+  {
+    "key": "bush",
+    "revision": "rev_168cd13cfd3046ecbcc617f0e2fe2f8d",
+    "size": [
+      128,
+      96
+    ],
+    "bbox_alpha128": [
+      0,
+      7,
+      128,
+      91
+    ],
+    "alpha_minmax": [
+      0,
+      255
+    ],
+    "partial_alpha_pixels": 0,
+    "visible_rgb_colors": 3163,
+    "warnings_en": [
+      "Non-integer factor 1.54: each pixel gets its block's majority color; thin outlines may disappear — review it",
+      "Empty collision and 1×1 footprint until review: the prompt does not create reliable collision"
+    ],
+    "content_size": [
+      128,
+      84
+    ],
+    "margins": [
+      0,
+      7,
+      0,
+      5
+    ],
+    "support_point": [
+      64,
+      96
+    ]
+  },
+  {
+    "key": "reeds",
+    "revision": "rev_ae834207947f403d94273b21077e028d",
+    "size": [
+      96,
+      160
+    ],
+    "bbox_alpha128": [
+      0,
+      4,
+      96,
+      156
+    ],
+    "alpha_minmax": [
+      0,
+      255
+    ],
+    "partial_alpha_pixels": 0,
+    "visible_rgb_colors": 2953,
+    "warnings_en": [
+      "Non-integer factor 1.61: each pixel gets its block's majority color; thin outlines may disappear — review it",
+      "Empty collision and 1×1 footprint until review: the prompt does not create reliable collision"
+    ],
+    "content_size": [
+      96,
+      152
+    ],
+    "margins": [
+      0,
+      4,
+      0,
+      4
+    ],
+    "support_point": [
+      48,
+      160
+    ]
+  },
+  {
+    "key": "fallen_log",
+    "revision": "rev_7fae697eac3e433e863f0cac8c00bf1e",
+    "size": [
+      160,
+      96
+    ],
+    "bbox_alpha128": [
+      0,
+      8,
+      160,
+      89
+    ],
+    "alpha_minmax": [
+      0,
+      255
+    ],
+    "partial_alpha_pixels": 0,
+    "visible_rgb_colors": 3596,
+    "warnings_en": [
+      "Non-integer factor 1.30: each pixel gets its block's majority color; thin outlines may disappear — review it",
+      "Empty collision and 1×1 footprint until review: the prompt does not create reliable collision"
+    ],
+    "content_size": [
+      160,
+      81
+    ],
+    "margins": [
+      0,
+      8,
+      0,
+      7
+    ],
+    "support_point": [
+      80,
+      96
+    ]
+  },
+  {
+    "key": "small_debris",
+    "revision": "rev_c284b83aaba64bed8a32b77d7201e3c3",
+    "size": [
+      64,
+      64
+    ],
+    "bbox_alpha128": [
+      4,
+      0,
+      60,
+      64
+    ],
+    "alpha_minmax": [
+      0,
+      255
+    ],
+    "partial_alpha_pixels": 0,
+    "visible_rgb_colors": 2132,
+    "warnings_en": [
+      "Non-integer factor 1.66: each pixel gets its block's majority color; thin outlines may disappear — review it",
+      "Empty collision and 1×1 footprint until review: the prompt does not create reliable collision"
+    ],
+    "content_size": [
+      56,
+      64
+    ],
+    "margins": [
+      4,
+      0,
+      4,
+      0
+    ],
+    "support_point": [
+      32,
+      64
+    ]
+  }
+]

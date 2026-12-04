@@ -1,0 +1,44 @@
+{
+  "export": {
+    "id": "exp_6d341e445a68483fba2a189fece0eebd",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "profile": "godot-v1",
+    "state": "ready",
+    "jobId": "job_97348fffd72c4fafb6e6c14687943a61",
+    "revisionIds": [
+      "rev_ab1666860d904137ac0c918254a50cb6"
+    ],
+    "report": {
+      "profile": "godot-v1",
+      "profileVersion": 1,
+      "selected": [
+        "rev_ab1666860d904137ac0c918254a50cb6"
+      ],
+      "addedDependencies": [],
+      "entries": 1,
+      "files": 5,
+      "totalBytes": 3621,
+      "families": {
+        "character": 1
+      },
+      "supports": [
+        {
+          "pt-BR": "Projeto Godot com sprites, animações, tilesets e mapas editáveis.",
+          "en": "Godot project with editable sprites, animations, tilesets, and maps."
+        }
+      ],
+      "limitations": [
+        {
+          "pt-BR": "Não inclui lógica de jogo, UI ou mapas isométricos.",
+          "en": "Does not include game logic, UI, or isometric maps."
+        }
+      ]
+    },
+    "zipSha256": "16c331c9a5b9a4ef3e7b2366c89fbead3745af22ef91462809a4b5a52a94197a",
+    "fileName": "bushwhacker-godot-v1-6d341e44.zip",
+    "bytes": 3054,
+    "error": null,
+    "createdAt": "2026-12-03T16:07:37.872Z",
+    "finishedAt": "2026-12-03T16:07:38.4Z"
+  }
+}

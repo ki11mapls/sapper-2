@@ -1,0 +1,22 @@
+{
+  "operation": "generate_scene",
+  "providerProfileId": "codex-local",
+  "projection": "three_quarter",
+  "logicalSize": [
+    512,
+    288
+  ],
+  "brief": "BUSHWHACKER Professional Selection, a cohesive playable-looking pixel art screenshot. Orthogonal top-down three-quarter view like ZERO Sievert, never isometric or eye-level. Stylized readable pixel art: large deliberate pixel clusters, selective dark outlines, simplified sturdy forms, large helmet, readable vest pouches and boots. NOT painterly realism, NOT tiny speckled photographic textures. Darkwood atmosphere, Graveyard Keeper organic forms, Eastward purposeful pixel details. Olive gear, ochre reeds, weathered warm browns and cool gray-blue water; coherent hues, no fixed color count. One adult sapper in olive helmet and ochre tactical vest, dark olive trousers and dark boots, about 36-40 pixels tall. Keep a clear silhouette and readable surroundings. No text, captions, UI, collage, frame or logo. A warm underground timber dugout safe hub.",
+  "composition": "Single whole room, cutaway front wall, square orthogonal floor plan. Cot on left, wardrobe on right, workbench at lower right. Long rear table with analog radio and unfolded paper map, equipment shelves and cables. Amber wall lamp above the table. Sapper stands center facing rear table, boots visible; central walking space clear. Damp worn wood, cloth and tools in large readable pixel clusters.",
+  "lighting": "Warm amber practical lamp and soft warm pools on timber, cool dark corners. Clearly readable middle values, no crushed blacks.",
+  "requiredElements": [
+    "wooden dugout interior",
+    "cot and wardrobe",
+    "workbench",
+    "radio and paper map",
+    "warm lamp",
+    "one stylized sapper"
+  ],
+  "variants": 1,
+  "language": "en"
+}

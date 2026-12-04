@@ -1,0 +1,147 @@
+{
+  "assets": [
+    {
+      "id": "ast_e10ddaa022784191a0dc5eae877079b4",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "family": "map",
+      "kind": "object",
+      "name": "AS02_001_small_debris",
+      "approvedRevisionId": null,
+      "archivedAt": null,
+      "createdAt": "2026-12-03T16:58:03.537Z",
+      "updatedAt": "2026-12-03T17:14:56.079Z"
+    },
+    {
+      "id": "ast_ddf25d82f4df4c2dbc3402b174dffd48",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "family": "map",
+      "kind": "object",
+      "name": "AS02_001_fallen_log",
+      "approvedRevisionId": null,
+      "archivedAt": null,
+      "createdAt": "2026-12-03T16:58:03.431Z",
+      "updatedAt": "2026-12-03T17:13:24.775Z"
+    },
+    {
+      "id": "ast_b31aa278473e4a65bfee23e464d35ca5",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "family": "map",
+      "kind": "object",
+      "name": "AS02_001_reeds",
+      "approvedRevisionId": null,
+      "archivedAt": null,
+      "createdAt": "2026-12-03T16:58:03.287Z",
+      "updatedAt": "2026-12-03T17:11:58.997Z"
+    },
+    {
+      "id": "ast_28608518ca5f4ad494284bff3d35f23b",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "family": "map",
+      "kind": "object",
+      "name": "AS02_001_bush",
+      "approvedRevisionId": null,
+      "archivedAt": null,
+      "createdAt": "2026-12-03T16:58:03.058Z",
+      "updatedAt": "2026-12-03T17:10:35.737Z"
+    },
+    {
+      "id": "ast_c59d6d620e7d4c9790feefde61c5e3e7",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "family": "map",
+      "kind": "object",
+      "name": "AS02_001_broadleaf",
+      "approvedRevisionId": null,
+      "archivedAt": null,
+      "createdAt": "2026-12-03T16:58:02.446Z",
+      "updatedAt": "2026-12-03T17:09:04.829Z"
+    },
+    {
+      "id": "ast_8c14a9663a3144c9847754fb4cb94bf7",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "family": "map",
+      "kind": "object",
+      "name": "AS02_001_pine",
+      "approvedRevisionId": null,
+      "archivedAt": null,
+      "createdAt": "2026-12-03T16:58:02.297Z",
+      "updatedAt": "2026-12-03T17:07:05.046Z"
+    },
+    {
+      "id": "ast_1c7db460fd1d4a688cb1f6331ccaaab9",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "family": "map",
+      "kind": "object",
+      "name": "AS02_001_edge_water_mud",
+      "approvedRevisionId": null,
+      "archivedAt": null,
+      "createdAt": "2026-12-03T16:58:02.141Z",
+      "updatedAt": "2026-12-03T17:05:47.822Z"
+    },
+    {
+      "id": "ast_667383e8daea4bc0b39adb1a279422bc",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "family": "map",
+      "kind": "object",
+      "name": "AS02_001_edge_grass_mud",
+      "approvedRevisionId": null,
+      "archivedAt": null,
+      "createdAt": "2026-12-03T16:58:02.045Z",
+      "updatedAt": "2026-12-03T17:04:08.237Z"
+    },
+    {
+      "id": "ast_4393d7106277419f827ab1f091d10983",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "family": "texture",
+      "kind": "material",
+      "name": "AS02_001_water",
+      "approvedRevisionId": null,
+      "archivedAt": null,
+      "createdAt": "2026-12-03T16:58:01.937Z",
+      "updatedAt": "2026-12-03T17:02:31.106Z"
+    },
+    {
+      "id": "ast_ce89735e3016415695408c23c0ed14c9",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "family": "texture",
+      "kind": "material",
+      "name": "AS02_001_grass",
+      "approvedRevisionId": null,
+      "archivedAt": null,
+      "createdAt": "2026-12-03T16:58:01.817Z",
+      "updatedAt": "2026-12-03T17:01:19.477Z"
+    },
+    {
+      "id": "ast_8e24a4adb60e4616a5f8a55b0ddf6ded",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "family": "texture",
+      "kind": "material",
+      "name": "AS02_001_mud",
+      "approvedRevisionId": null,
+      "archivedAt": null,
+      "createdAt": "2026-12-03T16:58:01.675Z",
+      "updatedAt": "2026-12-03T16:59:39.004Z"
+    },
+    {
+      "id": "ast_d30809b896d54a60810d1fd73e860ff6",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "family": "character",
+      "kind": "base",
+      "name": "Sapper reference 001 - pending art review",
+      "approvedRevisionId": null,
+      "archivedAt": null,
+      "createdAt": "2026-12-03T16:13:29.775Z",
+      "updatedAt": "2026-12-03T16:25:18.403Z"
+    },
+    {
+      "id": "ast_961012e1a5764e4c95d6977142487d3e",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "family": "character",
+      "kind": "base",
+      "name": "SMOKE_TEST_ONLY_sapper_48",
+      "approvedRevisionId": "rev_ab1666860d904137ac0c918254a50cb6",
+      "archivedAt": null,
+      "createdAt": "2026-12-03T16:01:54.701Z",
+      "updatedAt": "2026-12-03T16:07:36.844Z"
+    }
+  ]
+}

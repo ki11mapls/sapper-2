@@ -1,0 +1,26 @@
+{
+  "protected_game_files_unchanged": 82,
+  "local_jobs": 8,
+  "new_generation_jobs": 0,
+  "character_sizes": [
+    48,
+    64,
+    96,
+    128
+  ],
+  "equal_body_world": [
+    33,
+    46.5
+  ],
+  "raw_unchanged": true,
+  "environment_previews": 11,
+  "optional_composition_previews": 1,
+  "native_rendered_frames": 15,
+  "lighting_controls_and_equal_coverage_checked": true,
+  "provider_and_project_settings_unchanged": true,
+  "prompt_policy_checks": 12,
+  "candidate_approved": false,
+  "final_asset_resolution_approved": false,
+  "art_finished_screen_created": false,
+  "remaining": "Environment generation and art assembly require separate authorization."
+}

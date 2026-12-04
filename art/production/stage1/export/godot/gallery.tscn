@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/1-rev_ab1666860d904137ac0c918254a50cb6-S.tscn" id="ext_1"]
+
+[node name="Gallery" type="ScrollContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+horizontal_scroll_mode = 0
+texture_filter = 1
+
+[node name="Assets" type="Control" parent="."]
+custom_minimum_size = Vector2(880, 328)
+
+[node name="Title_1" type="Label" parent="Assets"]
+offset_left = 16
+offset_top = 12
+offset_right = 426
+text = "SMOKE_TEST_ONLY_sapper_48 · S"
+text_overrun_behavior = 3
+
+[node name="Preview_1" parent="Assets" instance=ExtResource("ext_1")]
+position = Vector2(132, 208)
+scale = Vector2(4, 4)

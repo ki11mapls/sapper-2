@@ -1,0 +1,121 @@
+{
+  "project": {
+    "id": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "name": "BUSHWHACKER",
+    "activeStyleRevisionId": "sty_9bfdf2344adc42ce93b2716e31752a0d",
+    "createdAt": "2026-12-03T16:01:24.097Z",
+    "updatedAt": "2026-12-03T16:01:24.097Z"
+  },
+  "style": {
+    "id": "sty_9bfdf2344adc42ce93b2716e31752a0d",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "number": 1,
+    "status": "approved",
+    "payload": {
+      "camera": {
+        "projection": {
+          "kind": "top_down",
+          "cellSize": [
+            32,
+            32
+          ],
+          "tiltDeg": 30
+        },
+        "directions": [
+          "N",
+          "E",
+          "S",
+          "W"
+        ],
+        "scroll": "free"
+      },
+      "scale": {
+        "logicalResolution": [
+          320,
+          180
+        ],
+        "characterHeightPx": 48,
+        "uiScale": 1,
+        "familySizes": {
+          "character": [
+            64,
+            64
+          ],
+          "item": [
+            16,
+            16
+          ],
+          "tileset": [
+            32,
+            32
+          ],
+          "vfx": [
+            16,
+            16
+          ]
+        }
+      },
+      "palette": {
+        "name": "inicial",
+        "policy": "guided",
+        "colors": [
+          {
+            "index": 0,
+            "hex": "#14141c"
+          },
+          {
+            "index": 1,
+            "hex": "#f4f1e8"
+          },
+          {
+            "index": 2,
+            "hex": "#3c5aa0"
+          },
+          {
+            "index": 3,
+            "hex": "#469632"
+          },
+          {
+            "index": 4,
+            "hex": "#3264c8"
+          },
+          {
+            "index": 5,
+            "hex": "#c82828"
+          },
+          {
+            "index": 6,
+            "hex": "#e0ac69"
+          },
+          {
+            "index": 7,
+            "hex": "#ffd600"
+          }
+        ]
+      },
+      "lighting": {
+        "lightFrom": "NW",
+        "shadow": "drop",
+        "notes": "Luz do noroeste"
+      },
+      "outline": {
+        "widthPx": 1,
+        "policy": "dark"
+      },
+      "detailDensity": "medium",
+      "transparency": "binary",
+      "exceptions": [
+        {
+          "family": "vfx",
+          "rule": "partial_alpha",
+          "notes": "Efeitos podem usar alfa parcial"
+        }
+      ],
+      "references": [],
+      "approvedExampleRevisionIds": [],
+      "briefLanguage": "pt-BR"
+    },
+    "payloadDigest": "afa4368e156b01e4c2315f74b908b5d95a58a434cf603ec973b295d44b0df1ba",
+    "createdAt": "2026-12-03T16:01:24.097Z"
+  }
+}

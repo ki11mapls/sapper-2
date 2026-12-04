@@ -1,0 +1,90 @@
+[
+  {
+    "submissions": 1,
+    "stage": "publish",
+    "key": "mud",
+    "id": "job_785e220c39c3441dbcfacff53fffd181",
+    "error": null,
+    "state": "succeeded"
+  },
+  {
+    "submissions": 1,
+    "stage": "publish",
+    "key": "grass",
+    "id": "job_dd6938e5518d468faa8be5a3544b5308",
+    "error": null,
+    "state": "succeeded"
+  },
+  {
+    "submissions": 1,
+    "stage": "publish",
+    "key": "water",
+    "id": "job_d4e8326717b6473caa31c8a4c4350627",
+    "error": null,
+    "state": "succeeded"
+  },
+  {
+    "submissions": 1,
+    "stage": "publish",
+    "key": "edge_grass_mud",
+    "id": "job_ccf8410e08624f16b36a928f88e7b9db",
+    "error": null,
+    "state": "succeeded"
+  },
+  {
+    "submissions": 1,
+    "stage": "publish",
+    "key": "edge_water_mud",
+    "id": "job_d2e7bfb840ea4cdda058f7d7a87f1ada",
+    "error": null,
+    "state": "succeeded"
+  },
+  {
+    "submissions": 1,
+    "stage": "publish",
+    "key": "pine",
+    "id": "job_40202b7dd8b846e8983e9d301dccf4a5",
+    "error": null,
+    "state": "succeeded"
+  },
+  {
+    "submissions": 1,
+    "stage": "publish",
+    "key": "broadleaf",
+    "id": "job_403b61747c3445cda588ec707fc53dbf",
+    "error": null,
+    "state": "succeeded"
+  },
+  {
+    "submissions": 1,
+    "stage": "publish",
+    "key": "bush",
+    "id": "job_7bd23c140cea4284bf380c397db1b7e0",
+    "error": null,
+    "state": "succeeded"
+  },
+  {
+    "submissions": 1,
+    "stage": "publish",
+    "key": "reeds",
+    "id": "job_f918737046c7483186320c01701b3326",
+    "error": null,
+    "state": "succeeded"
+  },
+  {
+    "submissions": 1,
+    "stage": "publish",
+    "key": "fallen_log",
+    "id": "job_5d2e9ed4f0f545aabc8a2322a279520b",
+    "error": null,
+    "state": "succeeded"
+  },
+  {
+    "submissions": 1,
+    "stage": "publish",
+    "key": "small_debris",
+    "id": "job_6b3ed1a6537b40a8bfa363cbf606f8a1",
+    "error": null,
+    "state": "succeeded"
+  }
+]

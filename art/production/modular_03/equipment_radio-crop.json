@@ -1,0 +1,60 @@
+{
+  "job": {
+    "id": "job_4b819c9205c744c6a97d5d6c851034c6",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "kind": "local_process",
+    "state": "queued",
+    "stage": "prepare",
+    "attemptCount": 0,
+    "maxAttempts": 3,
+    "cancelRequested": false,
+    "nextRunAt": "2026-12-04T05:27:53.903Z",
+    "createdAt": "2026-12-04T05:27:53.903Z",
+    "updatedAt": "2026-12-04T05:27:53.903Z",
+    "finishedAt": null,
+    "error": null,
+    "result": null,
+    "request": {
+      "operation": "compose_layers",
+      "inputs": [
+        {
+          "role": "layer",
+          "ref": {
+            "kind": "revision",
+            "revisionId": "rev_b23094c64f52413487ec92f207ab6331",
+            "fileKey": "image"
+          },
+          "sha256": "74d66920a1b40f8f648abc325f520a229475618b231d22caa714c31e888bc774"
+        }
+      ],
+      "recipe": {
+        "version": 1,
+        "layers": [
+          {
+            "offset": [
+              -92,
+              -63
+            ],
+            "inputOrdinal": 0
+          }
+        ],
+        "canvas": [
+          67,
+          65
+        ]
+      }
+    },
+    "parts": [],
+    "summary": {
+      "submissions": 0,
+      "cost": [],
+      "uncertainParts": 0
+    },
+    "actions": {
+      "canCancel": true,
+      "canRetry": false,
+      "retryMayCharge": false
+    }
+  },
+  "created": true
+}

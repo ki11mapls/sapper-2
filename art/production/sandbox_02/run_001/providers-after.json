@@ -1,0 +1,820 @@
+{
+  "profiles": [
+    {
+      "id": "codex-local",
+      "name": "Codex ChatGPT Plus",
+      "transport": "codex_cli",
+      "baseUrl": null,
+      "secretRef": null,
+      "secretConfigured": false,
+      "model": null,
+      "simulated": false,
+      "config": {
+        "reasoningEffort": "low",
+        "maxReferences": 5,
+        "transparent": true,
+        "timeoutMs": 600000
+      },
+      "capabilities": {
+        "generate_asset": [
+          "text_to_image",
+          "image_references",
+          "alpha_output"
+        ],
+        "animate_preset": [
+          "text_to_image",
+          "image_references"
+        ],
+        "animate_text": [
+          "text_to_image",
+          "image_references"
+        ],
+        "animate_skeleton": [
+          "text_to_image",
+          "image_references"
+        ],
+        "rotate_views": [
+          "text_to_image",
+          "image_references"
+        ],
+        "inpaint": [
+          "image_edit"
+        ],
+        "create_state": [
+          "text_to_image",
+          "image_references"
+        ],
+        "generate_scene": [
+          "text_to_image",
+          "image_references",
+          "alpha_output"
+        ],
+        "generate_room": [
+          "text_to_image",
+          "image_references"
+        ],
+        "generate_map_object": [
+          "text_to_image",
+          "alpha_output"
+        ],
+        "generate_texture": [
+          "text_to_image",
+          "image_references"
+        ],
+        "generate_tileset": [
+          "image_references",
+          "image_edit"
+        ],
+        "generate_ui_template": [
+          "text_to_image",
+          "image_references"
+        ],
+        "generate_ui_states": [
+          "text_to_image",
+          "image_references"
+        ],
+        "generate_portrait": [
+          "text_to_image",
+          "image_references",
+          "alpha_output"
+        ],
+        "generate_visemes": [
+          "text_to_image",
+          "image_references",
+          "alpha_output"
+        ],
+        "generate_pixel_font": [
+          "text_to_image",
+          "image_references"
+        ],
+        "generate_overlay_coverage": [
+          "text_to_image",
+          "image_references"
+        ],
+        "animate_object": [
+          "text_to_image",
+          "image_references"
+        ],
+        "interpolate_frames": [
+          "text_to_image",
+          "image_references"
+        ],
+        "edit_animation": [
+          "text_to_image",
+          "image_references"
+        ],
+        "transfer_outfit": [
+          "text_to_image",
+          "image_references"
+        ],
+        "correct_frame": [
+          "image_edit"
+        ]
+      },
+      "matrix": [
+        {
+          "operation": "animate_object",
+          "capability": "image_references",
+          "status": "declared",
+          "limits": {
+            "maxReferences": 5
+          },
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "animate_object",
+          "capability": "text_to_image",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "animate_preset",
+          "capability": "image_references",
+          "status": "declared",
+          "limits": {
+            "maxReferences": 5
+          },
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "animate_preset",
+          "capability": "text_to_image",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "animate_skeleton",
+          "capability": "image_references",
+          "status": "declared",
+          "limits": {
+            "maxReferences": 5
+          },
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "animate_skeleton",
+          "capability": "text_to_image",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "animate_text",
+          "capability": "image_references",
+          "status": "declared",
+          "limits": {
+            "maxReferences": 5
+          },
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "animate_text",
+          "capability": "text_to_image",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "correct_frame",
+          "capability": "image_edit",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "create_state",
+          "capability": "image_references",
+          "status": "declared",
+          "limits": {
+            "maxReferences": 5
+          },
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "create_state",
+          "capability": "text_to_image",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "edit_animation",
+          "capability": "image_references",
+          "status": "declared",
+          "limits": {
+            "maxReferences": 5
+          },
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "edit_animation",
+          "capability": "text_to_image",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_asset",
+          "capability": "alpha_output",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_asset",
+          "capability": "image_references",
+          "status": "declared",
+          "limits": {
+            "maxReferences": 5
+          },
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_asset",
+          "capability": "text_to_image",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_map_object",
+          "capability": "alpha_output",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_map_object",
+          "capability": "text_to_image",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_overlay_coverage",
+          "capability": "image_references",
+          "status": "declared",
+          "limits": {
+            "maxReferences": 5
+          },
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_overlay_coverage",
+          "capability": "text_to_image",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_pixel_font",
+          "capability": "image_references",
+          "status": "declared",
+          "limits": {
+            "maxReferences": 5
+          },
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_pixel_font",
+          "capability": "text_to_image",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_portrait",
+          "capability": "alpha_output",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_portrait",
+          "capability": "image_references",
+          "status": "declared",
+          "limits": {
+            "maxReferences": 5
+          },
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_portrait",
+          "capability": "text_to_image",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_room",
+          "capability": "image_references",
+          "status": "declared",
+          "limits": {
+            "maxReferences": 5
+          },
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_room",
+          "capability": "text_to_image",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_scene",
+          "capability": "alpha_output",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_scene",
+          "capability": "image_references",
+          "status": "declared",
+          "limits": {
+            "maxReferences": 5
+          },
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_scene",
+          "capability": "text_to_image",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_texture",
+          "capability": "image_references",
+          "status": "declared",
+          "limits": {
+            "maxReferences": 5
+          },
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_texture",
+          "capability": "text_to_image",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_tileset",
+          "capability": "image_edit",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_tileset",
+          "capability": "image_references",
+          "status": "declared",
+          "limits": {
+            "maxReferences": 5
+          },
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_ui_states",
+          "capability": "image_references",
+          "status": "declared",
+          "limits": {
+            "maxReferences": 5
+          },
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_ui_states",
+          "capability": "text_to_image",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_ui_template",
+          "capability": "image_references",
+          "status": "declared",
+          "limits": {
+            "maxReferences": 5
+          },
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_ui_template",
+          "capability": "text_to_image",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_visemes",
+          "capability": "alpha_output",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_visemes",
+          "capability": "image_references",
+          "status": "declared",
+          "limits": {
+            "maxReferences": 5
+          },
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "generate_visemes",
+          "capability": "text_to_image",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "inpaint",
+          "capability": "image_edit",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "interpolate_frames",
+          "capability": "image_references",
+          "status": "declared",
+          "limits": {
+            "maxReferences": 5
+          },
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "interpolate_frames",
+          "capability": "text_to_image",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "rotate_views",
+          "capability": "image_references",
+          "status": "declared",
+          "limits": {
+            "maxReferences": 5
+          },
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "rotate_views",
+          "capability": "text_to_image",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "transfer_outfit",
+          "capability": "image_references",
+          "status": "declared",
+          "limits": {
+            "maxReferences": 5
+          },
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        },
+        {
+          "operation": "transfer_outfit",
+          "capability": "text_to_image",
+          "status": "declared",
+          "limits": {},
+          "contractSnapshot": {
+            "pt-BR": "Codex CLI 0.169 · ferramenta de imagem embutida pela skill imagegen (ensaiada em 2026-11-19)",
+            "en": "Codex CLI 0.169 · built-in image tool via the imagegen skill (tested on 2026-11-19)"
+          },
+          "verifiedAt": "2026-12-03T15:51:09.412Z"
+        }
+      ],
+      "unavailable": null
+    },
+    {
+      "id": "simulated",
+      "name": "Simulado (desenvolvimento)",
+      "transport": "simulated",
+      "baseUrl": null,
+      "secretRef": null,
+      "secretConfigured": false,
+      "model": null,
+      "simulated": true,
+      "config": {
+        "delayMs": 4000,
+        "idempotent": false
+      },
+      "capabilities": {
+        "generate_asset": [
+          "text_to_image",
+          "alpha_output",
+          "seed"
+        ],
+        "animate_preset": [
+          "text_animation",
+          "skeleton_keypoints",
+          "custom_skeleton",
+          "rotation_4",
+          "rotation_8",
+          "isometric_views",
+          "image_references"
+        ],
+        "animate_text": [
+          "text_animation",
+          "skeleton_keypoints",
+          "custom_skeleton",
+          "rotation_4",
+          "rotation_8",
+          "isometric_views",
+          "image_references"
+        ],
+        "animate_skeleton": [
+          "text_animation",
+          "skeleton_keypoints",
+          "custom_skeleton",
+          "rotation_4",
+          "rotation_8",
+          "isometric_views",
+          "image_references"
+        ],
+        "rotate_views": [
+          "text_animation",
+          "skeleton_keypoints",
+          "custom_skeleton",
+          "rotation_4",
+          "rotation_8",
+          "isometric_views",
+          "image_references"
+        ],
+        "inpaint": [
+          "image_edit",
+          "native_mask"
+        ],
+        "create_state": [
+          "image_references"
+        ],
+        "generate_scene": [
+          "text_to_image",
+          "image_references",
+          "alpha_output"
+        ],
+        "generate_room": [
+          "text_to_image",
+          "image_references"
+        ],
+        "generate_map_object": [
+          "text_to_image",
+          "alpha_output"
+        ],
+        "generate_texture": [
+          "text_to_image",
+          "image_references"
+        ],
+        "generate_tileset": [
+          "image_references",
+          "image_edit"
+        ],
+        "generate_ui_template": [
+          "text_to_image",
+          "image_references"
+        ],
+        "generate_ui_states": [
+          "text_to_image",
+          "image_references"
+        ],
+        "generate_portrait": [
+          "text_to_image",
+          "image_references",
+          "alpha_output"
+        ],
+        "generate_visemes": [
+          "text_to_image",
+          "image_references",
+          "alpha_output"
+        ],
+        "generate_pixel_font": [
+          "text_to_image",
+          "image_references"
+        ],
+        "generate_overlay_coverage": [
+          "text_to_image",
+          "image_references"
+        ],
+        "animate_object": [
+          "image_references"
+        ],
+        "interpolate_frames": [
+          "frame_interpolation",
+          "image_references"
+        ],
+        "edit_animation": [
+          "animation_edit",
+          "image_references"
+        ],
+        "transfer_outfit": [
+          "outfit_transfer",
+          "image_references"
+        ],
+        "correct_frame": [
+          "image_edit",
+          "native_mask",
+          "image_references"
+        ]
+      },
+      "matrix": [],
+      "unavailable": null
+    }
+  ]
+}

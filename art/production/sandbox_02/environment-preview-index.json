@@ -1,0 +1,266 @@
+[
+  {
+    "estimate": {
+      "kind": "known",
+      "amount": {
+        "amount": 1,
+        "unit": "generations"
+      },
+      "basis": {
+        "pt-BR": "1 turno(s) do Codex com uma imagem cada, descontado(s) da cota do plano (com login por chave de API, cobrado na conta da API)",
+        "en": "1 Codex turn(s) with one image each, taken from the plan's quota (with API-key login, billed to the API account)"
+      }
+    },
+    "profile": "codex-local",
+    "digest": "bcf727005ddce5d182825a2e3d710a9fb3b32b26c789c831f7375cf8da5c1692",
+    "parts": 1,
+    "operation": "generate_map_object",
+    "key": "broadleaf",
+    "logicalSize": [
+      320,
+      384
+    ]
+  },
+  {
+    "estimate": {
+      "kind": "known",
+      "amount": {
+        "amount": 1,
+        "unit": "generations"
+      },
+      "basis": {
+        "pt-BR": "1 turno(s) do Codex com uma imagem cada, descontado(s) da cota do plano (com login por chave de API, cobrado na conta da API)",
+        "en": "1 Codex turn(s) with one image each, taken from the plan's quota (with API-key login, billed to the API account)"
+      }
+    },
+    "profile": "codex-local",
+    "digest": "addc078aafb8b46ead8b06b355d6f5f81be8585bf255dc2b6287264fae77743f",
+    "parts": 1,
+    "operation": "generate_map_object",
+    "key": "bush",
+    "logicalSize": [
+      128,
+      96
+    ]
+  },
+  {
+    "estimate": {
+      "kind": "known",
+      "amount": {
+        "amount": 1,
+        "unit": "generations"
+      },
+      "basis": {
+        "pt-BR": "1 turno(s) do Codex com uma imagem cada, descontado(s) da cota do plano (com login por chave de API, cobrado na conta da API)",
+        "en": "1 Codex turn(s) with one image each, taken from the plan's quota (with API-key login, billed to the API account)"
+      }
+    },
+    "profile": "codex-local",
+    "digest": "6570c14c90fa06203ea493a8e54fb4d00fd45f6db5adb5603661e338c8ee6980",
+    "parts": 1,
+    "operation": "generate_map_object",
+    "key": "edge_grass_mud",
+    "logicalSize": [
+      128,
+      128
+    ]
+  },
+  {
+    "estimate": {
+      "kind": "known",
+      "amount": {
+        "amount": 1,
+        "unit": "generations"
+      },
+      "basis": {
+        "pt-BR": "1 turno(s) do Codex com uma imagem cada, descontado(s) da cota do plano (com login por chave de API, cobrado na conta da API)",
+        "en": "1 Codex turn(s) with one image each, taken from the plan's quota (with API-key login, billed to the API account)"
+      }
+    },
+    "profile": "codex-local",
+    "digest": "1444eb92a5cf744f5dbcebf781c62d7b5a4454a20595becaa4addfac835bd2b3",
+    "parts": 1,
+    "operation": "generate_map_object",
+    "key": "edge_water_mud",
+    "logicalSize": [
+      128,
+      128
+    ]
+  },
+  {
+    "estimate": {
+      "kind": "known",
+      "amount": {
+        "amount": 1,
+        "unit": "generations"
+      },
+      "basis": {
+        "pt-BR": "1 turno(s) do Codex com uma imagem cada, descontado(s) da cota do plano (com login por chave de API, cobrado na conta da API)",
+        "en": "1 Codex turn(s) with one image each, taken from the plan's quota (with API-key login, billed to the API account)"
+      }
+    },
+    "profile": "codex-local",
+    "digest": "c4d690da088c0e913761acb3d4daa838439d3ddaa53b0ffa9c7278797bf5d2ba",
+    "parts": 1,
+    "operation": "generate_map_object",
+    "key": "fallen_log",
+    "logicalSize": [
+      160,
+      96
+    ]
+  },
+  {
+    "estimate": {
+      "kind": "known",
+      "amount": {
+        "amount": 1,
+        "unit": "generations"
+      },
+      "basis": {
+        "pt-BR": "1 turno(s) do Codex com uma imagem cada, descontado(s) da cota do plano (com login por chave de API, cobrado na conta da API)",
+        "en": "1 Codex turn(s) with one image each, taken from the plan's quota (with API-key login, billed to the API account)"
+      }
+    },
+    "profile": "codex-local",
+    "digest": "d1666247de401adf8acef45647b255dbf59438e7a8b02712a3ed6a924ed7fa79",
+    "parts": 1,
+    "operation": "generate_texture",
+    "key": "grass",
+    "logicalSize": [
+      64,
+      64
+    ]
+  },
+  {
+    "estimate": {
+      "kind": "known",
+      "amount": {
+        "amount": 1,
+        "unit": "generations"
+      },
+      "basis": {
+        "pt-BR": "1 turno(s) do Codex com uma imagem cada, descontado(s) da cota do plano (com login por chave de API, cobrado na conta da API)",
+        "en": "1 Codex turn(s) with one image each, taken from the plan's quota (with API-key login, billed to the API account)"
+      }
+    },
+    "profile": "codex-local",
+    "digest": "6f5ace9873246c8edc108859e75d3aab879d60cc0bb80422807e5e95840581b8",
+    "parts": 1,
+    "operation": "generate_texture",
+    "key": "mud",
+    "logicalSize": [
+      64,
+      64
+    ]
+  },
+  {
+    "estimate": {
+      "kind": "known",
+      "amount": {
+        "amount": 1,
+        "unit": "generations"
+      },
+      "basis": {
+        "pt-BR": "1 turno(s) do Codex com uma imagem cada, descontado(s) da cota do plano (com login por chave de API, cobrado na conta da API)",
+        "en": "1 Codex turn(s) with one image each, taken from the plan's quota (with API-key login, billed to the API account)"
+      }
+    },
+    "profile": "codex-local",
+    "digest": "0ef0ca70460c3f7eb64b82e6a6fc6f89b1c43ddac6ad9c6e84ea7b5089b97ad8",
+    "parts": 1,
+    "operation": "generate_scene",
+    "key": "optional_composition",
+    "logicalSize": [
+      512,
+      288
+    ]
+  },
+  {
+    "estimate": {
+      "kind": "known",
+      "amount": {
+        "amount": 1,
+        "unit": "generations"
+      },
+      "basis": {
+        "pt-BR": "1 turno(s) do Codex com uma imagem cada, descontado(s) da cota do plano (com login por chave de API, cobrado na conta da API)",
+        "en": "1 Codex turn(s) with one image each, taken from the plan's quota (with API-key login, billed to the API account)"
+      }
+    },
+    "profile": "codex-local",
+    "digest": "81d0c934ce9640d9bc89e9b1af91634cd29d5417aec5f00134a21ad8876a298e",
+    "parts": 1,
+    "operation": "generate_map_object",
+    "key": "pine",
+    "logicalSize": [
+      256,
+      384
+    ]
+  },
+  {
+    "estimate": {
+      "kind": "known",
+      "amount": {
+        "amount": 1,
+        "unit": "generations"
+      },
+      "basis": {
+        "pt-BR": "1 turno(s) do Codex com uma imagem cada, descontado(s) da cota do plano (com login por chave de API, cobrado na conta da API)",
+        "en": "1 Codex turn(s) with one image each, taken from the plan's quota (with API-key login, billed to the API account)"
+      }
+    },
+    "profile": "codex-local",
+    "digest": "5f0455670edb5b3dbe3ed5e1cbe1e65370c1a0e51b531e42312572f8a6fcb5aa",
+    "parts": 1,
+    "operation": "generate_map_object",
+    "key": "reeds",
+    "logicalSize": [
+      96,
+      160
+    ]
+  },
+  {
+    "estimate": {
+      "kind": "known",
+      "amount": {
+        "amount": 1,
+        "unit": "generations"
+      },
+      "basis": {
+        "pt-BR": "1 turno(s) do Codex com uma imagem cada, descontado(s) da cota do plano (com login por chave de API, cobrado na conta da API)",
+        "en": "1 Codex turn(s) with one image each, taken from the plan's quota (with API-key login, billed to the API account)"
+      }
+    },
+    "profile": "codex-local",
+    "digest": "e92759c74c3200473380ef1fe073f03b3b91dab2a4df35d39cf98f4982095686",
+    "parts": 1,
+    "operation": "generate_map_object",
+    "key": "small_debris",
+    "logicalSize": [
+      64,
+      64
+    ]
+  },
+  {
+    "estimate": {
+      "kind": "known",
+      "amount": {
+        "amount": 1,
+        "unit": "generations"
+      },
+      "basis": {
+        "pt-BR": "1 turno(s) do Codex com uma imagem cada, descontado(s) da cota do plano (com login por chave de API, cobrado na conta da API)",
+        "en": "1 Codex turn(s) with one image each, taken from the plan's quota (with API-key login, billed to the API account)"
+      }
+    },
+    "profile": "codex-local",
+    "digest": "7788432f0917c3527ac7c1f483f95146408f5d1bc22dad37fcfbf98fe92bb778",
+    "parts": 1,
+    "operation": "generate_texture",
+    "key": "water",
+    "logicalSize": [
+      64,
+      64
+    ]
+  }
+]

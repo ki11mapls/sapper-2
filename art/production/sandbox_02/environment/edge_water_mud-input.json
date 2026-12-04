@@ -1,0 +1,12 @@
+{
+  "operation": "generate_map_object",
+  "providerProfileId": "codex-local",
+  "brief": "BUSHWHACKER Art Sandbox 02. Orthogonal top-down three-quarter view, never isometric. ZERO Sievert perspective and scale, Darkwood damp ominous atmosphere, Graveyard Keeper organic forms, Eastward purposeful pixel detail. Isolated swamp in a prolonged conflict. Worn damp materials, muted olive, peat and weathered bark, readable silhouettes. No fixed color-count limit: prioritize coherent tonal groups, material identity and readability, no dithering or random micro-noise. Soft overcast light from upper left; no baked cast shadow, no text or border. Canvas 128x128 pixels represents 64x64 world units at provisional density 2. Hero height 46.5 world units. One irregular crescent muddy shoreline fringe, isolated on transparent background. Peat tongues, wet silt, small puddle pockets, moss and short rootlets. No geometric straight edge, no opaque water rectangle, not an autotile atlas.",
+  "projection": "three_quarter",
+  "logicalSize": [
+    128,
+    128
+  ],
+  "variants": 1,
+  "language": "en"
+}

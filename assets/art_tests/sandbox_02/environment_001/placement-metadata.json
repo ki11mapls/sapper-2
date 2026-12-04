@@ -1,0 +1,86 @@
+{
+  "pine": {
+    "pixels_to_world": 0.5044510385756676,
+    "target_height": 170,
+    "bounds": [
+      41,
+      23,
+      215,
+      360
+    ],
+    "support_point": [
+      128,
+      360
+    ]
+  },
+  "broadleaf": {
+    "pixels_to_world": 0.6563706563706564,
+    "target_height": 170,
+    "bounds": [
+      73,
+      62,
+      246,
+      321
+    ],
+    "support_point": [
+      160,
+      321
+    ]
+  },
+  "bush": {
+    "pixels_to_world": 0.40476190476190477,
+    "target_height": 34,
+    "bounds": [
+      0,
+      7,
+      128,
+      91
+    ],
+    "support_point": [
+      64,
+      91
+    ]
+  },
+  "reeds": {
+    "pixels_to_world": 0.3815789473684211,
+    "target_height": 58,
+    "bounds": [
+      0,
+      4,
+      96,
+      156
+    ],
+    "support_point": [
+      48,
+      156
+    ]
+  },
+  "fallen_log": {
+    "pixels_to_world": 0.40625,
+    "target_width": 65,
+    "bounds": [
+      0,
+      8,
+      160,
+      89
+    ],
+    "support_point": [
+      80,
+      89
+    ]
+  },
+  "small_debris": {
+    "pixels_to_world": 0.21875,
+    "target_height": 14,
+    "bounds": [
+      4,
+      0,
+      60,
+      64
+    ],
+    "support_point": [
+      32,
+      64
+    ]
+  }
+}

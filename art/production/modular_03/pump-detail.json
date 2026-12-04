@@ -1,0 +1,345 @@
+{
+  "asset": {
+    "id": "ast_85630652d1b943258aa58b9f6deb7884",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "family": "item",
+    "kind": "misc",
+    "name": "Modular03_pump",
+    "approvedRevisionId": null,
+    "archivedAt": null,
+    "createdAt": "2026-12-04T05:07:22.299Z",
+    "updatedAt": "2026-12-04T05:23:26.279Z"
+  },
+  "revisions": [
+    {
+      "id": "rev_78005583cf134982bf5e2da5e3b27254",
+      "assetId": "ast_85630652d1b943258aa58b9f6deb7884",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "number": 1,
+      "status": "candidate",
+      "predecessorId": null,
+      "styleRevisionId": "sty_a7ec0126bae64d1aa3595dc58dc6bb47",
+      "payload": {
+        "itemKey": "modular03_pump",
+        "representations": [
+          {
+            "role": "icon",
+            "state": "default",
+            "fileId": "image",
+            "rect": [
+              0,
+              0,
+              384,
+              384
+            ],
+            "sourceOffset": [
+              0,
+              0
+            ],
+            "logicalSize": [
+              384,
+              384
+            ],
+            "pivot": [
+              192,
+              192
+            ]
+          }
+        ]
+      },
+      "payloadDigest": "821d4da3a2c0c880ccaa4c2f626959deac6cb111c7fcac056cafbddf9987ec69",
+      "origin": "generation",
+      "jobAttemptId": "att_e1a80ddfb1944283a49e2f7343b64d6e",
+      "technicalReport": {
+        "partKey": "image:v1",
+        "resultIndex": 0,
+        "candidatesInPart": 1,
+        "remoteId": null,
+        "requestedSize": [
+          384,
+          384
+        ],
+        "receivedSize": [
+          1254,
+          1254
+        ],
+        "sizeMatches": true,
+        "fittedToLogical": {
+          "sourceSize": [
+            198,
+            198
+          ],
+          "targetSize": [
+            384,
+            384
+          ],
+          "factor": 0.5,
+          "method": "nearest_upscale",
+          "lossless": true,
+          "fittedSize": [
+            266,
+            196
+          ],
+          "offset": [
+            59,
+            94
+          ],
+          "contentRect": [
+            36,
+            55,
+            133,
+            98
+          ],
+          "alphaBinarized": 11361,
+          "palette": {
+            "policy": "guided",
+            "visiblePixels": 44048,
+            "visibleColorsBefore": 6917,
+            "offPalettePixels": 44048,
+            "offPaletteColorCount": 6917,
+            "offPaletteColors": [
+              "#000000",
+              "#000209",
+              "#040207",
+              "#040305",
+              "#04090b",
+              "#050607",
+              "#060207",
+              "#060507",
+              "#06050a",
+              "#060607",
+              "#060b0f",
+              "#060b10",
+              "#070509",
+              "#07050a",
+              "#07050b",
+              "#07080f",
+              "#07090d",
+              "#08040a",
+              "#080506",
+              "#080606",
+              "#08070a",
+              "#08070b",
+              "#080809",
+              "#090104",
+              "#09060c",
+              "#090708",
+              "#090809",
+              "#09080a",
+              "#09090a",
+              "#0a0709",
+              "#0a070b",
+              "#0a070c",
+              "#0a0809",
+              "#0a0909",
+              "#0a0a0a",
+              "#0a0a0b",
+              "#0b0508",
+              "#0b060b",
+              "#0b070d",
+              "#0b080a",
+              "#0b080c",
+              "#0b090a",
+              "#0b0a0a",
+              "#0b0a0b",
+              "#0b0a0d",
+              "#0b0c0c",
+              "#0b0d13",
+              "#0b1011",
+              "#0b1216",
+              "#0c080d",
+              "#0c090e",
+              "#0c0a0a",
+              "#0c0a0d",
+              "#0c0b0b",
+              "#0c0b0c",
+              "#0c0c0d",
+              "#0c0c0f",
+              "#0c0e0f",
+              "#0d090d",
+              "#0d0a0c",
+              "#0d0a0d",
+              "#0d0a0f",
+              "#0d0b0b",
+              "#0d0b0c"
+            ],
+            "changedPixels": 0,
+            "usedIndices": []
+          }
+        },
+        "steps": [
+          {
+            "operation": "unzoom",
+            "detected": true,
+            "agreementOver": "image",
+            "cell": [
+              6.333,
+              6.333
+            ],
+            "grid": [
+              198,
+              198
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "agreement": 0.9784,
+            "tried": [
+              {
+                "cell": 6.33,
+                "agreement": 0.9784
+              }
+            ]
+          },
+          {
+            "operation": "fit_logical",
+            "sourceSize": [
+              198,
+              198
+            ],
+            "targetSize": [
+              384,
+              384
+            ],
+            "factor": 0.5,
+            "method": "nearest_upscale",
+            "lossless": true,
+            "fittedSize": [
+              266,
+              196
+            ],
+            "offset": [
+              59,
+              94
+            ],
+            "contentRect": [
+              36,
+              55,
+              133,
+              98
+            ],
+            "alphaBinarized": 11361,
+            "palette": {
+              "policy": "guided",
+              "visiblePixels": 44048,
+              "visibleColorsBefore": 6917,
+              "offPalettePixels": 44048,
+              "offPaletteColorCount": 6917,
+              "offPaletteColors": [
+                "#000000",
+                "#000209",
+                "#040207",
+                "#040305",
+                "#04090b",
+                "#050607",
+                "#060207",
+                "#060507",
+                "#06050a",
+                "#060607",
+                "#060b0f",
+                "#060b10",
+                "#070509",
+                "#07050a",
+                "#07050b",
+                "#07080f",
+                "#07090d",
+                "#08040a",
+                "#080506",
+                "#080606",
+                "#08070a",
+                "#08070b",
+                "#080809",
+                "#090104",
+                "#09060c",
+                "#090708",
+                "#090809",
+                "#09080a",
+                "#09090a",
+                "#0a0709",
+                "#0a070b",
+                "#0a070c",
+                "#0a0809",
+                "#0a0909",
+                "#0a0a0a",
+                "#0a0a0b",
+                "#0b0508",
+                "#0b060b",
+                "#0b070d",
+                "#0b080a",
+                "#0b080c",
+                "#0b090a",
+                "#0b0a0a",
+                "#0b0a0b",
+                "#0b0a0d",
+                "#0b0c0c",
+                "#0b0d13",
+                "#0b1011",
+                "#0b1216",
+                "#0c080d",
+                "#0c090e",
+                "#0c0a0a",
+                "#0c0a0d",
+                "#0c0b0b",
+                "#0c0b0c",
+                "#0c0c0d",
+                "#0c0c0f",
+                "#0c0e0f",
+                "#0d090d",
+                "#0d0a0c",
+                "#0d0a0d",
+                "#0d0a0f",
+                "#0d0b0b",
+                "#0d0b0c"
+              ],
+              "changedPixels": 0,
+              "usedIndices": []
+            }
+          }
+        ],
+        "partialAlpha": true,
+        "warnings": [
+          {
+            "en": "The object takes 266×196 of 384×384: the model drew with fewer cells than the requested size",
+            "pt-BR": "O objeto ocupa 266×196 de 384×384: o modelo desenhou com menos células que o tamanho pedido"
+          },
+          {
+            "en": "Guided palette: 44048 of 44048 visible pixels are outside the project palette. Colors were kept.",
+            "pt-BR": "Paleta guiada: 44048 de 44048 pixels visíveis estão fora da paleta do projeto. As cores foram mantidas."
+          }
+        ]
+      },
+      "createdAt": "2026-12-04T05:23:26.279Z",
+      "files": [
+        {
+          "id": "fil_537b6d9351f643f3a259bb6d8c11ac58",
+          "role": "normalized",
+          "idx": 0,
+          "fileKey": "image",
+          "sha256": "e5c9d42cdd01f95fc8b0f4cb9328da1cad5f205dc6fcaf4cecc31438b6e013c3",
+          "mime": "image/png",
+          "bytes": 36186,
+          "metadata": {
+            "width": 384,
+            "height": 384,
+            "rgbaSha256": "8c8db7f66df8b412ac0e0a6f475fc87c28b5c56d2c0502f204b6fddb3c736406"
+          }
+        },
+        {
+          "id": "fil_cd4be0148f124c1382c23429f2e2d171",
+          "role": "raw",
+          "idx": 0,
+          "fileKey": "raw",
+          "sha256": "33416cbce3b94f013d128d7b4235646210dc0c033d268e1efef2393695b2c9f4",
+          "mime": "image/png",
+          "bytes": 704161,
+          "metadata": {
+            "source": "provider_raw",
+            "index": 0
+          }
+        }
+      ]
+    }
+  ],
+  "lineage": {}
+}

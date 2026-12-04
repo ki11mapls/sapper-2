@@ -1,0 +1,302 @@
+[
+	{
+		"ambient": 1.0,
+		"body_world": [
+			33.0,
+			46.5
+		],
+		"contrast": 1.0,
+		"coverage_world": [
+			640.0,
+			360.0
+		],
+		"file": "body_48_internal_640.png",
+		"internal": [
+			640,
+			360
+		],
+		"local": 0.0,
+		"source": 48.0,
+		"zoom": 1.0
+	},
+	{
+		"ambient": 1.0,
+		"body_world": [
+			33.0,
+			46.5
+		],
+		"contrast": 1.0,
+		"coverage_world": [
+			640.0,
+			360.0
+		],
+		"file": "body_64_internal_640.png",
+		"internal": [
+			640,
+			360
+		],
+		"local": 0.0,
+		"source": 64.0,
+		"zoom": 1.0
+	},
+	{
+		"ambient": 1.0,
+		"body_world": [
+			33.0,
+			46.5
+		],
+		"contrast": 1.0,
+		"coverage_world": [
+			640.0,
+			360.0
+		],
+		"file": "body_96_internal_640.png",
+		"internal": [
+			640,
+			360
+		],
+		"local": 0.0,
+		"source": 96.0,
+		"zoom": 1.0
+	},
+	{
+		"ambient": 1.0,
+		"body_world": [
+			33.0,
+			46.5
+		],
+		"contrast": 1.0,
+		"coverage_world": [
+			640.0,
+			360.0
+		],
+		"file": "body_128_internal_640.png",
+		"internal": [
+			640,
+			360
+		],
+		"local": 0.0,
+		"source": 128.0,
+		"zoom": 1.0
+	},
+	{
+		"ambient": 1.0,
+		"body_world": [
+			33.0,
+			46.5
+		],
+		"contrast": 1.0,
+		"coverage_world": [
+			640.0,
+			360.0
+		],
+		"file": "body_48_internal_1280.png",
+		"internal": [
+			1280,
+			720
+		],
+		"local": 0.0,
+		"source": 48.0,
+		"zoom": 1.0
+	},
+	{
+		"ambient": 1.0,
+		"body_world": [
+			33.0,
+			46.5
+		],
+		"contrast": 1.0,
+		"coverage_world": [
+			640.0,
+			360.0
+		],
+		"file": "body_64_internal_1280.png",
+		"internal": [
+			1280,
+			720
+		],
+		"local": 0.0,
+		"source": 64.0,
+		"zoom": 1.0
+	},
+	{
+		"ambient": 1.0,
+		"body_world": [
+			33.0,
+			46.5
+		],
+		"contrast": 1.0,
+		"coverage_world": [
+			640.0,
+			360.0
+		],
+		"file": "body_96_internal_1280.png",
+		"internal": [
+			1280,
+			720
+		],
+		"local": 0.0,
+		"source": 96.0,
+		"zoom": 1.0
+	},
+	{
+		"ambient": 1.0,
+		"body_world": [
+			33.0,
+			46.5
+		],
+		"contrast": 1.0,
+		"coverage_world": [
+			640.0,
+			360.0
+		],
+		"file": "body_128_internal_1280.png",
+		"internal": [
+			1280,
+			720
+		],
+		"local": 0.0,
+		"source": 128.0,
+		"zoom": 1.0
+	},
+	{
+		"ambient": 1.0,
+		"body_world": [
+			33.0,
+			46.5
+		],
+		"contrast": 1.0,
+		"coverage_world": [
+			640.0,
+			360.0
+		],
+		"file": "camera_0.png",
+		"internal": [
+			1280,
+			720
+		],
+		"local": 0.0,
+		"source": 128.0,
+		"zoom": 1.0
+	},
+	{
+		"ambient": 1.0,
+		"body_world": [
+			33.0,
+			46.5
+		],
+		"contrast": 1.0,
+		"coverage_world": [
+			512.0,
+			288.0
+		],
+		"file": "camera_1.png",
+		"internal": [
+			1280,
+			720
+		],
+		"local": 0.0,
+		"source": 128.0,
+		"zoom": 1.25
+	},
+	{
+		"ambient": 1.0,
+		"body_world": [
+			33.0,
+			46.5
+		],
+		"contrast": 1.0,
+		"coverage_world": [
+			426.666666666667,
+			240.0
+		],
+		"file": "camera_2.png",
+		"internal": [
+			1280,
+			720
+		],
+		"local": 0.0,
+		"source": 128.0,
+		"zoom": 1.5
+	},
+	{
+		"ambient": 1.0,
+		"body_world": [
+			33.0,
+			46.5
+		],
+		"contrast": 1.0,
+		"coverage_world": [
+			320.0,
+			180.0
+		],
+		"file": "camera_3.png",
+		"internal": [
+			1280,
+			720
+		],
+		"local": 0.0,
+		"source": 128.0,
+		"zoom": 2.0
+	},
+	{
+		"ambient": 1.0,
+		"body_world": [
+			33.0,
+			46.5
+		],
+		"contrast": 1.0,
+		"coverage_world": [
+			640.0,
+			360.0
+		],
+		"file": "light_prototype.png",
+		"internal": [
+			1280,
+			720
+		],
+		"local": 0.0,
+		"source": 128.0,
+		"zoom": 1.0
+	},
+	{
+		"ambient": 0.75,
+		"body_world": [
+			33.0,
+			46.5
+		],
+		"contrast": 1.12000000476837,
+		"coverage_world": [
+			640.0,
+			360.0
+		],
+		"file": "light_moody.png",
+		"internal": [
+			1280,
+			720
+		],
+		"local": 0.25,
+		"source": 128.0,
+		"zoom": 1.0
+	},
+	{
+		"ambient": 1.14999997615814,
+		"body_world": [
+			33.0,
+			46.5
+		],
+		"contrast": 1.02999997138977,
+		"coverage_world": [
+			640.0,
+			360.0
+		],
+		"file": "light_readable.png",
+		"internal": [
+			1280,
+			720
+		],
+		"local": 0.5,
+		"source": 128.0,
+		"zoom": 1.0
+	}
+]

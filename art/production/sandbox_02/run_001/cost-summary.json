@@ -1,0 +1,51 @@
+{
+  "costEntries": [
+    {
+      "unit": "generations",
+      "amount": 1
+    },
+    {
+      "unit": "generations",
+      "amount": 1
+    },
+    {
+      "unit": "generations",
+      "amount": 1
+    },
+    {
+      "unit": "generations",
+      "amount": 1
+    },
+    {
+      "unit": "generations",
+      "amount": 1
+    },
+    {
+      "unit": "generations",
+      "amount": 1
+    },
+    {
+      "unit": "generations",
+      "amount": 1
+    },
+    {
+      "unit": "generations",
+      "amount": 1
+    },
+    {
+      "unit": "generations",
+      "amount": 1
+    },
+    {
+      "unit": "generations",
+      "amount": 1
+    },
+    {
+      "unit": "generations",
+      "amount": 1
+    }
+  ],
+  "optionalCompositionSubmitted": false,
+  "submissions": 11,
+  "currencyAmount": null
+}

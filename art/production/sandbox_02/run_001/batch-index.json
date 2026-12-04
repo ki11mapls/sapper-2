@@ -1,0 +1,167 @@
+[
+  {
+    "jobId": "job_785e220c39c3441dbcfacff53fffd181",
+    "key": "mud",
+    "world_units": [
+      32,
+      32
+    ],
+    "title": "Грязная земля",
+    "type": "surface",
+    "assetId": "ast_8e24a4adb60e4616a5f8a55b0ddf6ded",
+    "pixels": [
+      64,
+      64
+    ]
+  },
+  {
+    "jobId": "job_dd6938e5518d468faa8be5a3544b5308",
+    "key": "grass",
+    "world_units": [
+      32,
+      32
+    ],
+    "title": "Трава",
+    "type": "surface",
+    "assetId": "ast_ce89735e3016415695408c23c0ed14c9",
+    "pixels": [
+      64,
+      64
+    ]
+  },
+  {
+    "jobId": "job_d4e8326717b6473caa31c8a4c4350627",
+    "key": "water",
+    "world_units": [
+      32,
+      32
+    ],
+    "title": "Болотная вода",
+    "type": "surface",
+    "assetId": "ast_4393d7106277419f827ab1f091d10983",
+    "pixels": [
+      64,
+      64
+    ]
+  },
+  {
+    "jobId": "job_ccf8410e08624f16b36a928f88e7b9db",
+    "key": "edge_grass_mud",
+    "world_units": [
+      64,
+      64
+    ],
+    "title": "Органический переход трава/грязь",
+    "type": "transition",
+    "assetId": "ast_667383e8daea4bc0b39adb1a279422bc",
+    "pixels": [
+      128,
+      128
+    ]
+  },
+  {
+    "jobId": "job_d2e7bfb840ea4cdda058f7d7a87f1ada",
+    "key": "edge_water_mud",
+    "world_units": [
+      64,
+      64
+    ],
+    "title": "Органический переход вода/грязь",
+    "type": "transition",
+    "assetId": "ast_1c7db460fd1d4a688cb1f6331ccaaab9",
+    "pixels": [
+      128,
+      128
+    ]
+  },
+  {
+    "jobId": "job_40202b7dd8b846e8983e9d301dccf4a5",
+    "key": "pine",
+    "world_units": [
+      128,
+      192
+    ],
+    "title": "Хвойное дерево",
+    "type": "prop",
+    "assetId": "ast_8c14a9663a3144c9847754fb4cb94bf7",
+    "pixels": [
+      256,
+      384
+    ]
+  },
+  {
+    "jobId": "job_403b61747c3445cda588ec707fc53dbf",
+    "key": "broadleaf",
+    "world_units": [
+      160,
+      192
+    ],
+    "title": "Лиственное дерево",
+    "type": "prop",
+    "assetId": "ast_c59d6d620e7d4c9790feefde61c5e3e7",
+    "pixels": [
+      320,
+      384
+    ]
+  },
+  {
+    "jobId": "job_7bd23c140cea4284bf380c397db1b7e0",
+    "key": "bush",
+    "world_units": [
+      64,
+      48
+    ],
+    "title": "Кустарник",
+    "type": "prop",
+    "assetId": "ast_28608518ca5f4ad494284bff3d35f23b",
+    "pixels": [
+      128,
+      96
+    ]
+  },
+  {
+    "jobId": "job_f918737046c7483186320c01701b3326",
+    "key": "reeds",
+    "world_units": [
+      48,
+      80
+    ],
+    "title": "Камыши",
+    "type": "prop",
+    "assetId": "ast_b31aa278473e4a65bfee23e464d35ca5",
+    "pixels": [
+      96,
+      160
+    ]
+  },
+  {
+    "jobId": "job_5d2e9ed4f0f545aabc8a2322a279520b",
+    "key": "fallen_log",
+    "world_units": [
+      80,
+      48
+    ],
+    "title": "Декор: упавший ствол",
+    "type": "prop",
+    "assetId": "ast_ddf25d82f4df4c2dbc3402b174dffd48",
+    "pixels": [
+      160,
+      96
+    ]
+  },
+  {
+    "jobId": "job_6b3ed1a6537b40a8bfa363cbf606f8a1",
+    "key": "small_debris",
+    "world_units": [
+      32,
+      32
+    ],
+    "title": "Декор: малая деталь",
+    "type": "prop",
+    "assetId": "ast_e10ddaa022784191a0dc5eae877079b4",
+    "pixels": [
+      64,
+      64
+    ]
+  }
+]

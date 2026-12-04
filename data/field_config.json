@@ -1,0 +1,58 @@
+{
+  "movement": {
+    "walking": 90,
+    "water": 70
+  },
+  "detector": {
+    "battery_seconds": 1200,
+    "response": 4.5,
+    "reach": 102,
+    "volume": 0.45
+  },
+  "resources": {
+    "flags": 32,
+    "cord": 3600
+  },
+  "mission": {
+    "title": "Насосная",
+    "route_step": 90,
+    "anchor_radius": 48,
+    "danger_clearance": 24,
+    "damage": 28
+  },
+  "profiles": {
+    "steady": {
+      "frequency": 185,
+      "modulation": 0.2
+    },
+    "broken": {
+      "frequency": 260,
+      "modulation": 5.5
+    },
+    "unstable": {
+      "frequency": 145,
+      "modulation": 2.7
+    },
+    "mixed": {
+      "frequency": 225,
+      "modulation": 3.8
+    }
+  },
+  "marking": {
+    "max_distance": 130
+  },
+  "survival": {
+    "hours_per_second": 0.004,
+    "hunger_per_second": 0.018,
+    "energy_per_second": 0.022,
+    "meal": 40,
+    "sleep_hours": 8,
+    "white": 48,
+    "red": 24
+  },
+  "generation": {
+    "spacing": 80,
+    "jitter": 22,
+    "danger_fraction": 0.8
+  }
+}

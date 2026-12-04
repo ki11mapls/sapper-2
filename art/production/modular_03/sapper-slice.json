@@ -1,0 +1,89 @@
+{
+  "job": {
+    "id": "job_c85b1eec665841348911a2aba4a96a08",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "kind": "local_process",
+    "state": "queued",
+    "stage": "prepare",
+    "attemptCount": 0,
+    "maxAttempts": 3,
+    "cancelRequested": false,
+    "nextRunAt": "2026-12-04T05:09:30.595Z",
+    "createdAt": "2026-12-04T05:09:30.595Z",
+    "updatedAt": "2026-12-04T05:09:30.595Z",
+    "finishedAt": null,
+    "error": null,
+    "result": null,
+    "request": {
+      "operation": "slice_grid",
+      "inputs": [
+        {
+          "role": "source",
+          "ref": {
+            "kind": "revision",
+            "revisionId": "rev_eabb6e44a6124e58b224b4314e0d423d",
+            "fileKey": "image"
+          },
+          "sha256": "f01528a9684d920fcf097145f9b7dde800766100eb4d1aca30e8541dea16a0e9"
+        }
+      ],
+      "recipe": {
+        "pivot": [
+          64,
+          120
+        ],
+        "durationMs": [
+          125,
+          125,
+          125,
+          125,
+          125,
+          125,
+          125,
+          125
+        ],
+        "grid": {
+          "spacing": [
+            0,
+            0
+          ],
+          "margin": [
+            0,
+            0
+          ],
+          "rows": 4,
+          "columns": 2,
+          "cell": [
+            128,
+            128
+          ],
+          "traversal": "row_major"
+        },
+        "emptyCells": [],
+        "frameIds": [
+          "S_idle",
+          "S_step",
+          "E_idle",
+          "E_step",
+          "N_idle",
+          "N_step",
+          "W_idle",
+          "W_step"
+        ],
+        "version": 1
+      }
+    },
+    "parts": [],
+    "summary": {
+      "submissions": 0,
+      "cost": [],
+      "uncertainParts": 0
+    },
+    "actions": {
+      "canCancel": true,
+      "canRetry": false,
+      "retryMayCharge": false
+    }
+  },
+  "created": true
+}

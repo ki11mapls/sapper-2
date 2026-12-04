@@ -1,0 +1,74 @@
+{
+  "plan": {
+    "planVersion": 1,
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "operation": "generate_asset",
+    "styleRevisionId": "sty_a7ec0126bae64d1aa3595dc58dc6bb47",
+    "recipeRevisionId": "builtin-item-icon-v1",
+    "providerProfileId": "codex-local",
+    "prompt": {
+      "brief": "Create production pixel art SPRITES/TILES, not a game screenshot. Match the attached BUSHWHACKER concept-board style: chunky readable pixel clusters, selective dark outlines, simplified sturdy shapes, olive gear, ochre vegetation, cool gray-blue water, warm brown timber. Orthogonal top-down three-quarter view, never isometric. No photographic speckles, painterly shading or anti-aliasing. No fixed color budget. No captions, text, frame or interface. EXACT ATLAS: 3 columns x 2 rows, cells 128x128px, total 384x256px, zero margin and zero spacing. Cell content never crosses a cell boundary. Six isolated equipment sprites on transparent cells. Row 1: old olive analog field radio, three-quarter tabletop view; unfolded weathered paper map; complete long metal detector with circular coil. Row 2: small red cloth route flag on stake; cord spool; dented rusty utility canister. Match concept-board props. Entire objects visible, no labels, 6px clearance. The atlas/grid requirement overrides generic single-item wording.",
+      "compiled": "Pixel art item sprite for a 384×256 game icon: Create production pixel art SPRITES/TILES, not a game screenshot. Match the attached BUSHWHACKER concept-board style: chunky readable pixel clusters, selective dark outlines, simplified sturdy shapes, olive gear, ochre vegetation, cool gray-blue water, warm brown timber. Orthogonal top-down three-quarter view, never isometric. No photographic speckles, painterly shading or anti-aliasing. No fixed color budget. No captions, text, frame or interface. EXACT ATLAS: 3 columns x 2 rows, cells 128x128px, total 384x256px, zero margin and zero spacing. Cell content never crosses a cell boundary. Six isolated equipment sprites on transparent cells. Row 1: old olive analog field radio, three-quarter tabletop view; unfolded weathered paper map; complete long metal detector with circular coil. Row 2: small red cloth route flag on stake; cord spool; dented rusty utility canister. Match concept-board props. Entire objects visible, no labels, 6px clearance. The atlas/grid requirement overrides generic single-item wording.. Single isolated object, centered, no frame, no inventory slot, no decorative border, no text. Transparent background. True pixel art: crisp square pixels on a coarse grid, no anti-aliasing, no blur. Image 1: style (lighting, outline, finish) — Match visual language only. Ignore all text, borders, infographic layout and unrelated objects.. Image 2: style (lighting, outline, finish) — Match visual language only. Ignore all text, borders, infographic layout and unrelated objects.. 1px dark outline, light from the NW, high detail. Prefer these colors: near black, dark gray, brown, gray, yellow, red.",
+      "language": "en"
+    },
+    "sources": [
+      {
+        "ordinal": 0,
+        "uploadId": "upl_10fa1f1bf2f24dfd95f93a89738880b1",
+        "sha256": "3b376650ad8939ae653c4ec1e3a2d7d8ae863939305133287c6c258682c0c3e4",
+        "role": "style"
+      },
+      {
+        "ordinal": 1,
+        "uploadId": "upl_0e8f0acbf3704a4e9104a6a7194d9d70",
+        "sha256": "7a5cce538039abba5786f671a2d794d3f3d825d96a943c1c1f7e3b50e5c36ff6",
+        "role": "style"
+      }
+    ],
+    "requiredCapabilities": [
+      "text_to_image",
+      "alpha_output",
+      "image_references"
+    ],
+    "parts": [
+      {
+        "partKey": "image:v1",
+        "unit": "image",
+        "label": "Variante 1"
+      }
+    ],
+    "limits": {
+      "maxSubmissions": 1,
+      "costCeiling": null,
+      "estimate": {
+        "kind": "known",
+        "amount": {
+          "amount": 1,
+          "unit": "generations"
+        },
+        "basis": {
+          "pt-BR": "1 turno(s) do Codex com uma imagem cada, descontado(s) da cota do plano (com login por chave de API, cobrado na conta da API)",
+          "en": "1 Codex turn(s) with one image each, taken from the plan's quota (with API-key login, billed to the API account)"
+        }
+      }
+    },
+    "params": {
+      "logicalSize": [
+        384,
+        256
+      ],
+      "variants": 1,
+      "family": "item",
+      "kind": "misc",
+      "transparent": true,
+      "backgroundKey": null
+    }
+  },
+  "digest": "15c0ab79267c39a57c7974bcca5ffe2def52af39eb5571392a5b180b1fe07c95",
+  "destination": {
+    "profileId": "codex-local",
+    "name": "Codex ChatGPT Plus",
+    "transport": "codex_cli",
+    "simulated": false
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "operation": "generate_asset",
+  "providerProfileId": "codex-local",
+  "language": "en",
+  "brief": "BUSHWHACKER character SPRITE ATLAS, not an item icon or scene. STRICT TOP-DOWN THREE-QUARTER CAMERA for EVERY frame, like the existing Godot prototype and ZERO Sievert. Camera elevated about 40 degrees down toward ground; see helmet crown and top shoulder planes. NEVER eye-level, side-view platformer, pure lateral profile or orthographic front elevation. Facing east/west changes the character ground-plane direction, NOT camera elevation. Legs visibly foreshortened by elevated camera. Match references ONLY for chunky pixel clusters, olive helmet, ochre vest with pouches, olive trousers, dark boots and selective dark outline; do not copy camera from reference side silhouettes. EXACT 2 columns x 4 rows on 256x512 transparent canvas, 128px cells, no gutters. Rows SOUTH, EAST, NORTH, WEST. Column 1 idle, column 2 modest walking step. Identical outfit and proportions, one adult sapper per cell, empty hands, feet at y=116 in each cell, clear margins. East/west must show helmet top and top of shoulders, with compact foreshortened torso, NOT tall flat side silhouettes. No text, captions, background or cast shadow; no anti-aliasing or photographic noise. The atlas layout overrides generic single-item wording.",
+  "references": [
+    {
+      "uploadId": "upl_10fa1f1bf2f24dfd95f93a89738880b1",
+      "role": "style",
+      "instruction": "Equipment colors and chunky clusters ONLY. Do NOT copy eye-level/profile camera: every generated view must use elevated top-down 3/4."
+    },
+    {
+      "uploadId": "upl_0e8f0acbf3704a4e9104a6a7194d9d70",
+      "role": "style",
+      "instruction": "Match visual language only. Ignore all text, borders, infographic layout and unrelated objects."
+    }
+  ],
+  "params": {
+    "family": "item",
+    "kind": "misc",
+    "logicalSize": [
+      256,
+      512
+    ],
+    "transparent": true,
+    "variants": 1
+  }
+}

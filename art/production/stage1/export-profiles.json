@@ -1,0 +1,351 @@
+{
+  "profiles": [
+    {
+      "id": "portable-v1",
+      "version": 1,
+      "label": {
+        "pt-BR": "ZIP portátil v1",
+        "en": "Portable ZIP v1"
+      },
+      "families": [
+        "character",
+        "item",
+        "equipment",
+        "vfx",
+        "texture",
+        "tileset",
+        "ui",
+        "portrait",
+        "font",
+        "audio",
+        "map"
+      ],
+      "kinds": {
+        "character": [
+          "base",
+          "rig",
+          "clip",
+          "motion"
+        ],
+        "item": [
+          "consumable",
+          "gear",
+          "key_item",
+          "material",
+          "misc"
+        ],
+        "equipment": [
+          "overlay",
+          "loadout"
+        ],
+        "vfx": [
+          "burst",
+          "loop",
+          "trail",
+          "aura",
+          "impact",
+          "ambient"
+        ],
+        "texture": [
+          "material"
+        ],
+        "tileset": [
+          "corner",
+          "sidescroller",
+          "isometric"
+        ],
+        "ui": [
+          "button",
+          "panel",
+          "slot",
+          "meter",
+          "menu_item",
+          "screen",
+          "template"
+        ],
+        "portrait": [
+          "portrait",
+          "expression",
+          "speech"
+        ],
+        "font": [
+          "bitmap"
+        ],
+        "audio": [
+          "music",
+          "sfx"
+        ],
+        "map": [
+          "tilemap",
+          "object",
+          "scene",
+          "scene_layer",
+          "room"
+        ]
+      },
+      "supports": [
+        {
+          "pt-BR": "manifest.json na raiz com schemaVersion 1, revisões fixas, dependências runtime e payload tipado",
+          "en": "manifest.json at the root with schemaVersion 1, pinned revisions, runtime dependencies and a typed payload"
+        },
+        {
+          "pt-BR": "PNG RGBA sem perdas; retângulos [x,y,w,h] com fim exclusivo, sourceOffset/offset e pivô na célula lógica",
+          "en": "Lossless RGBA PNG; [x,y,w,h] rectangles with exclusive end, sourceOffset/offset and pivot in the logical cell"
+        },
+        {
+          "pt-BR": "durationMs inteiro por frame como autoridade temporal; eventos por (clipRevisionId, frameId)",
+          "en": "Integer durationMs per frame as the timing authority; events by (clipRevisionId, frameId)"
+        },
+        {
+          "pt-BR": "áudio WAV com duração, taxa, canais e frames de loop; fontes bitmap com métricas e cobertura declarada",
+          "en": "WAV audio with duration, rate, channels and loop frames; bitmap fonts with metrics and declared coverage"
+        },
+        {
+          "pt-BR": "Retratos ligados ao personagem, expressões com visemes por ID na grade declarada e planos temporais de fala (visemeId, durationMs, textPosition) com fecho de dependências; fonte bitmap = atlas + métricas como autoridade (sem TTF)",
+          "en": "Portraits linked to the character, expressions with visemes by ID in the declared grid and speech timing plans (visemeId, durationMs, textPosition) with their dependency closure; bitmap font = atlas + metrics as the authority (no TTF)"
+        },
+        {
+          "pt-BR": "SHA-256 e tamanho de cada arquivo; caminhos relativos sem dependência do diretório do Studio",
+          "en": "SHA-256 and size of each file; relative paths with no dependency on the Studio directory"
+        },
+        {
+          "pt-BR": "UI (U3): componentes com estados por arquivo e origem de cada aparência, foco e seu modo, nine-slice, padding, barra (trilho/preenchimento/moldura, faixa e eixo), itens de menu, telas com âncoras, offsets, grupos, ordem de desenho e de foco, catálogo de textos por idioma e resoluções testadas",
+          "en": "UI (U3): components with per-file states and the origin of each look, focus and its mode, nine-slice, padding, meter (track/fill/frame, range and axis), menu items, screens with anchors, offsets, groups, draw and focus order, per-language text catalog and tested resolutions"
+        }
+      ],
+      "limitations": [
+        {
+          "pt-BR": "Atlas sem rotação nem extrusão; um arquivo por revisão de origem (sem reempacotar em atlas único)",
+          "en": "Atlas without rotation or extrusion; one file per source revision (no repacking into a single atlas)"
+        },
+        {
+          "pt-BR": "Não inclui arquivos nativos de um destino; selecione o perfil desejado para convertê-los.",
+          "en": "Does not include native destination files; select a target profile to convert them."
+        },
+        {
+          "pt-BR": "Prompts, referências de trabalho, respostas brutas e segredos não entram no pacote",
+          "en": "Prompts, working references, raw responses and secrets are not included in the package"
+        },
+        {
+          "pt-BR": "UI: navegação por focusOrder, rasterização das legendas (chave + catálogo) e recorte do preenchimento da barra pedem código de adaptação na engine; o template de UI e o fundo de inspeção ficam fora do pacote",
+          "en": "UI: focusOrder navigation, caption rasterization (key + catalog) and meter fill cropping need adaptation code in the engine; the UI template and the inspection background stay out of the package"
+        }
+      ]
+    },
+    {
+      "id": "tiled-v1",
+      "version": 1,
+      "label": {
+        "pt-BR": "Tiled · TMX e TMJ",
+        "en": "Tiled · TMX e TMJ"
+      },
+      "families": [
+        "tileset",
+        "map"
+      ],
+      "kinds": {
+        "tileset": [
+          "corner",
+          "sidescroller"
+        ],
+        "map": [
+          "tilemap",
+          "object"
+        ]
+      },
+      "supports": [
+        {
+          "pt-BR": "Mapas editáveis TMX/TMJ e tilesets TSX/TSJ, com os PNGs no mesmo ZIP.",
+          "en": "Editable TMX/TMJ maps and TSX/TSJ tilesets, with PNGs in the same ZIP."
+        }
+      ],
+      "limitations": [
+        {
+          "pt-BR": "Não converte mapas ou tilesets isométricos.",
+          "en": "Does not convert isometric maps or tilesets."
+        }
+      ]
+    },
+    {
+      "id": "godot-v1",
+      "version": 1,
+      "label": {
+        "pt-BR": "Godot 4.3+",
+        "en": "Godot 4.3+"
+      },
+      "families": [
+        "character",
+        "item",
+        "tileset",
+        "map"
+      ],
+      "kinds": {
+        "character": [
+          "base",
+          "clip"
+        ],
+        "item": [
+          "consumable",
+          "gear",
+          "key_item",
+          "material",
+          "misc"
+        ],
+        "tileset": [
+          "corner",
+          "sidescroller"
+        ],
+        "map": [
+          "tilemap",
+          "object"
+        ]
+      },
+      "supports": [
+        {
+          "pt-BR": "Projeto Godot com sprites, animações, tilesets e mapas editáveis.",
+          "en": "Godot project with editable sprites, animations, tilesets, and maps."
+        }
+      ],
+      "limitations": [
+        {
+          "pt-BR": "Não inclui lógica de jogo, UI ou mapas isométricos.",
+          "en": "Does not include game logic, UI, or isometric maps."
+        }
+      ]
+    },
+    {
+      "id": "unity-v1",
+      "version": 1,
+      "label": {
+        "pt-BR": "Unity 6",
+        "en": "Unity 6"
+      },
+      "families": [
+        "character",
+        "item",
+        "tileset",
+        "map"
+      ],
+      "kinds": {
+        "character": [
+          "base",
+          "clip"
+        ],
+        "item": [
+          "consumable",
+          "gear",
+          "key_item",
+          "material",
+          "misc"
+        ],
+        "tileset": [
+          "corner",
+          "sidescroller"
+        ],
+        "map": [
+          "tilemap",
+          "object"
+        ]
+      },
+      "supports": [
+        {
+          "pt-BR": "Importador do Editor para criar sprites, animações, tiles e mapas editáveis.",
+          "en": "Editor importer that creates editable sprites, animations, tiles, and maps."
+        }
+      ],
+      "limitations": [
+        {
+          "pt-BR": "Requer um projeto Unity 6 com Tilemap 2D. Não inclui lógica de jogo, UI ou mapas isométricos.",
+          "en": "Requires a Unity 6 project with 2D Tilemap. Does not include game logic, UI, or isometric maps."
+        }
+      ]
+    },
+    {
+      "id": "aseprite-v1",
+      "version": 1,
+      "label": {
+        "pt-BR": "Aseprite",
+        "en": "Aseprite"
+      },
+      "families": [
+        "character",
+        "item",
+        "vfx"
+      ],
+      "kinds": {
+        "character": [
+          "base",
+          "clip"
+        ],
+        "item": [
+          "consumable",
+          "gear",
+          "key_item",
+          "material",
+          "misc"
+        ],
+        "vfx": [
+          "burst",
+          "loop",
+          "trail",
+          "aura",
+          "impact",
+          "ambient"
+        ]
+      },
+      "supports": [
+        {
+          "pt-BR": "Arquivos .aseprite RGBA editáveis, com cels, camadas e duração por quadro.",
+          "en": "Editable RGBA .aseprite files with cels, layers, and per-frame duration."
+        }
+      ],
+      "limitations": [
+        {
+          "pt-BR": "Eventos de jogo e vínculos do rig ficam no manifesto portátil.",
+          "en": "Game events and rig bindings stay in the portable manifest."
+        }
+      ]
+    },
+    {
+      "id": "gif-v1",
+      "version": 1,
+      "label": {
+        "pt-BR": "GIF",
+        "en": "GIF"
+      },
+      "families": [
+        "character",
+        "vfx"
+      ],
+      "kinds": {
+        "character": [
+          "clip"
+        ],
+        "vfx": [
+          "burst",
+          "loop",
+          "trail",
+          "aura",
+          "impact",
+          "ambient"
+        ]
+      },
+      "supports": [
+        {
+          "pt-BR": "Um GIF animado por clipe ou efeito, composto na célula lógica.",
+          "en": "One animated GIF per clip or effect, composited in its logical cell."
+        }
+      ],
+      "limitations": [
+        {
+          "pt-BR": "GIF limita a paleta a 256 entradas, não preserva alfa parcial e mede duração em passos de 10 ms.",
+          "en": "GIF has a 256-entry palette, loses partial alpha, and represents timing in 10 ms steps."
+        },
+        {
+          "pt-BR": "Eventos, movimento na raiz, pivôs e modos de mesclagem de efeitos ficam apenas no manifesto portátil.",
+          "en": "Game events, root motion, pivots, and effect blend modes remain in the portable manifest only."
+        }
+      ]
+    }
+  ]
+}

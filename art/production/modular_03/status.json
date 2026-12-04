@@ -1,0 +1,42 @@
+[
+  {
+    "key": "sapper",
+    "stage": "publish",
+    "state": "succeeded"
+  },
+  {
+    "key": "terrain",
+    "stage": "publish",
+    "state": "succeeded"
+  },
+  {
+    "key": "vegetation",
+    "stage": "publish",
+    "state": "succeeded"
+  },
+  {
+    "key": "furniture",
+    "stage": "publish",
+    "state": "succeeded"
+  },
+  {
+    "key": "equipment",
+    "stage": "publish",
+    "state": "succeeded"
+  },
+  {
+    "key": "outside",
+    "stage": "publish",
+    "state": "succeeded"
+  },
+  {
+    "key": "transitions",
+    "stage": "publish",
+    "state": "succeeded"
+  },
+  {
+    "key": "pump",
+    "stage": "publish",
+    "state": "succeeded"
+  }
+]

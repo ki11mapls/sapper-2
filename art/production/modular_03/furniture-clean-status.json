@@ -1,0 +1,214 @@
+{
+  "job": {
+    "id": "job_08560e8d7bd04cc2894881266f777f68",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "kind": "local_process",
+    "state": "succeeded",
+    "stage": "publish",
+    "attemptCount": 1,
+    "maxAttempts": 3,
+    "cancelRequested": false,
+    "nextRunAt": "2026-12-04T05:24:36.134Z",
+    "createdAt": "2026-12-04T05:24:36.134Z",
+    "updatedAt": "2026-12-04T05:25:07.609Z",
+    "finishedAt": "2026-12-04T05:25:07.609Z",
+    "error": null,
+    "result": {
+      "cacheKey": "56330581d99080eb9c9ea146666266c262b280ac726053b31fdc9f918476baf9",
+      "cacheHit": false,
+      "operation": "remove_background_flood",
+      "status": "ok",
+      "outputs": [
+        {
+          "index": 0,
+          "role": "cutout",
+          "sha256": "b7cb56654586f63796b8236828ab63d977dc4ba6bac4a46d9e8a8e3a2bbb2b28",
+          "width": 384,
+          "height": 256,
+          "rgbaSha256": "c9b6394d6444833c7fbfa026fbe1fef099ede4661a9349a3055a1923e6110623"
+        },
+        {
+          "index": 1,
+          "role": "removed_mask",
+          "sha256": "1ed87b641e4fb0efb29b0cc51f15fa3e37beae40a01e013a959ad1805915ab39",
+          "width": 384,
+          "height": 256
+        }
+      ],
+      "report": {
+        "removedPixels": 16183,
+        "removedByBrush": 0,
+        "keptByBrush": 0,
+        "color": "#FFFFFF",
+        "tolerance": 65,
+        "match": "rgb",
+        "measuredKeyHue": null
+      },
+      "warnings": []
+    },
+    "request": {
+      "operation": "remove_background_flood",
+      "inputs": [
+        {
+          "role": "source",
+          "ref": {
+            "kind": "revision",
+            "revisionId": "rev_f9e7f9a5237f4b65a46a4dfb00f2606f",
+            "fileKey": "image"
+          },
+          "sha256": "8321caacb52a32c749b0dc01173f359f197aef25695f3c47a10334d3f792abf3"
+        }
+      ],
+      "recipe": {
+        "tolerance": 65,
+        "connectivity": 4,
+        "seeds": {
+          "points": [
+            [
+              280,
+              203
+            ],
+            [
+              180,
+              201
+            ],
+            [
+              249,
+              182
+            ],
+            [
+              244,
+              201
+            ],
+            [
+              240,
+              175
+            ],
+            [
+              128,
+              202
+            ],
+            [
+              102,
+              204
+            ],
+            [
+              252,
+              148
+            ],
+            [
+              132,
+              204
+            ],
+            [
+              264,
+              200
+            ],
+            [
+              253,
+              199
+            ],
+            [
+              180,
+              205
+            ],
+            [
+              249,
+              173
+            ],
+            [
+              244,
+              179
+            ],
+            [
+              92,
+              202
+            ],
+            [
+              208,
+              203
+            ],
+            [
+              251,
+              155
+            ],
+            [
+              134,
+              203
+            ],
+            [
+              86,
+              202
+            ],
+            [
+              187,
+              203
+            ],
+            [
+              252,
+              202
+            ],
+            [
+              197,
+              200
+            ],
+            [
+              254,
+              195
+            ],
+            [
+              212,
+              200
+            ],
+            [
+              205,
+              201
+            ],
+            [
+              252,
+              140
+            ],
+            [
+              206,
+              202
+            ],
+            [
+              96,
+              205
+            ],
+            [
+              188,
+              205
+            ],
+            [
+              97,
+              201
+            ],
+            [
+              78,
+              205
+            ],
+            [
+              271,
+              201
+            ]
+          ],
+          "borders": true
+        },
+        "color": "#FFFFFF",
+        "version": 1
+      }
+    },
+    "parts": [],
+    "summary": {
+      "submissions": 0,
+      "cost": [],
+      "uncertainParts": 0
+    },
+    "actions": {
+      "canCancel": false,
+      "canRetry": false,
+      "retryMayCharge": false
+    }
+  }
+}

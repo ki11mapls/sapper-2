@@ -1,0 +1,20 @@
+{
+  "export": {
+    "id": "exp_6d341e445a68483fba2a189fece0eebd",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "profile": "godot-v1",
+    "state": "pending",
+    "jobId": "job_97348fffd72c4fafb6e6c14687943a61",
+    "revisionIds": [
+      "rev_ab1666860d904137ac0c918254a50cb6"
+    ],
+    "report": null,
+    "zipSha256": null,
+    "fileName": null,
+    "bytes": null,
+    "error": null,
+    "createdAt": "2026-12-03T16:07:37.872Z",
+    "finishedAt": null
+  },
+  "created": true
+}

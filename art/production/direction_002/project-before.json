@@ -1,0 +1,121 @@
+{
+  "project": {
+    "id": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "name": "BUSHWHACKER",
+    "activeStyleRevisionId": "sty_93ba28c53eef4da29423e3bde8238ebb",
+    "createdAt": "2026-12-03T16:01:24.097Z",
+    "updatedAt": "2026-12-03T16:01:26.83Z"
+  },
+  "style": {
+    "id": "sty_93ba28c53eef4da29423e3bde8238ebb",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "number": 2,
+    "status": "approved",
+    "payload": {
+      "camera": {
+        "projection": {
+          "kind": "top_down",
+          "cellSize": [
+            32,
+            32
+          ],
+          "tiltDeg": 0
+        },
+        "directions": [
+          "N",
+          "E",
+          "S",
+          "W"
+        ],
+        "scroll": "free"
+      },
+      "scale": {
+        "logicalResolution": [
+          640,
+          360
+        ],
+        "characterHeightPx": 32,
+        "uiScale": 1,
+        "familySizes": {
+          "character": [
+            48,
+            48
+          ],
+          "item": [
+            16,
+            16
+          ],
+          "tileset": [
+            32,
+            32
+          ],
+          "vfx": [
+            16,
+            16
+          ]
+        }
+      },
+      "palette": {
+        "name": "BUSHWHACKER swamp military",
+        "policy": "guided",
+        "colors": [
+          {
+            "index": 0,
+            "hex": "#1A1A17"
+          },
+          {
+            "index": 1,
+            "hex": "#2E3328"
+          },
+          {
+            "index": 2,
+            "hex": "#4A5541"
+          },
+          {
+            "index": 3,
+            "hex": "#7A6A53"
+          },
+          {
+            "index": 4,
+            "hex": "#9C8F7A"
+          },
+          {
+            "index": 5,
+            "hex": "#C3B99F"
+          },
+          {
+            "index": 6,
+            "hex": "#8B3A36"
+          },
+          {
+            "index": 7,
+            "hex": "#D46A4F"
+          }
+        ]
+      },
+      "lighting": {
+        "lightFrom": "NW",
+        "shadow": "none",
+        "notes": "Dim overcast swamp daylight. Damp worn materials. No baked ground shadow. Strict overhead camera 90 degrees to ground; tiltDeg=0 means pure overhead."
+      },
+      "outline": {
+        "widthPx": 1,
+        "policy": "selective"
+      },
+      "detailDensity": "high",
+      "transparency": "binary",
+      "exceptions": [
+        {
+          "family": "vfx",
+          "rule": "partial_alpha",
+          "notes": "Efeitos podem usar alfa parcial"
+        }
+      ],
+      "references": [],
+      "approvedExampleRevisionIds": [],
+      "briefLanguage": "en"
+    },
+    "payloadDigest": "c82c82271fd77993f8f870d4636d75c9d918465a1e6b0235ab2b286e526903d7",
+    "createdAt": "2026-12-03T16:01:26.83Z"
+  }
+}

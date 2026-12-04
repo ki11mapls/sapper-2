@@ -1,0 +1,94 @@
+{
+  "job": {
+    "id": "job_f31b081d1e01403bb0c6572b8f960a80",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "kind": "local_process",
+    "state": "succeeded",
+    "stage": "publish",
+    "attemptCount": 1,
+    "maxAttempts": 3,
+    "cancelRequested": false,
+    "nextRunAt": "2026-12-03T16:42:12.165Z",
+    "createdAt": "2026-12-03T16:42:12.165Z",
+    "updatedAt": "2026-12-03T16:42:13.133Z",
+    "finishedAt": "2026-12-03T16:42:13.133Z",
+    "error": null,
+    "result": {
+      "cacheKey": "06f0128fb4edee8b21b0128935b50a93d022633e22ce53522b10bbfa049768ae",
+      "cacheHit": false,
+      "operation": "compose_layers",
+      "status": "ok",
+      "outputs": [
+        {
+          "index": 0,
+          "role": "composite",
+          "sha256": "e33d0bf9a4e4b8b94dff08552e89fcec95d2267debdb3b4114bbd62fb5d5b92b",
+          "width": 96,
+          "height": 96,
+          "rgbaSha256": "af5ef736e7b33aae639e7c1395931a68885ae6646e0b2006dd5ec9cbad81f1dd"
+        }
+      ],
+      "report": {
+        "canvas": [
+          96,
+          96
+        ],
+        "layers": [
+          {
+            "inputOrdinal": 0,
+            "offset": [
+              3,
+              3
+            ],
+            "size": [
+              89,
+              89
+            ]
+          }
+        ]
+      },
+      "warnings": []
+    },
+    "request": {
+      "operation": "compose_layers",
+      "inputs": [
+        {
+          "role": "layer",
+          "ref": {
+            "kind": "job_output",
+            "jobId": "job_8224b65e9aa64b9fb73195da713d5726",
+            "outputIndex": 0
+          },
+          "sha256": "8df422be570895ee3fa6607012f9d55985a26e67433a112b007f5fc8eb3b12bc"
+        }
+      ],
+      "recipe": {
+        "canvas": [
+          96,
+          96
+        ],
+        "layers": [
+          {
+            "offset": [
+              3,
+              3
+            ],
+            "inputOrdinal": 0
+          }
+        ],
+        "version": 1
+      }
+    },
+    "parts": [],
+    "summary": {
+      "submissions": 0,
+      "cost": [],
+      "uncertainParts": 0
+    },
+    "actions": {
+      "canCancel": false,
+      "canRetry": false,
+      "retryMayCharge": false
+    }
+  }
+}

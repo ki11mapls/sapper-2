@@ -1,0 +1,85 @@
+{
+  "job": {
+    "id": "job_dd6938e5518d468faa8be5a3544b5308",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "kind": "generation",
+    "state": "queued",
+    "stage": "prepare",
+    "attemptCount": 0,
+    "maxAttempts": 3,
+    "cancelRequested": false,
+    "nextRunAt": "2026-12-03T16:58:01.877Z",
+    "createdAt": "2026-12-03T16:58:01.877Z",
+    "updatedAt": "2026-12-03T16:58:01.877Z",
+    "finishedAt": null,
+    "error": null,
+    "result": null,
+    "request": {
+      "plan": {
+        "planVersion": 1,
+        "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+        "styleRevisionId": "sty_a7ec0126bae64d1aa3595dc58dc6bb47",
+        "recipeRevisionId": "builtin-texture-material-v1",
+        "providerProfileId": "codex-local",
+        "prompt": {
+          "brief": "Orthogonal top-down swamp ground for BUSHWHACKER. Darkwood mood, Graveyard Keeper organic detail, Eastward deliberate pixel clusters. Seamless both axes, no large landmarks, no directional cast shadows. Muted coherent colors, no fixed color count, no dither/noise. 64px image covers one 32-world-unit tile; hero height is 46.5 world units. Sparse wet bog grass over dark soil, irregular small clumps and patches, no neat lawn. Keep quieter ground between blades. Fully opaque.",
+          "compiled": "Pixel art material texture for a game, seen from directly above, flat ground: Orthogonal top-down swamp ground for BUSHWHACKER. Darkwood mood, Graveyard Keeper organic detail, Eastward deliberate pixel clusters. Seamless both axes, no large landmarks, no directional cast shadows. Muted coherent colors, no fixed color count, no dither/noise. 64px image covers one 32-world-unit tile; hero height is 46.5 world units. Sparse wet bog grass over dark soil, irregular small clumps and patches, no neat lawn. Keep quieter ground between blades. Fully opaque.. The whole image is the material, filling the frame edge to edge: no isolated object, no frame, no border, no vignette, no text. Even, continuous pattern meant to tile in both directions: what leaves one edge continues on the opposite edge. Crisp square pixels on a 64×64 grid, coherent colors, no fixed color count; suggested tones: near black, dark gray, brown, gray, yellow, red. Soft even light from the top left, no cast shadow, no lighting gradient across the image.",
+          "language": "en"
+        },
+        "sources": [],
+        "requiredCapabilities": [
+          "text_to_image"
+        ],
+        "parts": [
+          {
+            "partKey": "image:material-1",
+            "unit": "image",
+            "label": "Candidata 1"
+          }
+        ],
+        "limits": {
+          "maxSubmissions": 1,
+          "costCeiling": null,
+          "estimate": {
+            "kind": "known",
+            "amount": {
+              "amount": 1,
+              "unit": "generations"
+            },
+            "basis": {
+              "en": "1 Codex turn(s) with one image each, taken from the plan's quota (with API-key login, billed to the API account)",
+              "pt-BR": "1 turno(s) do Codex com uma imagem cada, descontado(s) da cota do plano (com login por chave de API, cobrado na conta da API)"
+            }
+          }
+        },
+        "operation": "generate_texture",
+        "params": {
+          "materialBrief": "Orthogonal top-down swamp ground for BUSHWHACKER. Darkwood mood, Graveyard Keeper organic detail, Eastward deliberate pixel clusters. Seamless both axes, no large landmarks, no directional cast shadows. Muted coherent colors, no fixed color count, no dither/noise. 64px image covers one 32-world-unit tile; hero height is 46.5 world units. Sparse wet bog grass over dark soil, irregular small clumps and patches, no neat lawn. Keep quieter ground between blades. Fully opaque.",
+          "logicalSize": [
+            64,
+            64
+          ],
+          "repeatAxes": {
+            "x": true,
+            "y": true
+          },
+          "seamThreshold": 1.5
+        }
+      },
+      "planDigest": "d1666247de401adf8acef45647b255dbf59438e7a8b02712a3ed6a924ed7fa79",
+      "targetAssetId": "ast_ce89735e3016415695408c23c0ed14c9"
+    },
+    "parts": [],
+    "summary": {
+      "submissions": 0,
+      "cost": [],
+      "uncertainParts": 0
+    },
+    "actions": {
+      "canCancel": true,
+      "canRetry": false,
+      "retryMayCharge": false
+    }
+  },
+  "created": true
+}

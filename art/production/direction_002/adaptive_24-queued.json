@@ -1,0 +1,76 @@
+{
+  "job": {
+    "id": "job_277faa8b2748489c9c00bbe7f4a8507d",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "kind": "local_process",
+    "state": "queued",
+    "stage": "prepare",
+    "attemptCount": 0,
+    "maxAttempts": 3,
+    "cancelRequested": false,
+    "nextRunAt": "2026-12-03T16:24:31.829Z",
+    "createdAt": "2026-12-03T16:24:31.829Z",
+    "updatedAt": "2026-12-03T16:24:31.829Z",
+    "finishedAt": null,
+    "error": null,
+    "result": null,
+    "request": {
+      "operation": "apply_palette",
+      "inputs": [
+        {
+          "role": "source",
+          "ref": {
+            "kind": "revision",
+            "revisionId": "rev_dfcba03b4b904c5e88df8f8adaaf2316",
+            "fileKey": "image"
+          },
+          "sha256": "e50d9e75f3616b89b645238126438982b4ba1e42795f1d37336087fcad38baaf"
+        }
+      ],
+      "recipe": {
+        "version": 1,
+        "colors": [
+          "#0D0D0D",
+          "#7C694D",
+          "#0F100F",
+          "#1D1B17",
+          "#594936",
+          "#5D5E47",
+          "#23211B",
+          "#66543F",
+          "#0A0B0A",
+          "#383026",
+          "#413B2C",
+          "#28261E",
+          "#3D3727",
+          "#444432",
+          "#4E3E2E",
+          "#575640",
+          "#302A23",
+          "#322F25",
+          "#3E3226",
+          "#4C4633",
+          "#755F45",
+          "#131412",
+          "#948876",
+          "#2B2A20"
+        ],
+        "tieBreak": "lowest_index",
+        "dither": false,
+        "metric": "srgb8_squared"
+      }
+    },
+    "parts": [],
+    "summary": {
+      "submissions": 0,
+      "cost": [],
+      "uncertainParts": 0
+    },
+    "actions": {
+      "canCancel": true,
+      "canRetry": false,
+      "retryMayCharge": false
+    }
+  },
+  "created": true
+}

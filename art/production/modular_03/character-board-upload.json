@@ -1,0 +1,49 @@
+{
+  "upload": {
+    "id": "upl_10fa1f1bf2f24dfd95f93a89738880b1",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "originalName": "codex-clipboard-bba6024b-17aa-4093-8b3e-d90de2d193d6.png",
+    "sha256": "ab595cea86cc8b9424b8e3263b4800a7cc12ab64e95c767b0c1db225e11c0fec",
+    "normalizedSha256": null,
+    "modality": "raster",
+    "status": "pending",
+    "metadata": {
+      "format": "png",
+      "mime": "image/png"
+    },
+    "error": null,
+    "ingestJobId": "job_66f104e1c41f469da16e219c7aba82b4",
+    "expiresAt": "2026-12-11T05:04:54.072Z",
+    "createdAt": "2026-12-04T05:04:54.073Z"
+  },
+  "job": {
+    "id": "job_66f104e1c41f469da16e219c7aba82b4",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "kind": "ingest",
+    "state": "queued",
+    "stage": "prepare",
+    "attemptCount": 0,
+    "maxAttempts": 3,
+    "cancelRequested": false,
+    "nextRunAt": "2026-12-04T05:04:54.074Z",
+    "createdAt": "2026-12-04T05:04:54.074Z",
+    "updatedAt": "2026-12-04T05:04:54.074Z",
+    "finishedAt": null,
+    "error": null,
+    "result": null,
+    "request": {
+      "uploadId": "upl_10fa1f1bf2f24dfd95f93a89738880b1"
+    },
+    "parts": [],
+    "summary": {
+      "submissions": 0,
+      "cost": [],
+      "uncertainParts": 0
+    },
+    "actions": {
+      "canCancel": true,
+      "canRetry": false,
+      "retryMayCharge": false
+    }
+  }
+}

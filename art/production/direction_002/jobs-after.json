@@ -1,0 +1,1010 @@
+{
+  "jobs": [
+    {
+      "id": "job_73ad104658dc4d1db8b34fdc428985ed",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "kind": "local_process",
+      "state": "succeeded",
+      "stage": "publish",
+      "attemptCount": 1,
+      "maxAttempts": 3,
+      "cancelRequested": false,
+      "nextRunAt": "2026-12-03T16:24:31.862Z",
+      "createdAt": "2026-12-03T16:24:31.862Z",
+      "updatedAt": "2026-12-03T16:24:32.642Z",
+      "finishedAt": "2026-12-03T16:24:32.642Z",
+      "error": null,
+      "result": {
+        "cacheKey": "0b4662e14183691f67ed8d45e96f4bc90fca56544ed0b11d5151338e3ea3bf0f",
+        "cacheHit": false,
+        "operation": "apply_palette",
+        "status": "ok",
+        "outputs": [
+          {
+            "index": 0,
+            "role": "paletted",
+            "sha256": "2da896c059f01288012045bc7481eb4229309db97f73221b0b7569251636d77e",
+            "width": 48,
+            "height": 48,
+            "rgbaSha256": "674def1a9fb4017450535dae7db60c55fb37bda07e54c5efdac874c5354132fc"
+          }
+        ],
+        "report": {
+          "visiblePixels": 407,
+          "visibleColorsBefore": 359,
+          "offPalettePixels": 407,
+          "offPaletteColorCount": 359,
+          "offPaletteColors": [
+            "#080808",
+            "#080908",
+            "#080909",
+            "#08090a",
+            "#090908",
+            "#090909",
+            "#090a0c",
+            "#0a0c0b",
+            "#0a0d0d",
+            "#0b0a09",
+            "#0b0a0b",
+            "#0b0b0b",
+            "#0b0c0b",
+            "#0b0c0c",
+            "#0c0c0b",
+            "#0c0c0c",
+            "#0c0d0c",
+            "#0c0d0d",
+            "#0c0e0e",
+            "#0d0d0b",
+            "#0d0d0c",
+            "#0d0d0d",
+            "#0d0e0d",
+            "#0d0e0e",
+            "#0d0e0f",
+            "#0d0f0e",
+            "#0e0e0e",
+            "#0e0f0e",
+            "#0f0f0e",
+            "#0f0f0f",
+            "#0f0f10",
+            "#0f100e",
+            "#0f100f",
+            "#0f1010",
+            "#0f1110",
+            "#10100d",
+            "#10110f",
+            "#101110",
+            "#101112",
+            "#101211",
+            "#111111",
+            "#111212",
+            "#111314",
+            "#121313",
+            "#131211",
+            "#131412",
+            "#131512",
+            "#141412",
+            "#151613",
+            "#171612",
+            "#191915",
+            "#1a1915",
+            "#1a1918",
+            "#1b1b16",
+            "#1b1d15",
+            "#1c1c16",
+            "#1d1a14",
+            "#1d1b14",
+            "#1d1b15",
+            "#1d1c16",
+            "#1d1f19",
+            "#1e1a1a",
+            "#1e1b16",
+            "#1e1e15"
+          ],
+          "changedPixels": 407,
+          "usedIndices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "metric": "srgb8_squared",
+          "tieBreak": "lowest_index"
+        },
+        "warnings": []
+      },
+      "request": {
+        "operation": "apply_palette",
+        "inputs": [
+          {
+            "role": "source",
+            "ref": {
+              "kind": "revision",
+              "revisionId": "rev_dfcba03b4b904c5e88df8f8adaaf2316",
+              "fileKey": "image"
+            },
+            "sha256": "e50d9e75f3616b89b645238126438982b4ba1e42795f1d37336087fcad38baaf"
+          }
+        ],
+        "recipe": {
+          "version": 1,
+          "colors": [
+            "#1A1A17",
+            "#2E3328",
+            "#4A5541",
+            "#7A6A53",
+            "#9C8F7A",
+            "#C3B99F",
+            "#8B3A36",
+            "#D46A4F",
+            "#25291F",
+            "#3C4332",
+            "#5C6349",
+            "#655B45",
+            "#86785F",
+            "#ABA084",
+            "#4C4F43",
+            "#747664"
+          ],
+          "tieBreak": "lowest_index",
+          "dither": false,
+          "metric": "srgb8_squared"
+        }
+      },
+      "parts": [],
+      "summary": {
+        "submissions": 0,
+        "cost": [],
+        "uncertainParts": 0
+      },
+      "actions": {
+        "canCancel": false,
+        "canRetry": false,
+        "retryMayCharge": false
+      }
+    },
+    {
+      "id": "job_277faa8b2748489c9c00bbe7f4a8507d",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "kind": "local_process",
+      "state": "succeeded",
+      "stage": "publish",
+      "attemptCount": 1,
+      "maxAttempts": 3,
+      "cancelRequested": false,
+      "nextRunAt": "2026-12-03T16:24:31.829Z",
+      "createdAt": "2026-12-03T16:24:31.829Z",
+      "updatedAt": "2026-12-03T16:24:32.444Z",
+      "finishedAt": "2026-12-03T16:24:32.444Z",
+      "error": null,
+      "result": {
+        "cacheKey": "a00c8e5c6cf745ff1a257c10fbfbe67c84a76d427bdc247f0bef855767f44318",
+        "cacheHit": false,
+        "operation": "apply_palette",
+        "status": "ok",
+        "outputs": [
+          {
+            "index": 0,
+            "role": "paletted",
+            "sha256": "391c844ed0af887224960876e0d3eff987b28076d9085e47bfa89f062e082ea7",
+            "width": 48,
+            "height": 48,
+            "rgbaSha256": "e219cbac014535f3c2a9f642f507e56f38ec5401ed2e937fba91b561cfce42c2"
+          }
+        ],
+        "report": {
+          "visiblePixels": 407,
+          "visibleColorsBefore": 359,
+          "offPalettePixels": 398,
+          "offPaletteColorCount": 356,
+          "offPaletteColors": [
+            "#080808",
+            "#080908",
+            "#080909",
+            "#08090a",
+            "#090908",
+            "#090909",
+            "#090a0c",
+            "#0a0c0b",
+            "#0a0d0d",
+            "#0b0a09",
+            "#0b0a0b",
+            "#0b0b0b",
+            "#0b0c0b",
+            "#0b0c0c",
+            "#0c0c0b",
+            "#0c0c0c",
+            "#0c0d0c",
+            "#0c0d0d",
+            "#0c0e0e",
+            "#0d0d0b",
+            "#0d0d0c",
+            "#0d0e0d",
+            "#0d0e0e",
+            "#0d0e0f",
+            "#0d0f0e",
+            "#0e0e0e",
+            "#0e0f0e",
+            "#0f0f0e",
+            "#0f0f0f",
+            "#0f0f10",
+            "#0f100e",
+            "#0f1010",
+            "#0f1110",
+            "#10100d",
+            "#10110f",
+            "#101110",
+            "#101112",
+            "#101211",
+            "#111111",
+            "#111212",
+            "#111314",
+            "#121313",
+            "#131211",
+            "#131512",
+            "#141412",
+            "#151613",
+            "#171612",
+            "#191915",
+            "#1a1915",
+            "#1a1918",
+            "#1b1b16",
+            "#1b1d15",
+            "#1c1c16",
+            "#1d1a14",
+            "#1d1b14",
+            "#1d1b15",
+            "#1d1c16",
+            "#1d1f19",
+            "#1e1a1a",
+            "#1e1b16",
+            "#1e1e15",
+            "#1f1d18",
+            "#1f2019",
+            "#201d1a"
+          ],
+          "changedPixels": 398,
+          "usedIndices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "metric": "srgb8_squared",
+          "tieBreak": "lowest_index"
+        },
+        "warnings": []
+      },
+      "request": {
+        "operation": "apply_palette",
+        "inputs": [
+          {
+            "role": "source",
+            "ref": {
+              "kind": "revision",
+              "revisionId": "rev_dfcba03b4b904c5e88df8f8adaaf2316",
+              "fileKey": "image"
+            },
+            "sha256": "e50d9e75f3616b89b645238126438982b4ba1e42795f1d37336087fcad38baaf"
+          }
+        ],
+        "recipe": {
+          "version": 1,
+          "colors": [
+            "#0D0D0D",
+            "#7C694D",
+            "#0F100F",
+            "#1D1B17",
+            "#594936",
+            "#5D5E47",
+            "#23211B",
+            "#66543F",
+            "#0A0B0A",
+            "#383026",
+            "#413B2C",
+            "#28261E",
+            "#3D3727",
+            "#444432",
+            "#4E3E2E",
+            "#575640",
+            "#302A23",
+            "#322F25",
+            "#3E3226",
+            "#4C4633",
+            "#755F45",
+            "#131412",
+            "#948876",
+            "#2B2A20"
+          ],
+          "tieBreak": "lowest_index",
+          "dither": false,
+          "metric": "srgb8_squared"
+        }
+      },
+      "parts": [],
+      "summary": {
+        "submissions": 0,
+        "cost": [],
+        "uncertainParts": 0
+      },
+      "actions": {
+        "canCancel": false,
+        "canRetry": false,
+        "retryMayCharge": false
+      }
+    },
+    {
+      "id": "job_60ca476baad340b69b6601c709121b2c",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "kind": "local_process",
+      "state": "succeeded",
+      "stage": "publish",
+      "attemptCount": 1,
+      "maxAttempts": 3,
+      "cancelRequested": false,
+      "nextRunAt": "2026-12-03T16:24:31.792Z",
+      "createdAt": "2026-12-03T16:24:31.792Z",
+      "updatedAt": "2026-12-03T16:24:32.247Z",
+      "finishedAt": "2026-12-03T16:24:32.247Z",
+      "error": null,
+      "result": {
+        "cacheKey": "ab50c46fa1a465e7da53b20f40ba8747c1481ff433dfde41f5e00fcf002bda7c",
+        "cacheHit": false,
+        "operation": "apply_palette",
+        "status": "ok",
+        "outputs": [
+          {
+            "index": 0,
+            "role": "paletted",
+            "sha256": "7d8d72f70d5d94148a05f7703b54bb1ced451fd1075b45946aa9697ae3f98d68",
+            "width": 48,
+            "height": 48,
+            "rgbaSha256": "0bfbaf5b30153a13617b5fa938ea212df285ebc8dc06a75d0af111d97699f170"
+          }
+        ],
+        "report": {
+          "visiblePixels": 407,
+          "visibleColorsBefore": 359,
+          "offPalettePixels": 399,
+          "offPaletteColorCount": 357,
+          "offPaletteColors": [
+            "#080808",
+            "#080908",
+            "#080909",
+            "#08090a",
+            "#090908",
+            "#090909",
+            "#090a0c",
+            "#0a0c0b",
+            "#0a0d0d",
+            "#0b0a09",
+            "#0b0a0b",
+            "#0b0b0b",
+            "#0b0c0b",
+            "#0b0c0c",
+            "#0c0c0b",
+            "#0c0c0c",
+            "#0c0d0c",
+            "#0c0d0d",
+            "#0c0e0e",
+            "#0d0d0b",
+            "#0d0d0c",
+            "#0d0e0d",
+            "#0d0e0e",
+            "#0d0e0f",
+            "#0d0f0e",
+            "#0e0e0e",
+            "#0e0f0e",
+            "#0f0f0e",
+            "#0f0f0f",
+            "#0f0f10",
+            "#0f100e",
+            "#0f1010",
+            "#0f1110",
+            "#10100d",
+            "#10110f",
+            "#101110",
+            "#101112",
+            "#101211",
+            "#111111",
+            "#111212",
+            "#111314",
+            "#121313",
+            "#131211",
+            "#131412",
+            "#131512",
+            "#141412",
+            "#151613",
+            "#171612",
+            "#191915",
+            "#1a1915",
+            "#1a1918",
+            "#1b1b16",
+            "#1b1d15",
+            "#1c1c16",
+            "#1d1a14",
+            "#1d1b14",
+            "#1d1b15",
+            "#1d1c16",
+            "#1d1f19",
+            "#1e1a1a",
+            "#1e1b16",
+            "#1e1e15",
+            "#1f1d18",
+            "#1f2019"
+          ],
+          "changedPixels": 399,
+          "usedIndices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "metric": "srgb8_squared",
+          "tieBreak": "lowest_index"
+        },
+        "warnings": []
+      },
+      "request": {
+        "operation": "apply_palette",
+        "inputs": [
+          {
+            "role": "source",
+            "ref": {
+              "kind": "revision",
+              "revisionId": "rev_dfcba03b4b904c5e88df8f8adaaf2316",
+              "fileKey": "image"
+            },
+            "sha256": "e50d9e75f3616b89b645238126438982b4ba1e42795f1d37336087fcad38baaf"
+          }
+        ],
+        "recipe": {
+          "version": 1,
+          "colors": [
+            "#3D3727",
+            "#6A5F46",
+            "#0F100F",
+            "#575640",
+            "#0D0D0D",
+            "#23211B",
+            "#312D24",
+            "#544835",
+            "#3B3126",
+            "#29281F",
+            "#42402F",
+            "#4E3E2E",
+            "#66543F",
+            "#897962",
+            "#0A0B0A",
+            "#191815"
+          ],
+          "tieBreak": "lowest_index",
+          "dither": false,
+          "metric": "srgb8_squared"
+        }
+      },
+      "parts": [],
+      "summary": {
+        "submissions": 0,
+        "cost": [],
+        "uncertainParts": 0
+      },
+      "actions": {
+        "canCancel": false,
+        "canRetry": false,
+        "retryMayCharge": false
+      }
+    },
+    {
+      "id": "job_5c48706f31ac4da19bfd489d8b61da0c",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "kind": "local_process",
+      "state": "succeeded",
+      "stage": "publish",
+      "attemptCount": 1,
+      "maxAttempts": 3,
+      "cancelRequested": false,
+      "nextRunAt": "2026-12-03T16:16:28.933Z",
+      "createdAt": "2026-12-03T16:16:28.933Z",
+      "updatedAt": "2026-12-03T16:16:29.962Z",
+      "finishedAt": "2026-12-03T16:16:29.962Z",
+      "error": null,
+      "result": {
+        "cacheKey": "c24216b225bd95412150121247e43eb0a3123b41e9a5e4f8ff12d25721110e37",
+        "cacheHit": false,
+        "operation": "make_thumbnail",
+        "status": "ok",
+        "outputs": [
+          {
+            "index": 0,
+            "role": "thumbnail",
+            "sha256": "f9abd8bb442b41947285c9b1786bcb5c5600c7389a40f0e1066860c7faa8a1b7",
+            "width": 384,
+            "height": 384,
+            "rgbaSha256": "d0fe25b313632e623fb82ff90b0a8335c32bf41f4bd457cbe7e6ec6d3aa923f1"
+          }
+        ],
+        "report": {
+          "factor": 8,
+          "upscale": true,
+          "size": [
+            384,
+            384
+          ],
+          "flattenedOnto": null
+        },
+        "warnings": []
+      },
+      "request": {
+        "operation": "make_thumbnail",
+        "inputs": [
+          {
+            "role": "source",
+            "ref": {
+              "kind": "revision",
+              "revisionId": "rev_dfcba03b4b904c5e88df8f8adaaf2316",
+              "fileKey": "image"
+            },
+            "sha256": "e50d9e75f3616b89b645238126438982b4ba1e42795f1d37336087fcad38baaf"
+          }
+        ],
+        "recipe": {
+          "maxSize": 384,
+          "version": 1
+        }
+      },
+      "parts": [],
+      "summary": {
+        "submissions": 0,
+        "cost": [],
+        "uncertainParts": 0
+      },
+      "actions": {
+        "canCancel": false,
+        "canRetry": false,
+        "retryMayCharge": false
+      }
+    },
+    {
+      "id": "job_b0d6a9bfaa5b4a3aa15137b1e3050bde",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "kind": "local_process",
+      "state": "succeeded",
+      "stage": "publish",
+      "attemptCount": 1,
+      "maxAttempts": 3,
+      "cancelRequested": false,
+      "nextRunAt": "2026-12-03T16:16:28.889Z",
+      "createdAt": "2026-12-03T16:16:28.889Z",
+      "updatedAt": "2026-12-03T16:16:29.764Z",
+      "finishedAt": "2026-12-03T16:16:29.764Z",
+      "error": null,
+      "result": {
+        "cacheKey": "66df2a47b85b460b6aaa81f557f0ef0bbcfc15fd3d8bdfcdffe6b0f6459ef55a",
+        "cacheHit": false,
+        "operation": "make_thumbnail",
+        "status": "ok",
+        "outputs": [
+          {
+            "index": 0,
+            "role": "thumbnail",
+            "sha256": "122b1818569fd78e4e23b2d5878f3f1b545890f5cba27a4a5a855deb890cb5de",
+            "width": 192,
+            "height": 192,
+            "rgbaSha256": "b5c329b64e83fcf15ad71ff135199d129a8cbaf1863aab2de6aa66751a10e1e8"
+          }
+        ],
+        "report": {
+          "factor": 4,
+          "upscale": true,
+          "size": [
+            192,
+            192
+          ],
+          "flattenedOnto": null
+        },
+        "warnings": []
+      },
+      "request": {
+        "operation": "make_thumbnail",
+        "inputs": [
+          {
+            "role": "source",
+            "ref": {
+              "kind": "revision",
+              "revisionId": "rev_dfcba03b4b904c5e88df8f8adaaf2316",
+              "fileKey": "image"
+            },
+            "sha256": "e50d9e75f3616b89b645238126438982b4ba1e42795f1d37336087fcad38baaf"
+          }
+        ],
+        "recipe": {
+          "maxSize": 192,
+          "version": 1
+        }
+      },
+      "parts": [],
+      "summary": {
+        "submissions": 0,
+        "cost": [],
+        "uncertainParts": 0
+      },
+      "actions": {
+        "canCancel": false,
+        "canRetry": false,
+        "retryMayCharge": false
+      }
+    },
+    {
+      "id": "job_7907ab0f4f394302882a0f162a95805e",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "kind": "local_process",
+      "state": "succeeded",
+      "stage": "publish",
+      "attemptCount": 1,
+      "maxAttempts": 3,
+      "cancelRequested": false,
+      "nextRunAt": "2026-12-03T16:16:28.825Z",
+      "createdAt": "2026-12-03T16:16:28.825Z",
+      "updatedAt": "2026-12-03T16:16:29.564Z",
+      "finishedAt": "2026-12-03T16:16:29.564Z",
+      "error": null,
+      "result": {
+        "cacheKey": "487f8424a7e77d9d1616c1ca8da6190dc28cc0e68817333b9ff77fc7039dc1e0",
+        "cacheHit": false,
+        "operation": "make_thumbnail",
+        "status": "ok",
+        "outputs": [
+          {
+            "index": 0,
+            "role": "thumbnail",
+            "sha256": "e50d9e75f3616b89b645238126438982b4ba1e42795f1d37336087fcad38baaf",
+            "width": 48,
+            "height": 48,
+            "rgbaSha256": "8162a750b194bd56c84ac1faf4b3f0f9aaf80002ae29171e552f25cdc73d4bc0"
+          }
+        ],
+        "report": {
+          "factor": 1,
+          "upscale": true,
+          "size": [
+            48,
+            48
+          ],
+          "flattenedOnto": null
+        },
+        "warnings": []
+      },
+      "request": {
+        "operation": "make_thumbnail",
+        "inputs": [
+          {
+            "role": "source",
+            "ref": {
+              "kind": "revision",
+              "revisionId": "rev_dfcba03b4b904c5e88df8f8adaaf2316",
+              "fileKey": "image"
+            },
+            "sha256": "e50d9e75f3616b89b645238126438982b4ba1e42795f1d37336087fcad38baaf"
+          }
+        ],
+        "recipe": {
+          "maxSize": 48,
+          "version": 1
+        }
+      },
+      "parts": [],
+      "summary": {
+        "submissions": 0,
+        "cost": [],
+        "uncertainParts": 0
+      },
+      "actions": {
+        "canCancel": false,
+        "canRetry": false,
+        "retryMayCharge": false
+      }
+    },
+    {
+      "id": "job_d46dada0a6ce4e42a8d22434efd77594",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "kind": "generation",
+      "state": "succeeded",
+      "stage": "publish",
+      "attemptCount": 1,
+      "maxAttempts": 3,
+      "cancelRequested": false,
+      "nextRunAt": "2026-12-03T16:13:29.848Z",
+      "createdAt": "2026-12-03T16:13:29.848Z",
+      "updatedAt": "2026-12-03T16:14:48.977Z",
+      "finishedAt": "2026-12-03T16:14:48.977Z",
+      "error": null,
+      "result": {
+        "assetId": "ast_d30809b896d54a60810d1fd73e860ff6",
+        "revisionIds": [
+          "rev_dfcba03b4b904c5e88df8f8adaaf2316"
+        ],
+        "cost": [
+          {
+            "unit": "generations",
+            "amount": 1
+          }
+        ]
+      },
+      "request": {
+        "plan": {
+          "planVersion": 1,
+          "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+          "styleRevisionId": "sty_93ba28c53eef4da29423e3bde8238ebb",
+          "recipeRevisionId": "builtin-character-base-v1",
+          "providerProfileId": "codex-local",
+          "prompt": {
+            "brief": "One adult military sapper, neutral idle pose, facing screen south, for BUSHWHACKER: Professional Selection. STRICT orthographic bird's-eye camera directly overhead, optical axis 90 degrees to the ground (zero tilt). Hotline Miami camera reference only. See the TOP of the helmet, shoulders and compact torso; boots are foreshortened. South means ground-plane orientation, never an eye-level front portrait. No visible face, no upright paper-doll anatomy, no isometric or three-quarter projection.\nDark detailed military pixel art in an isolated swamp during a prolonged conflict. Worn olive helmet, muddy faded field uniform, compact weathered load-bearing vest, small pouches, gloves, wet scuffed boots. Arms relaxed with a readable silhouette; no held tool, rifle, insignia, flag or text. Equipment details must remain readable at native size, avoid random noisy pixels.\nNative logical canvas 48x48 pixels; provisional occupied footprint about 28-34 pixels, centered with at least 3 transparent pixels of clearance. One character, one pose only. Crisp square pixels, binary transparent background, opaque silhouette, nearest-neighbor aesthetic. No anti-aliasing, blur, gradient, floor, scenery, baked cast shadow, border or contact sheet. Restrained selective dark contour, dim diffuse overcast light with subtle NW highlights, worn fabric and damp metal.\nRecommended colors: #1A1A17 #2E3328 #4A5541 #7A6A53 #9C8F7A #C3B99F #8B3A36 #D46A4F. Additional muted colors allowed; warm accents sparingly. Preserve tonal separation from dark swamp terrain. The overhead camera instruction takes precedence over generic front-facing wording.",
+            "compiled": "Create one full-body pixel art character sprite for a 48×48 game cell. Character brief: One adult military sapper, neutral idle pose, facing screen south, for BUSHWHACKER: Professional Selection. STRICT orthographic bird's-eye camera directly overhead, optical axis 90 degrees to the ground (zero tilt). Hotline Miami camera reference only. See the TOP of the helmet, shoulders and compact torso; boots are foreshortened. South means ground-plane orientation, never an eye-level front portrait. No visible face, no upright paper-doll anatomy, no isometric or three-quarter projection.\nDark detailed military pixel art in an isolated swamp during a prolonged conflict. Worn olive helmet, muddy faded field uniform, compact weathered load-bearing vest, small pouches, gloves, wet scuffed boots. Arms relaxed with a readable silhouette; no held tool, rifle, insignia, flag or text. Equipment details must remain readable at native size, avoid random noisy pixels.\nNative logical canvas 48x48 pixels; provisional occupied footprint about 28-34 pixels, centered with at least 3 transparent pixels of clearance. One character, one pose only. Crisp square pixels, binary transparent background, opaque silhouette, nearest-neighbor aesthetic. No anti-aliasing, blur, gradient, floor, scenery, baked cast shadow, border or contact sheet. Restrained selective dark contour, dim diffuse overcast light with subtle NW highlights, worn fabric and damp metal.\nRecommended colors: #1A1A17 #2E3328 #4A5541 #7A6A53 #9C8F7A #C3B99F #8B3A36 #D46A4F. Additional muted colors allowed; warm accents sparingly. Preserve tonal separation from dark swamp terrain. The overhead camera instruction takes precedence over generic front-facing wording. Follow the brief for the subject and its anatomy; do not add outfits, gear, or props that the brief does not call for. Draw a single front-facing (south) idle pose at rest, with a readable silhouette and clear ground contact at the feet or base. Center the whole subject with a small clear margin and keep every part in view. Use a transparent background and an opaque character silhouette. No floor, cast shadow, scene, labels, borders, or additional poses. Use crisp square pixels, no anti-aliasing or blur. 1px dark outline, light from the NW, high detail. Prefer these colors: near black, dark gray, brown, gray, yellow, red.",
+            "language": "en"
+          },
+          "sources": [],
+          "requiredCapabilities": [
+            "text_to_image",
+            "alpha_output"
+          ],
+          "parts": [
+            {
+              "partKey": "image:v1",
+              "unit": "image",
+              "label": "Variante 1"
+            }
+          ],
+          "limits": {
+            "maxSubmissions": 1,
+            "costCeiling": null,
+            "estimate": {
+              "kind": "known",
+              "amount": {
+                "amount": 1,
+                "unit": "generations"
+              },
+              "basis": {
+                "en": "1 Codex turn(s) with one image each, taken from the plan's quota (with API-key login, billed to the API account)",
+                "pt-BR": "1 turno(s) do Codex com uma imagem cada, descontado(s) da cota do plano (com login por chave de API, cobrado na conta da API)"
+              }
+            }
+          },
+          "operation": "generate_asset",
+          "params": {
+            "family": "character",
+            "kind": "base",
+            "logicalSize": [
+              48,
+              48
+            ],
+            "transparent": true,
+            "variants": 1,
+            "backgroundKey": null
+          }
+        },
+        "planDigest": "9bb41686d87f7bbca3f0e6563223754c19df6cdb9d7f49b4d765037b145a64d1",
+        "targetAssetId": "ast_d30809b896d54a60810d1fd73e860ff6"
+      },
+      "parts": [
+        {
+          "partKey": "image:v1",
+          "remoteState": "completed",
+          "remoteId": null,
+          "submitCount": 1,
+          "rawSaved": true,
+          "processed": true,
+          "cost": {
+            "amount": 1,
+            "unit": "generations"
+          }
+        }
+      ],
+      "summary": {
+        "submissions": 1,
+        "cost": [
+          {
+            "unit": "generations",
+            "amount": 1
+          }
+        ],
+        "uncertainParts": 0
+      },
+      "actions": {
+        "canCancel": false,
+        "canRetry": false,
+        "retryMayCharge": false
+      }
+    },
+    {
+      "id": "job_97348fffd72c4fafb6e6c14687943a61",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "kind": "export",
+      "state": "succeeded",
+      "stage": "publish",
+      "attemptCount": 1,
+      "maxAttempts": 3,
+      "cancelRequested": false,
+      "nextRunAt": "2026-12-03T16:07:37.871Z",
+      "createdAt": "2026-12-03T16:07:37.871Z",
+      "updatedAt": "2026-12-03T16:07:38.4Z",
+      "finishedAt": "2026-12-03T16:07:38.4Z",
+      "error": null,
+      "result": {
+        "exportId": "exp_6d341e445a68483fba2a189fece0eebd",
+        "zipSha256": "16c331c9a5b9a4ef3e7b2366c89fbead3745af22ef91462809a4b5a52a94197a",
+        "bytes": 3054,
+        "entries": 1
+      },
+      "request": {
+        "selection": [
+          "rev_ab1666860d904137ac0c918254a50cb6"
+        ],
+        "profile": "godot-v1"
+      },
+      "parts": [],
+      "summary": {
+        "submissions": 0,
+        "cost": [],
+        "uncertainParts": 0
+      },
+      "actions": {
+        "canCancel": false,
+        "canRetry": false,
+        "retryMayCharge": false
+      }
+    },
+    {
+      "id": "job_0bfce94de35e4dee8baefc1f70060f7a",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "kind": "generation",
+      "state": "succeeded",
+      "stage": "publish",
+      "attemptCount": 4,
+      "maxAttempts": 6,
+      "cancelRequested": false,
+      "nextRunAt": "2026-12-03T16:06:28.138Z",
+      "createdAt": "2026-12-03T16:01:55.656Z",
+      "updatedAt": "2026-12-03T16:06:28.885Z",
+      "finishedAt": "2026-12-03T16:06:28.885Z",
+      "error": null,
+      "result": {
+        "assetId": "ast_961012e1a5764e4c95d6977142487d3e",
+        "revisionIds": [
+          "rev_ab1666860d904137ac0c918254a50cb6"
+        ],
+        "cost": [
+          {
+            "unit": "generations",
+            "amount": 1
+          }
+        ]
+      },
+      "request": {
+        "plan": {
+          "planVersion": 1,
+          "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+          "styleRevisionId": "sty_93ba28c53eef4da29423e3bde8238ebb",
+          "recipeRevisionId": "builtin-character-base-v1",
+          "providerProfileId": "simulated",
+          "prompt": {
+            "brief": "PIPELINE SMOKE TEST ONLY. Single military swamp sapper, strict overhead 90 degree top-down view, facing screen south, transparent background. No isometric or three-quarter view. This simulated placeholder is not approved production artwork.",
+            "compiled": "Create one full-body pixel art character sprite for a 48×48 game cell. Character brief: PIPELINE SMOKE TEST ONLY. Single military swamp sapper, strict overhead 90 degree top-down view, facing screen south, transparent background. No isometric or three-quarter view. This simulated placeholder is not approved production artwork. Follow the brief for the subject and its anatomy; do not add outfits, gear, or props that the brief does not call for. Draw a single front-facing (south) idle pose at rest, with a readable silhouette and clear ground contact at the feet or base. Center the whole subject with a small clear margin and keep every part in view. Use a transparent background and an opaque character silhouette. No floor, cast shadow, scene, labels, borders, or additional poses. Use crisp square pixels, no anti-aliasing or blur. 1px dark outline, light from the NW, high detail. Prefer these colors: near black, dark gray, brown, gray, yellow, red.",
+            "language": "en"
+          },
+          "sources": [],
+          "requiredCapabilities": [
+            "text_to_image",
+            "alpha_output"
+          ],
+          "parts": [
+            {
+              "partKey": "image:v1",
+              "unit": "image",
+              "label": "Variante 1"
+            }
+          ],
+          "limits": {
+            "maxSubmissions": 1,
+            "costCeiling": null,
+            "estimate": {
+              "kind": "known",
+              "amount": {
+                "amount": 1,
+                "unit": "generations"
+              },
+              "basis": {
+                "en": "1 simulated generation(s), 1 per image",
+                "pt-BR": "1 geração(ões) simulada(s), 1 por imagem"
+              }
+            }
+          },
+          "operation": "generate_asset",
+          "params": {
+            "family": "character",
+            "kind": "base",
+            "logicalSize": [
+              48,
+              48
+            ],
+            "transparent": true,
+            "variants": 1,
+            "backgroundKey": null
+          }
+        },
+        "planDigest": "f8d7d47e4d868da40bfc2e0f425e1077041e2bceea7491efd09ae9c79c48168b",
+        "targetAssetId": "ast_961012e1a5764e4c95d6977142487d3e"
+      },
+      "parts": [
+        {
+          "partKey": "image:v1",
+          "remoteState": "completed",
+          "remoteId": "sim_df9176c9",
+          "submitCount": 1,
+          "rawSaved": true,
+          "processed": true,
+          "cost": {
+            "amount": 1,
+            "unit": "generations"
+          }
+        }
+      ],
+      "summary": {
+        "submissions": 1,
+        "cost": [
+          {
+            "unit": "generations",
+            "amount": 1
+          }
+        ],
+        "uncertainParts": 0
+      },
+      "actions": {
+        "canCancel": false,
+        "canRetry": false,
+        "retryMayCharge": false
+      }
+    }
+  ]
+}

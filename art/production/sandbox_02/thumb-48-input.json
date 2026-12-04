@@ -1,0 +1,20 @@
+{
+  "kind": "local_process",
+  "request": {
+    "recipe": {
+      "maxSize": 48,
+      "version": 1
+    },
+    "operation": "make_thumbnail",
+    "inputs": [
+      {
+        "ref": {
+          "revisionId": "rev_dfcba03b4b904c5e88df8f8adaaf2316",
+          "kind": "revision",
+          "fileKey": "raw"
+        },
+        "role": "source"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "operation": "generate_asset",
+  "providerProfileId": "codex-local",
+  "language": "en",
+  "brief": "Create production pixel art SPRITES/TILES, not a game screenshot. Match the attached BUSHWHACKER concept-board style: chunky readable pixel clusters, selective dark outlines, simplified sturdy shapes, olive gear, ochre vegetation, cool gray-blue water, warm brown timber. Orthogonal top-down three-quarter view, never isometric. No photographic speckles, painterly shading or anti-aliasing. No fixed color budget. No captions, text, frame or interface. EXACT ATLAS: 3 columns x 2 rows, cells 128x128px, total 384x256px, zero margin and zero spacing. Cell content never crosses a cell boundary. Six isolated dugout furniture sprites on transparent cells, front-facing three-quarter top-down view. Row 1: narrow cot with gray blanket; tall olive equipment wardrobe; long wooden table, bare top. Row 2: wooden tool workbench; stacked wooden supply crates; small warm amber wall lantern. Entire object per cell with 6px clearance. No floor, room or backdrop. The atlas/grid requirement overrides generic single-item wording.",
+  "references": [
+    {
+      "uploadId": "upl_10fa1f1bf2f24dfd95f93a89738880b1",
+      "role": "style",
+      "instruction": "Match visual language only. Ignore all text, borders, infographic layout and unrelated objects."
+    },
+    {
+      "uploadId": "upl_0e8f0acbf3704a4e9104a6a7194d9d70",
+      "role": "style",
+      "instruction": "Match visual language only. Ignore all text, borders, infographic layout and unrelated objects."
+    }
+  ],
+  "params": {
+    "family": "item",
+    "kind": "misc",
+    "logicalSize": [
+      384,
+      256
+    ],
+    "transparent": true,
+    "variants": 1
+  }
+}

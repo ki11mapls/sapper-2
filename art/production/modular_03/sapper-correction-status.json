@@ -1,0 +1,127 @@
+{
+  "job": {
+    "id": "job_74c0e891375d4ff9af1b4dd8b4b98013",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "kind": "generation",
+    "state": "succeeded",
+    "stage": "publish",
+    "attemptCount": 1,
+    "maxAttempts": 3,
+    "cancelRequested": false,
+    "nextRunAt": "2026-12-04T05:22:35.379Z",
+    "createdAt": "2026-12-04T05:22:35.379Z",
+    "updatedAt": "2026-12-04T05:25:07.322Z",
+    "finishedAt": "2026-12-04T05:25:07.322Z",
+    "error": null,
+    "result": {
+      "assetId": "ast_71ced8fa782f49649cda8e25782a8b95",
+      "revisionIds": [
+        "rev_9ecd96fd41734ccb9580c6c578793600"
+      ],
+      "cost": [
+        {
+          "unit": "generations",
+          "amount": 1
+        }
+      ]
+    },
+    "request": {
+      "plan": {
+        "planVersion": 1,
+        "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+        "styleRevisionId": "sty_a7ec0126bae64d1aa3595dc58dc6bb47",
+        "recipeRevisionId": "builtin-item-icon-v1",
+        "providerProfileId": "codex-local",
+        "prompt": {
+          "brief": "BUSHWHACKER character SPRITE ATLAS, not an item icon or scene. STRICT TOP-DOWN THREE-QUARTER CAMERA for EVERY frame, like the existing Godot prototype and ZERO Sievert. Camera elevated about 40 degrees down toward ground; see helmet crown and top shoulder planes. NEVER eye-level, side-view platformer, pure lateral profile or orthographic front elevation. Facing east/west changes the character ground-plane direction, NOT camera elevation. Legs visibly foreshortened by elevated camera. Match references ONLY for chunky pixel clusters, olive helmet, ochre vest with pouches, olive trousers, dark boots and selective dark outline; do not copy camera from reference side silhouettes. EXACT 2 columns x 4 rows on 256x512 transparent canvas, 128px cells, no gutters. Rows SOUTH, EAST, NORTH, WEST. Column 1 idle, column 2 modest walking step. Identical outfit and proportions, one adult sapper per cell, empty hands, feet at y=116 in each cell, clear margins. East/west must show helmet top and top of shoulders, with compact foreshortened torso, NOT tall flat side silhouettes. No text, captions, background or cast shadow; no anti-aliasing or photographic noise. The atlas layout overrides generic single-item wording.",
+          "compiled": "Pixel art item sprite for a 256×512 game icon: BUSHWHACKER character SPRITE ATLAS, not an item icon or scene. STRICT TOP-DOWN THREE-QUARTER CAMERA for EVERY frame, like the existing Godot prototype and ZERO Sievert. Camera elevated about 40 degrees down toward ground; see helmet crown and top shoulder planes. NEVER eye-level, side-view platformer, pure lateral profile or orthographic front elevation. Facing east/west changes the character ground-plane direction, NOT camera elevation. Legs visibly foreshortened by elevated camera. Match references ONLY for chunky pixel clusters, olive helmet, ochre vest with pouches, olive trousers, dark boots and selective dark outline; do not copy camera from reference side silhouettes. EXACT 2 columns x 4 rows on 256x512 transparent canvas, 128px cells, no gutters. Rows SOUTH, EAST, NORTH, WEST. Column 1 idle, column 2 modest walking step. Identical outfit and proportions, one adult sapper per cell, empty hands, feet at y=116 in each cell, clear margins. East/west must show helmet top and top of shoulders, with compact foreshortened torso, NOT tall flat side silhouettes. No text, captions, background or cast shadow; no anti-aliasing or photographic noise. The atlas layout overrides generic single-item wording.. Single isolated object, centered, no frame, no inventory slot, no decorative border, no text. Transparent background. True pixel art: crisp square pixels on a coarse grid, no anti-aliasing, no blur. Image 1: style (lighting, outline, finish) — Equipment colors and chunky clusters ONLY. Do NOT copy eye-level/profile camera: every generated view must use elevated top-down 3/4.. Image 2: style (lighting, outline, finish) — Match visual language only. Ignore all text, borders, infographic layout and unrelated objects.. 1px dark outline, light from the NW, high detail. Prefer these colors: near black, dark gray, brown, gray, yellow, red.",
+          "language": "en"
+        },
+        "sources": [
+          {
+            "ordinal": 0,
+            "uploadId": "upl_10fa1f1bf2f24dfd95f93a89738880b1",
+            "sha256": "3b376650ad8939ae653c4ec1e3a2d7d8ae863939305133287c6c258682c0c3e4",
+            "role": "style"
+          },
+          {
+            "ordinal": 1,
+            "uploadId": "upl_0e8f0acbf3704a4e9104a6a7194d9d70",
+            "sha256": "7a5cce538039abba5786f671a2d794d3f3d825d96a943c1c1f7e3b50e5c36ff6",
+            "role": "style"
+          }
+        ],
+        "requiredCapabilities": [
+          "text_to_image",
+          "alpha_output",
+          "image_references"
+        ],
+        "parts": [
+          {
+            "partKey": "image:v1",
+            "unit": "image",
+            "label": "Variante 1"
+          }
+        ],
+        "limits": {
+          "maxSubmissions": 1,
+          "costCeiling": null,
+          "estimate": {
+            "kind": "known",
+            "amount": {
+              "amount": 1,
+              "unit": "generations"
+            },
+            "basis": {
+              "en": "1 Codex turn(s) with one image each, taken from the plan's quota (with API-key login, billed to the API account)",
+              "pt-BR": "1 turno(s) do Codex com uma imagem cada, descontado(s) da cota do plano (com login por chave de API, cobrado na conta da API)"
+            }
+          }
+        },
+        "operation": "generate_asset",
+        "params": {
+          "family": "item",
+          "kind": "misc",
+          "logicalSize": [
+            256,
+            512
+          ],
+          "transparent": true,
+          "variants": 1,
+          "backgroundKey": null
+        }
+      },
+      "planDigest": "bbc9408787c8b3e1d31de311feecfd84829e90247d77e065ead06d4624b94daf",
+      "targetAssetId": "ast_71ced8fa782f49649cda8e25782a8b95"
+    },
+    "parts": [
+      {
+        "partKey": "image:v1",
+        "remoteState": "completed",
+        "remoteId": null,
+        "submitCount": 1,
+        "rawSaved": true,
+        "processed": true,
+        "cost": {
+          "amount": 1,
+          "unit": "generations"
+        }
+      }
+    ],
+    "summary": {
+      "submissions": 1,
+      "cost": [
+        {
+          "unit": "generations",
+          "amount": 1
+        }
+      ],
+      "uncertainParts": 0
+    },
+    "actions": {
+      "canCancel": false,
+      "canRetry": false,
+      "retryMayCharge": false
+    }
+  }
+}

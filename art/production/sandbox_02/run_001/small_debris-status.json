@@ -1,0 +1,112 @@
+{
+  "job": {
+    "id": "job_6b3ed1a6537b40a8bfa363cbf606f8a1",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "kind": "generation",
+    "state": "succeeded",
+    "stage": "publish",
+    "attemptCount": 1,
+    "maxAttempts": 3,
+    "cancelRequested": false,
+    "nextRunAt": "2026-12-03T16:58:03.584Z",
+    "createdAt": "2026-12-03T16:58:03.584Z",
+    "updatedAt": "2026-12-03T17:14:56.08Z",
+    "finishedAt": "2026-12-03T17:14:56.08Z",
+    "error": null,
+    "result": {
+      "assetId": "ast_e10ddaa022784191a0dc5eae877079b4",
+      "revisionIds": [
+        "rev_c284b83aaba64bed8a32b77d7201e3c3"
+      ],
+      "cost": [
+        {
+          "unit": "generations",
+          "amount": 1
+        }
+      ]
+    },
+    "request": {
+      "plan": {
+        "planVersion": 1,
+        "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+        "styleRevisionId": "sty_a7ec0126bae64d1aa3595dc58dc6bb47",
+        "recipeRevisionId": "builtin-map-object-image-v1",
+        "providerProfileId": "codex-local",
+        "prompt": {
+          "brief": "BUSHWHACKER Art Sandbox 02. Orthogonal top-down three-quarter view, never isometric. ZERO Sievert perspective and scale, Darkwood damp ominous atmosphere, Graveyard Keeper organic forms, Eastward purposeful pixel detail. Isolated swamp in a prolonged conflict. Worn damp materials, muted olive, peat and weathered bark, readable silhouettes. No fixed color-count limit: prioritize coherent tonal groups, material identity and readability, no dithering or random micro-noise. Soft overcast light from upper left; no baked cast shadow, no text or border. Canvas 64x64 pixels represents 32x32 world units at provisional density 2. Hero height 46.5 world units. One small abandoned rusty military utility canister, dented and muddy with a frayed strap, no insignia or text. Occupied height 10-18 world units, small relative to 46.5-unit hero. Transparent background.",
+          "compiled": "A single pixel art map object for a game, three-quarter top-down view: BUSHWHACKER Art Sandbox 02. Orthogonal top-down three-quarter view, never isometric. ZERO Sievert perspective and scale, Darkwood damp ominous atmosphere, Graveyard Keeper organic forms, Eastward purposeful pixel detail. Isolated swamp in a prolonged conflict. Worn damp materials, muted olive, peat and weathered bark, readable silhouettes. No fixed color-count limit: prioritize coherent tonal groups, material identity and readability, no dithering or random micro-noise. Soft overcast light from upper left; no baked cast shadow, no text or border. Canvas 64x64 pixels represents 32x32 world units at provisional density 2. Hero height 46.5 world units. One small abandoned rusty military utility canister, dented and muddy with a frayed strap, no insignia or text. Occupied height 10-18 world units, small relative to 46.5-unit hero. Transparent background.. Whole object visible and centered, standing on the bottom of the frame, nothing else. Transparent background. Crisp square pixels on a 64×64 grid, coherent colors, no fixed color count; suggested tones: near black, dark gray, brown, gray, yellow, red. Light from the top left.",
+          "language": "en"
+        },
+        "sources": [],
+        "requiredCapabilities": [
+          "text_to_image",
+          "alpha_output"
+        ],
+        "parts": [
+          {
+            "partKey": "image:object-1",
+            "unit": "image",
+            "label": "Prop · candidata 1"
+          }
+        ],
+        "limits": {
+          "maxSubmissions": 1,
+          "costCeiling": null,
+          "estimate": {
+            "kind": "known",
+            "amount": {
+              "amount": 1,
+              "unit": "generations"
+            },
+            "basis": {
+              "en": "1 Codex turn(s) with one image each, taken from the plan's quota (with API-key login, billed to the API account)",
+              "pt-BR": "1 turno(s) do Codex com uma imagem cada, descontado(s) da cota do plano (com login por chave de API, cobrado na conta da API)"
+            }
+          }
+        },
+        "operation": "generate_map_object",
+        "params": {
+          "logicalSize": [
+            64,
+            64
+          ],
+          "projection": "three_quarter",
+          "transparent": true,
+          "backgroundKey": null,
+          "variants": 1
+        }
+      },
+      "planDigest": "e92759c74c3200473380ef1fe073f03b3b91dab2a4df35d39cf98f4982095686",
+      "targetAssetId": "ast_e10ddaa022784191a0dc5eae877079b4"
+    },
+    "parts": [
+      {
+        "partKey": "image:object-1",
+        "remoteState": "completed",
+        "remoteId": null,
+        "submitCount": 1,
+        "rawSaved": true,
+        "processed": true,
+        "cost": {
+          "amount": 1,
+          "unit": "generations"
+        }
+      }
+    ],
+    "summary": {
+      "submissions": 1,
+      "cost": [
+        {
+          "unit": "generations",
+          "amount": 1
+        }
+      ],
+      "uncertainParts": 0
+    },
+    "actions": {
+      "canCancel": false,
+      "canRetry": false,
+      "retryMayCharge": false
+    }
+  }
+}

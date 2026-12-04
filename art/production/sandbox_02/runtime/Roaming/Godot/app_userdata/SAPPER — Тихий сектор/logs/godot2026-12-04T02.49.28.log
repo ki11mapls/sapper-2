@@ -1,0 +1,20 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 596.49 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+SANDBOX_CAPTURE body_48_internal_640 (640, 360)
+SANDBOX_CAPTURE body_64_internal_640 (640, 360)
+SANDBOX_CAPTURE body_96_internal_640 (640, 360)
+SANDBOX_CAPTURE body_128_internal_640 (640, 360)
+SANDBOX_CAPTURE body_48_internal_1280 (1280, 720)
+SANDBOX_CAPTURE body_64_internal_1280 (1280, 720)
+SANDBOX_CAPTURE body_96_internal_1280 (1280, 720)
+SANDBOX_CAPTURE body_128_internal_1280 (1280, 720)
+SANDBOX_CAPTURE camera_0 (1280, 720)
+SANDBOX_CAPTURE camera_1 (1280, 720)
+SANDBOX_CAPTURE camera_2 (1280, 720)
+SANDBOX_CAPTURE camera_3 (1280, 720)
+SANDBOX_CAPTURE light_prototype (1280, 720)
+SANDBOX_CAPTURE light_moody (1280, 720)
+SANDBOX_CAPTURE light_readable (1280, 720)
+SANDBOX_CHECKS_OK: equal body, equal coverage, internal resolutions, lighting sliders
+ART_SANDBOX_02_COMPLETE

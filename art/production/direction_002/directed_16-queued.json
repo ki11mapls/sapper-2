@@ -1,0 +1,68 @@
+{
+  "job": {
+    "id": "job_73ad104658dc4d1db8b34fdc428985ed",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "kind": "local_process",
+    "state": "queued",
+    "stage": "prepare",
+    "attemptCount": 0,
+    "maxAttempts": 3,
+    "cancelRequested": false,
+    "nextRunAt": "2026-12-03T16:24:31.862Z",
+    "createdAt": "2026-12-03T16:24:31.862Z",
+    "updatedAt": "2026-12-03T16:24:31.862Z",
+    "finishedAt": null,
+    "error": null,
+    "result": null,
+    "request": {
+      "operation": "apply_palette",
+      "inputs": [
+        {
+          "role": "source",
+          "ref": {
+            "kind": "revision",
+            "revisionId": "rev_dfcba03b4b904c5e88df8f8adaaf2316",
+            "fileKey": "image"
+          },
+          "sha256": "e50d9e75f3616b89b645238126438982b4ba1e42795f1d37336087fcad38baaf"
+        }
+      ],
+      "recipe": {
+        "version": 1,
+        "colors": [
+          "#1A1A17",
+          "#2E3328",
+          "#4A5541",
+          "#7A6A53",
+          "#9C8F7A",
+          "#C3B99F",
+          "#8B3A36",
+          "#D46A4F",
+          "#25291F",
+          "#3C4332",
+          "#5C6349",
+          "#655B45",
+          "#86785F",
+          "#ABA084",
+          "#4C4F43",
+          "#747664"
+        ],
+        "tieBreak": "lowest_index",
+        "dither": false,
+        "metric": "srgb8_squared"
+      }
+    },
+    "parts": [],
+    "summary": {
+      "submissions": 0,
+      "cost": [],
+      "uncertainParts": 0
+    },
+    "actions": {
+      "canCancel": true,
+      "canRetry": false,
+      "retryMayCharge": false
+    }
+  },
+  "created": true
+}

@@ -1,0 +1,4 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://tests/art_sandbox_02/asset_gallery.gd" id="1"]
+[node name="EnvironmentCandidateGallery" type="Control"]
+script = ExtResource("1")

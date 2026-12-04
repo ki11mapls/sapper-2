@@ -1,0 +1,22 @@
+{
+  "operation": "generate_scene",
+  "providerProfileId": "codex-local",
+  "projection": "three_quarter",
+  "logicalSize": [
+    512,
+    288
+  ],
+  "brief": "BUSHWHACKER Professional Selection, a cohesive playable-looking pixel art screenshot. Orthogonal top-down three-quarter view like ZERO Sievert, never isometric or eye-level. Stylized readable pixel art: large deliberate pixel clusters, selective dark outlines, simplified sturdy forms, large helmet, readable vest pouches and boots. NOT painterly realism, NOT tiny speckled photographic textures. Darkwood atmosphere, Graveyard Keeper organic forms, Eastward purposeful pixel details. Olive gear, ochre reeds, weathered warm browns and cool gray-blue water; coherent hues, no fixed color count. One adult sapper in olive helmet and ochre tactical vest, dark olive trousers and dark boots, about 36-40 pixels tall. Keep a clear silhouette and readable surroundings. No text, captions, UI, collage, frame or logo. A swamp field operation around a derelict pump station.",
+  "composition": "One continuous gameplay screen. Low weathered concrete pump building upper right, visible front and shallow roof, rusty exterior pipe and doorway. Organic muddy path crosses center toward building. Gray-blue shallow swamp water left, ochre reeds and grass islands, gnarled bare trees and bushes at edges. Sapper at center-left holds a metal detector coil toward ground. Red route flags with thin cord lead toward doorway. Keep route readable, no geometric square shoreline.",
+  "lighting": "Cool overcast wet dusk with warm muted ochre vegetation. Small warm glow near pump doorway. Dark peripheral foliage, readable midtone path and hero.",
+  "requiredElements": [
+    "pump building and rusty pipe",
+    "gray-blue swamp water",
+    "organic muddy shore",
+    "ochre reeds and bushes",
+    "one sapper with metal detector",
+    "red route flags and cord"
+  ],
+  "variants": 1,
+  "language": "en"
+}

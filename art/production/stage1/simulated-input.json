@@ -1,0 +1,16 @@
+{
+  "providerProfileId": "simulated",
+  "brief": "PIPELINE SMOKE TEST ONLY. Single military swamp sapper, strict overhead 90 degree top-down view, facing screen south, transparent background. No isometric or three-quarter view. This simulated placeholder is not approved production artwork.",
+  "operation": "generate_asset",
+  "params": {
+    "family": "character",
+    "variants": 1,
+    "kind": "base",
+    "transparent": true,
+    "logicalSize": [
+      48,
+      48
+    ]
+  },
+  "language": "en"
+}

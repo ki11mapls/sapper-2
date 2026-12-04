@@ -1,0 +1,32 @@
+{
+  "kind": "local_process",
+  "request": {
+    "operation": "compose_layers",
+    "recipe": {
+      "canvas": [
+        48,
+        48
+      ],
+      "layers": [
+        {
+          "offset": [
+            1,
+            1
+          ],
+          "inputOrdinal": 0
+        }
+      ],
+      "version": 1
+    },
+    "inputs": [
+      {
+        "role": "layer",
+        "ref": {
+          "kind": "job_output",
+          "jobId": "job_66d81305ebfc4858adf595002a36948e",
+          "outputIndex": 0
+        }
+      }
+    ]
+  }
+}

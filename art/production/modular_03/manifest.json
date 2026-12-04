@@ -1,0 +1,103 @@
+[
+  {
+    "key": "sapper",
+    "columns": 2,
+    "rows": 4,
+    "cell": 128,
+    "frames": [
+      "S_idle",
+      "S_step",
+      "E_idle",
+      "E_step",
+      "N_idle",
+      "N_step",
+      "W_idle",
+      "W_step"
+    ]
+  },
+  {
+    "key": "terrain",
+    "columns": 3,
+    "rows": 2,
+    "cell": 128,
+    "frames": [
+      "mud",
+      "grass",
+      "water",
+      "floor",
+      "wall",
+      "path"
+    ]
+  },
+  {
+    "key": "vegetation",
+    "columns": 2,
+    "rows": 2,
+    "cell": 256,
+    "frames": [
+      "pine",
+      "broadleaf",
+      "bush",
+      "reeds"
+    ]
+  },
+  {
+    "key": "furniture",
+    "columns": 3,
+    "rows": 2,
+    "cell": 128,
+    "frames": [
+      "bed",
+      "cabinet",
+      "table",
+      "bench",
+      "crates",
+      "lamp"
+    ]
+  },
+  {
+    "key": "equipment",
+    "columns": 3,
+    "rows": 2,
+    "cell": 128,
+    "frames": [
+      "radio",
+      "map",
+      "detector",
+      "flag",
+      "reel",
+      "canister"
+    ]
+  },
+  {
+    "key": "outside",
+    "columns": 2,
+    "rows": 2,
+    "cell": 128,
+    "frames": [
+      "log",
+      "tank",
+      "pipe",
+      "stump"
+    ]
+  },
+  {
+    "key": "transitions",
+    "columns": 2,
+    "rows": 1,
+    "cell": 128,
+    "frames": [
+      "grass_edge",
+      "water_edge"
+    ]
+  },
+  {
+    "key": "pump",
+    "columns": 1,
+    "rows": 1,
+    "cell": 384,
+    "frames": [
+      "pump"
+    ]
+  }
+]

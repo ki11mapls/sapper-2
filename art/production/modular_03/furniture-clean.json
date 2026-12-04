@@ -1,0 +1,183 @@
+{
+  "job": {
+    "id": "job_08560e8d7bd04cc2894881266f777f68",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "kind": "local_process",
+    "state": "queued",
+    "stage": "prepare",
+    "attemptCount": 0,
+    "maxAttempts": 3,
+    "cancelRequested": false,
+    "nextRunAt": "2026-12-04T05:24:36.134Z",
+    "createdAt": "2026-12-04T05:24:36.134Z",
+    "updatedAt": "2026-12-04T05:24:36.134Z",
+    "finishedAt": null,
+    "error": null,
+    "result": null,
+    "request": {
+      "operation": "remove_background_flood",
+      "inputs": [
+        {
+          "role": "source",
+          "ref": {
+            "kind": "revision",
+            "revisionId": "rev_f9e7f9a5237f4b65a46a4dfb00f2606f",
+            "fileKey": "image"
+          },
+          "sha256": "8321caacb52a32c749b0dc01173f359f197aef25695f3c47a10334d3f792abf3"
+        }
+      ],
+      "recipe": {
+        "tolerance": 65,
+        "connectivity": 4,
+        "seeds": {
+          "points": [
+            [
+              280,
+              203
+            ],
+            [
+              180,
+              201
+            ],
+            [
+              249,
+              182
+            ],
+            [
+              244,
+              201
+            ],
+            [
+              240,
+              175
+            ],
+            [
+              128,
+              202
+            ],
+            [
+              102,
+              204
+            ],
+            [
+              252,
+              148
+            ],
+            [
+              132,
+              204
+            ],
+            [
+              264,
+              200
+            ],
+            [
+              253,
+              199
+            ],
+            [
+              180,
+              205
+            ],
+            [
+              249,
+              173
+            ],
+            [
+              244,
+              179
+            ],
+            [
+              92,
+              202
+            ],
+            [
+              208,
+              203
+            ],
+            [
+              251,
+              155
+            ],
+            [
+              134,
+              203
+            ],
+            [
+              86,
+              202
+            ],
+            [
+              187,
+              203
+            ],
+            [
+              252,
+              202
+            ],
+            [
+              197,
+              200
+            ],
+            [
+              254,
+              195
+            ],
+            [
+              212,
+              200
+            ],
+            [
+              205,
+              201
+            ],
+            [
+              252,
+              140
+            ],
+            [
+              206,
+              202
+            ],
+            [
+              96,
+              205
+            ],
+            [
+              188,
+              205
+            ],
+            [
+              97,
+              201
+            ],
+            [
+              78,
+              205
+            ],
+            [
+              271,
+              201
+            ]
+          ],
+          "borders": true
+        },
+        "color": "#FFFFFF",
+        "version": 1
+      }
+    },
+    "parts": [],
+    "summary": {
+      "submissions": 0,
+      "cost": [],
+      "uncertainParts": 0
+    },
+    "actions": {
+      "canCancel": true,
+      "canRetry": false,
+      "retryMayCharge": false
+    }
+  },
+  "created": true
+}

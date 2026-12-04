@@ -1,0 +1,165 @@
+{
+  "asset": {
+    "id": "ast_ddf25d82f4df4c2dbc3402b174dffd48",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "family": "map",
+    "kind": "object",
+    "name": "AS02_001_fallen_log",
+    "approvedRevisionId": null,
+    "archivedAt": null,
+    "createdAt": "2026-12-03T16:58:03.431Z",
+    "updatedAt": "2026-12-03T17:13:24.775Z"
+  },
+  "revisions": [
+    {
+      "id": "rev_7fae697eac3e433e863f0cac8c00bf1e",
+      "assetId": "ast_ddf25d82f4df4c2dbc3402b174dffd48",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "number": 1,
+      "status": "candidate",
+      "predecessorId": null,
+      "styleRevisionId": "sty_a7ec0126bae64d1aa3595dc58dc6bb47",
+      "payload": {
+        "projection": "three_quarter",
+        "fileId": "image",
+        "rect": [
+          0,
+          0,
+          160,
+          96
+        ],
+        "logicalSize": [
+          160,
+          96
+        ],
+        "supportPoint": [
+          80,
+          96
+        ],
+        "footprintCells": [
+          1,
+          1
+        ],
+        "collision": [],
+        "occlusionAboveY": null
+      },
+      "payloadDigest": "b40a1df9b920ea3e1449bfef6e6b87faf779ed138ef479af4fd279f6545f0700",
+      "origin": "generation",
+      "jobAttemptId": "att_0fbc979c7ad549ca970f051c7d3a638e",
+      "technicalReport": {
+        "operation": "generate_map_object",
+        "routeLabel": {
+          "pt-BR": "Modelo de imagem com fundo transparente ou cor-chave removida localmente",
+          "en": "Image model with a transparent background or a key color removed locally"
+        },
+        "partKey": "image:object-1",
+        "remoteId": null,
+        "requestedSize": [
+          160,
+          96
+        ],
+        "receivedSize": [
+          1619,
+          971
+        ],
+        "partialAlpha": true,
+        "steps": [
+          {
+            "operation": "unzoom",
+            "detected": true,
+            "agreementOver": "image",
+            "cell": [
+              6.797,
+              6.797
+            ],
+            "grid": [
+              237,
+              142
+            ],
+            "offset": [
+              3.8,
+              2.6
+            ],
+            "agreement": 0.9882,
+            "tried": [
+              {
+                "cell": 6.83,
+                "agreement": 0.9882
+              }
+            ]
+          },
+          {
+            "operation": "fit_logical",
+            "sourceSize": [
+              208,
+              125
+            ],
+            "targetSize": [
+              160,
+              96
+            ],
+            "factor": 1.3020833333333333,
+            "method": "block_mode",
+            "lossless": false,
+            "fittedSize": [
+              160,
+              96
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "contentRect": [
+              14,
+              20,
+              208,
+              105
+            ],
+            "alphaBinarized": 8018
+          }
+        ],
+        "warnings": [
+          {
+            "en": "Non-integer factor 1.30: each pixel gets its block's majority color; thin outlines may disappear — review it",
+            "pt-BR": "Fator 1.30 não inteiro: cada pixel recebe a cor majoritária do seu bloco; contornos finos podem sumir — revise"
+          },
+          {
+            "pt-BR": "Colisão vazia e footprint 1×1 até revisão: o prompt não cria colisão confiável",
+            "en": "Empty collision and 1×1 footprint until review: the prompt does not create reliable collision"
+          }
+        ]
+      },
+      "createdAt": "2026-12-03T17:13:24.775Z",
+      "files": [
+        {
+          "id": "fil_503f18f153434ca3bb6feb7370178a57",
+          "role": "normalized",
+          "idx": 0,
+          "fileKey": "image",
+          "sha256": "5ece1a1b46d48f6c6ca6fc4982f8326914a94abf3e91e4376ecfdaf07ff375ea",
+          "mime": "image/png",
+          "bytes": 13388,
+          "metadata": {
+            "width": 160,
+            "height": 96,
+            "rgbaSha256": "2385bf56b861069bba0f3dc057b9704a775128e6881ef11473fb8b867ad1e630"
+          }
+        },
+        {
+          "id": "fil_785245337b254411a51a87d8c8fdc5b9",
+          "role": "raw",
+          "idx": 0,
+          "fileKey": "raw",
+          "sha256": "7fabbfc76cf765ae8e341fd700ee6528f47785f28af718c155cf42b3ffe5dd45",
+          "mime": "image/png",
+          "bytes": 661275,
+          "metadata": {
+            "source": "provider_raw",
+            "index": 0
+          }
+        }
+      ]
+    }
+  ],
+  "lineage": {}
+}

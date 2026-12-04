@@ -1,0 +1,330 @@
+[
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scenes\\base.tscn",
+    "Hash": "F29EE5E869E81009C3A2B397ADA7389F8A3C293229149AC4B4F52DC28547DF15"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scenes\\dugout.tscn",
+    "Hash": "42727831EF53F8E36A55A121888A113EBD339284C820E9BBC223A2B1736B5892"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scenes\\main.tscn",
+    "Hash": "257215038BEDD9A442BE8A4810E44FEB64F49586A65B88ABA32B5C43D7AD78C3"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scenes\\operation.tscn",
+    "Hash": "B7862B0DDC299DE17A6A95CC2CDBE4C206601E316E0D16553B1C1F6354241900"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scenes\\swamp_operation.tscn",
+    "Hash": "7074F9C15594D37C988EF9F18B60B0EE22188449B3D132C9114E3CBC175CC04D"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\annotation_system.gd",
+    "Hash": "04BD700370FA196C5DA96BD83F254A2DDC7A92DF2C3B3AC131927048A2C2AF16"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\annotation_system.gd.uid",
+    "Hash": "E893E672FE4359D0C2FFE86B0304C769311E497275D9E8CA5DD6770D97E8DAFF"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\anomaly_generator.gd",
+    "Hash": "ACE8464C48F7B00500944C60FAD78A3C55B1A788C6389187833E3DC17F7BE8C3"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\anomaly_generator.gd.uid",
+    "Hash": "C8B604882AB59B40068770CD07E869664598F0404CE840451B7F2F77FD4A62B5"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\anomaly_system.gd",
+    "Hash": "292918890D84ACEDBF2CD6807AA1DE1B48095C701F9EFD0D4C22EB7140DD0BE4"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\anomaly_system.gd.uid",
+    "Hash": "0002D025CC8B48559332133DF2AB261CFD6C8A93E09E63F591D974B5BDDFC8E1"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\audio_manager.gd",
+    "Hash": "F9DCF64CB46784D7CEE38D96F7CFC019635BA25897247A228AFEC2F9401DC117"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\audio_manager.gd.uid",
+    "Hash": "78884894F45DECA80BE19D81912480A017B4E49BD52B724CB503613AAEBD27DB"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\contract_manager.gd",
+    "Hash": "1B7A4553DBD8EC041D45C338595161296ACC3027D92AE8B8FD03D92E968BCCB4"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\contract_manager.gd.uid",
+    "Hash": "14C6E393C8217959101C52D8ABD353A51874341BDA206DC8ECF74503BFB2BEA1"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\device_readout.gd",
+    "Hash": "E4C44A420E66A92363214918060B2497C6B0868C0760A4D578A60948C4156091"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\device_readout.gd.uid",
+    "Hash": "A57B5FC0BD3210D49C18876DD5D20D3CC30F91CB14E78624C5BFFC9DD4225F18"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\economy_system.gd",
+    "Hash": "94CA724276426F21EBA18021E54914A99E5ACB370ADD52078FA5ABA7E6A972C0"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\economy_system.gd.uid",
+    "Hash": "CDEB620A83785B33E0D812D81071061E168013F33042472D92D1D1A8F67DA27E"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\equipment_system.gd",
+    "Hash": "8AEBBAB94D67E2E7E15CAA3664C864086B3428457823CBCE5D8F223EF861DBD6"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\equipment_system.gd.uid",
+    "Hash": "DC34FBC8371CC1820E50D5EE04569E7AC0098014B4DC699AE52DA318E5EB79FE"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\game_state.gd",
+    "Hash": "7586736ADBCFC72378509FCE7CE939A8A97D40819D685240A12031FFDB87429A"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\game_state.gd.uid",
+    "Hash": "8954C0D109F641495F20BB80C26AC297BB9BC62E93EC1677C63609BC30647D87"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\inventory_system.gd",
+    "Hash": "6DFE65766C64CCDDCB81123670566AACE4B7DF8A4F03F90CEFC171B100381E55"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\inventory_system.gd.uid",
+    "Hash": "5F029EC55E5EFE2C561E44F31DAF3B08F08E1B73D8497FE0B5DC2DC68A6B9682"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\level_manager.gd",
+    "Hash": "9417DB7C10C2CB387D82B5DA9189F76CBEEFF36F1194086E8922306AD6679193"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\level_manager.gd.uid",
+    "Hash": "5B64ED4956DC0096DEB88424D6D880FA8988F1729C7E8350A8C5516B27F346D5"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\main.gd",
+    "Hash": "D8BD5049B6C2FB3C08FEEBE48023C63DBF94D8F50F48F33542FBDF2DA5553134"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\main.gd.uid",
+    "Hash": "155E77E856FD411026BA37DBDA06561F1B3EFCFD3DEAA9207D877174E5C071BF"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\measurement_system.gd",
+    "Hash": "CF0B2111382F61A8D6B560E111378DD7215C4F2D500D614B3443A5E52DE56F5C"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\measurement_system.gd.uid",
+    "Hash": "2BEFFCB10EAD4E0D9F4EAF98A6A2517335F6BFCF7637F916A953AFB949904928"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\player_controller.gd",
+    "Hash": "22B6C0999C4983E638F6C6D3E2E9F2B571A1150CC8F8768B822AB916097F0C78"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\player_controller.gd.uid",
+    "Hash": "C03E01CA12F843DCB9DDAFD9EAB00E15DC644FCFED4F969B04D8C46D2BCFDF6A"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\save_manager.gd",
+    "Hash": "191086F7A26E7A508E912698F02D59F234F43B6CB3231B2A699D5D70BAC9FD3D"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\save_manager.gd.uid",
+    "Hash": "45A245B29C1C93CA9726E3456C9F917C229A30D4C5CCD79F16C61DD53696F899"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\tactical_map.gd",
+    "Hash": "A5F8DD4064A3B8372AD1CC36331371E3DF582C0DEDFDE7301E75D526F74F4B52"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\tactical_map.gd.uid",
+    "Hash": "1708F7F198EE69FE9C233D4385AA36111026C166141707BC8DB1F423216F56F4"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\ui_manager.gd",
+    "Hash": "28E093D8F1908D0C45246B8CE04B662AF92CF79979EB7C00F9D97D5EB85027D9"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\ui_manager.gd.uid",
+    "Hash": "5B1380B68F2C6EAFCECB42919EE7BBA0A327E1C213EF53AD24CDDBF87671F85F"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\world_grid.gd",
+    "Hash": "40F34A7B324337375CB6BDBD56C19F57DA4D5DEA626AE14C34EDABE80023A69E"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\world_grid.gd.uid",
+    "Hash": "1236CC9BC0BCDD06E8B1535A80F12733F03D494A788BB935AC69F1271E4CB78E"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\world_view.gd",
+    "Hash": "53CD96A5E6212315A5A0689C47FA947F842218BA3D56F71EFC6A003F4828D43E"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\scripts\\world_view.gd.uid",
+    "Hash": "1A328DA144452C86B5F92AC55FA96BB43BE9B2441103945E0EA2BE1BA33AB124"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\ambient_audio_controller.gd",
+    "Hash": "975AD85C648827A5B275A07A2AD233599BB2A8261C762E0BC7BADE19C70B728D"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\ambient_audio_controller.gd.uid",
+    "Hash": "898B0A14E2D8F0F470AF318EB0381F31CDD7383CB84AB041D3229D6C8E91D52D"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\detector_audio_controller.gd",
+    "Hash": "2302BA8571C7A1F445B235A00962E57D6184C843238D09C3A12B2380C8E3A2AF"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\detector_audio_controller.gd.uid",
+    "Hash": "3D1E9AC9CED6CE9D7ED16F3853BE59BCFA8647CDCA9BC526F283F8D1757F4ACE"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\detector_interface.gd",
+    "Hash": "B38E070E944975A4CD44BBDDC2D4665F35EE1BB23AF25B08379E152467FFC729"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\detector_interface.gd.uid",
+    "Hash": "C6FD82C5C72BC625AB50099C5BEBD4B95A20374EEE37FFC7CD8B57171C68AD7E"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\equipment_controller.gd",
+    "Hash": "C2199FAE0D5A71307BA0EE3F8221B05C783717AF32E2C7352FAD35B07C095803"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\equipment_controller.gd.uid",
+    "Hash": "349E90F6C0E891D457EBB4CB811044ABD02CE0EAA35B835F81089B083F446C85"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\field_anomalies.gd",
+    "Hash": "9704E50306B207B04DEBF16C4E086F357216F6722C455226BDDA10D630630E24"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\field_anomalies.gd.uid",
+    "Hash": "DA81BD8D66E005A78E7A11F86AA99C6E6A91FAC0059E42BA94D81FC0D5ABF0EB"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\field_ui.gd",
+    "Hash": "6B9E1BA4C15CCEA656FE4998DF5610D2D938D0EBDDB56EDE82689C5218EC1890"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\field_ui.gd.uid",
+    "Hash": "E312467611D531B3A61BC459D56EC5636BF2B83A532B40DF8C55CD223A6194C4"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\field_world.gd",
+    "Hash": "7A57AA91C7CE0EC65E7C5D2CD6885A80AFEE9585C35599F324B8E89CE92E193C"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\field_world.gd.uid",
+    "Hash": "9552E164B9068EEBB3B3788485E09F80E5F065246ED9527FD07EFDD898F94424"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\flag_system.gd",
+    "Hash": "4B980523BB37011B269D8DD50EBF11A7140FD4C301E1AEDC4F6E42B9F70EC80A"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\flag_system.gd.uid",
+    "Hash": "A70E77FDAF6AD251BB2E20991824F9EC46458FEB7ABBDC489C7E8BA678FCFCED"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\interaction_system.gd",
+    "Hash": "71D1203956075DC21C82ED4E08889877798924BF1B0A59C2E6A184D504EC07EC"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\interaction_system.gd.uid",
+    "Hash": "7583E6B20524155F9D3A4A286BA6E9C7BCE0FBB2631CDF75E3903781E5E90B0B"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\main.gd",
+    "Hash": "71A8DC05868F95F8E958EE03891092C7CC9AF819635072C68397A5D05A92A3E8"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\main.gd.uid",
+    "Hash": "E3A77585B24C4DA4F50A054E8F647EBE4342449FEBF2B5C9EBD981A1C6B0727F"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\metal_detector.gd",
+    "Hash": "C8327769EEBBF0A2550772BC5180FFF2A5D8A706BF232442596C9C5897134BC1"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\metal_detector.gd.uid",
+    "Hash": "0925A1709229F2AA761DCC50F59DE19BE8492700FB0B05AD7975EE6A1E8DC5DE"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\mission_manager.gd",
+    "Hash": "7B129AA4E274EF6D2FC00F14D3E789BD7D29A2ECDF8CB325A79A61BA658674D3"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\mission_manager.gd.uid",
+    "Hash": "5523457AC6EC8B4D5CB48CBA31E0EB6FB7798D3980E43B6DD2F378AA1AAB42E3"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\paper_map.gd",
+    "Hash": "EDDAB6058898BBE6729AD82240CDB04A450762A628DF4C1AEDCEC945D82078CB"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\paper_map.gd.uid",
+    "Hash": "35F3584041D662CE8F8BD10CDF0393F44FA65BB813978A5DEBE7428494B1BEA2"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\physical_flag.gd",
+    "Hash": "931E234FFE725E9E8B8C59301CE94B6B86B768C27276030532A98948DF90CAA3"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\physical_flag.gd.uid",
+    "Hash": "D3FBA093A989C9E102094AE13A3B935CB41297441EC9E81DB1DABD1DB359224A"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\radio_controller.gd",
+    "Hash": "2DC7635EC82F3C684304F3905A3A610A3010C55C518E3038779A19D442AC9AC5"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\radio_controller.gd.uid",
+    "Hash": "EEA9343574D9EAD7BD1E740B2B89BDDB234029C414C92CFFE25662BE1B78660B"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\radio_face.gd",
+    "Hash": "572DBD74711837B716752721DCCC0E297B478ED5FF8C41347D4417DDA73B226E"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\radio_face.gd.uid",
+    "Hash": "7FB2E5316A4995507568700B220FA1EC610307DEB594A13F0AE0A56F855A9102"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\route_marker_system.gd",
+    "Hash": "C4E700AA37A83EB3E63BD38A250D22A1DC87D0C30F4779C7FFE319FD30C6CC36"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\route_marker_system.gd.uid",
+    "Hash": "3D03543EE8F7D7C4DA6DED887A2EA0B70886C0DA3A176CC66522A3240819B457"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\world_state.gd",
+    "Hash": "E2506CAB1C93DAF3A50EEB74D3E49DDC24119842B5E716BB2E6705A4821E1F2C"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\field\\world_state.gd.uid",
+    "Hash": "51285D8E3E6BE2455B59DFD4F3CAB1E1EC757D10582856D8FC9A9084801C8563"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\data\\config.json",
+    "Hash": "48A13506D318C0B13B96726AEA0AAA4F92DCB9E0E13CD540A21917C84141039B"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\data\\field_config.json",
+    "Hash": "0C3C0B954D8A019C29D77CD983C41E81C751736F6AFCA23BECB92864D07C3F6E"
+  },
+  {
+    "Path": "C:\\Users\\Admin\\sapper\\project.godot",
+    "Hash": "611C35CAA19942D5AFBBB1E5647E15F0448089C7A282519AE9F81372BA422FE2"
+  }
+]

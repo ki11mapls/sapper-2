@@ -1,0 +1,395 @@
+{
+  "asset": {
+    "id": "ast_15c938d7b99b4c85a7d91ed2764b323e",
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "family": "item",
+    "kind": "misc",
+    "name": "Modular03_vegetation",
+    "approvedRevisionId": null,
+    "archivedAt": null,
+    "createdAt": "2026-12-04T05:07:21.889Z",
+    "updatedAt": "2026-12-04T05:13:18.267Z"
+  },
+  "revisions": [
+    {
+      "id": "rev_17b05f863b564d0f88e7572ccb0784c4",
+      "assetId": "ast_15c938d7b99b4c85a7d91ed2764b323e",
+      "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+      "number": 1,
+      "status": "candidate",
+      "predecessorId": null,
+      "styleRevisionId": "sty_a7ec0126bae64d1aa3595dc58dc6bb47",
+      "payload": {
+        "itemKey": "modular03_vegetation",
+        "representations": [
+          {
+            "role": "icon",
+            "state": "default",
+            "fileId": "image",
+            "rect": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "sourceOffset": [
+              0,
+              0
+            ],
+            "logicalSize": [
+              512,
+              512
+            ],
+            "pivot": [
+              256,
+              256
+            ]
+          }
+        ]
+      },
+      "payloadDigest": "16022659dce804cb4ae76acaac41116a9d70107dc9ea3fbaa9905d41e9770078",
+      "origin": "generation",
+      "jobAttemptId": "att_26aeafda06024cd7ad669c04c4ba6a95",
+      "technicalReport": {
+        "partKey": "image:v1",
+        "resultIndex": 0,
+        "candidatesInPart": 1,
+        "remoteId": null,
+        "requestedSize": [
+          512,
+          512
+        ],
+        "receivedSize": [
+          1254,
+          1254
+        ],
+        "sizeMatches": true,
+        "fittedToLogical": {
+          "sourceSize": [
+            256,
+            256
+          ],
+          "targetSize": [
+            512,
+            512
+          ],
+          "factor": 0.5,
+          "method": "nearest_upscale",
+          "lossless": true,
+          "fittedSize": [
+            468,
+            456
+          ],
+          "offset": [
+            22,
+            28
+          ],
+          "contentRect": [
+            15,
+            7,
+            234,
+            228
+          ],
+          "alphaBinarized": 26601,
+          "palette": {
+            "policy": "guided",
+            "visiblePixels": 73740,
+            "visibleColorsBefore": 12050,
+            "offPalettePixels": 73712,
+            "offPaletteColorCount": 12049,
+            "offPaletteColors": [
+              "#070b0c",
+              "#080b0e",
+              "#090a0f",
+              "#090b0e",
+              "#090d10",
+              "#0a0a0d",
+              "#0a0b0c",
+              "#0a0c0f",
+              "#0b0c0f",
+              "#0b0e0f",
+              "#0c0c0c",
+              "#0d0d0e",
+              "#0d0d10",
+              "#0d0e0c",
+              "#0d0f10",
+              "#0d100d",
+              "#0d100e",
+              "#0d1011",
+              "#0e090a",
+              "#0e0c0c",
+              "#0e0c0d",
+              "#0e0d0f",
+              "#0e0e10",
+              "#0e0f10",
+              "#0e100d",
+              "#0f0d0e",
+              "#0f0d10",
+              "#0f0e0d",
+              "#0f0e0f",
+              "#0f0e11",
+              "#0f0f0f",
+              "#0f0f11",
+              "#0f100b",
+              "#0f100f",
+              "#0f1010",
+              "#0f1110",
+              "#0f1314",
+              "#100d0e",
+              "#100e10",
+              "#100f0f",
+              "#100f10",
+              "#100f12",
+              "#10100f",
+              "#101010",
+              "#101012",
+              "#10110f",
+              "#101110",
+              "#101113",
+              "#101114",
+              "#110d0f",
+              "#110e0e",
+              "#110f0f",
+              "#110f10",
+              "#110f11",
+              "#11100e",
+              "#11100f",
+              "#111010",
+              "#111011",
+              "#111012",
+              "#111110",
+              "#111111",
+              "#111112",
+              "#111113",
+              "#11120f"
+            ],
+            "changedPixels": 0,
+            "usedIndices": [
+              0
+            ]
+          }
+        },
+        "steps": [
+          {
+            "operation": "unzoom",
+            "detected": true,
+            "agreementOver": "image",
+            "cell": [
+              4.898,
+              4.898
+            ],
+            "grid": [
+              256,
+              256
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "agreement": 0.9655,
+            "tried": [
+              {
+                "cell": 5.38,
+                "agreement": 0.9622,
+                "coarse": true
+              },
+              {
+                "cell": 5.29,
+                "agreement": 0.9645,
+                "coarse": true
+              },
+              {
+                "cell": 5.22,
+                "agreement": 0.9634,
+                "coarse": true
+              },
+              {
+                "cell": 5.22,
+                "agreement": 0.9651,
+                "coarse": true
+              },
+              {
+                "cell": 5.16,
+                "agreement": 0.9641,
+                "coarse": true
+              },
+              {
+                "cell": 5.12,
+                "agreement": 0.9633,
+                "coarse": true
+              },
+              {
+                "cell": 5.04,
+                "agreement": 0.9634,
+                "coarse": true
+              },
+              {
+                "cell": 4.98,
+                "agreement": 0.966,
+                "coarse": true
+              },
+              {
+                "cell": 4.96,
+                "agreement": 0.9645,
+                "coarse": true
+              },
+              {
+                "cell": 4.92,
+                "agreement": 0.9648,
+                "coarse": true
+              },
+              {
+                "cell": 4.9,
+                "agreement": 0.9655
+              }
+            ]
+          },
+          {
+            "operation": "fit_logical",
+            "sourceSize": [
+              256,
+              256
+            ],
+            "targetSize": [
+              512,
+              512
+            ],
+            "factor": 0.5,
+            "method": "nearest_upscale",
+            "lossless": true,
+            "fittedSize": [
+              468,
+              456
+            ],
+            "offset": [
+              22,
+              28
+            ],
+            "contentRect": [
+              15,
+              7,
+              234,
+              228
+            ],
+            "alphaBinarized": 26601,
+            "palette": {
+              "policy": "guided",
+              "visiblePixels": 73740,
+              "visibleColorsBefore": 12050,
+              "offPalettePixels": 73712,
+              "offPaletteColorCount": 12049,
+              "offPaletteColors": [
+                "#070b0c",
+                "#080b0e",
+                "#090a0f",
+                "#090b0e",
+                "#090d10",
+                "#0a0a0d",
+                "#0a0b0c",
+                "#0a0c0f",
+                "#0b0c0f",
+                "#0b0e0f",
+                "#0c0c0c",
+                "#0d0d0e",
+                "#0d0d10",
+                "#0d0e0c",
+                "#0d0f10",
+                "#0d100d",
+                "#0d100e",
+                "#0d1011",
+                "#0e090a",
+                "#0e0c0c",
+                "#0e0c0d",
+                "#0e0d0f",
+                "#0e0e10",
+                "#0e0f10",
+                "#0e100d",
+                "#0f0d0e",
+                "#0f0d10",
+                "#0f0e0d",
+                "#0f0e0f",
+                "#0f0e11",
+                "#0f0f0f",
+                "#0f0f11",
+                "#0f100b",
+                "#0f100f",
+                "#0f1010",
+                "#0f1110",
+                "#0f1314",
+                "#100d0e",
+                "#100e10",
+                "#100f0f",
+                "#100f10",
+                "#100f12",
+                "#10100f",
+                "#101010",
+                "#101012",
+                "#10110f",
+                "#101110",
+                "#101113",
+                "#101114",
+                "#110d0f",
+                "#110e0e",
+                "#110f0f",
+                "#110f10",
+                "#110f11",
+                "#11100e",
+                "#11100f",
+                "#111010",
+                "#111011",
+                "#111012",
+                "#111110",
+                "#111111",
+                "#111112",
+                "#111113",
+                "#11120f"
+              ],
+              "changedPixels": 0,
+              "usedIndices": [
+                0
+              ]
+            }
+          }
+        ],
+        "partialAlpha": true,
+        "warnings": [
+          {
+            "en": "Guided palette: 73712 of 73740 visible pixels are outside the project palette. Colors were kept.",
+            "pt-BR": "Paleta guiada: 73712 de 73740 pixels visíveis estão fora da paleta do projeto. As cores foram mantidas."
+          }
+        ]
+      },
+      "createdAt": "2026-12-04T05:13:18.267Z",
+      "files": [
+        {
+          "id": "fil_eb862b52147e4cd090bb58307b483e14",
+          "role": "normalized",
+          "idx": 0,
+          "fileKey": "image",
+          "sha256": "a5705ae2753820f26970cf817365725dd183310c7e4c4b49dd19ab5629b2b825",
+          "mime": "image/png",
+          "bytes": 70272,
+          "metadata": {
+            "width": 512,
+            "height": 512,
+            "rgbaSha256": "13b6fa97919e0ebe4b824879c1eca921991da7e65a19ef93ebc3693c7af05874"
+          }
+        },
+        {
+          "id": "fil_4823fc25ae7f47ca8e615c04accf7964",
+          "role": "raw",
+          "idx": 0,
+          "fileKey": "raw",
+          "sha256": "47ba8fce06722b8a381d15f97d559def1c74f3c1bd1b2e1186e0346c6a9f32aa",
+          "mime": "image/png",
+          "bytes": 1101126,
+          "metadata": {
+            "source": "provider_raw",
+            "index": 0
+          }
+        }
+      ]
+    }
+  ],
+  "lineage": {}
+}

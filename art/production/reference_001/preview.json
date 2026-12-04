@@ -1,0 +1,60 @@
+{
+  "plan": {
+    "planVersion": 1,
+    "projectId": "prj_ca49dbf625224f68b35ecbb66fb266b3",
+    "operation": "generate_asset",
+    "styleRevisionId": "sty_93ba28c53eef4da29423e3bde8238ebb",
+    "recipeRevisionId": "builtin-character-base-v1",
+    "providerProfileId": "codex-local",
+    "prompt": {
+      "brief": "One adult military sapper, neutral idle pose, facing screen south, for BUSHWHACKER: Professional Selection. STRICT orthographic bird's-eye camera directly overhead, optical axis 90 degrees to the ground (zero tilt). Hotline Miami camera reference only. See the TOP of the helmet, shoulders and compact torso; boots are foreshortened. South means ground-plane orientation, never an eye-level front portrait. No visible face, no upright paper-doll anatomy, no isometric or three-quarter projection.\nDark detailed military pixel art in an isolated swamp during a prolonged conflict. Worn olive helmet, muddy faded field uniform, compact weathered load-bearing vest, small pouches, gloves, wet scuffed boots. Arms relaxed with a readable silhouette; no held tool, rifle, insignia, flag or text. Equipment details must remain readable at native size, avoid random noisy pixels.\nNative logical canvas 48x48 pixels; provisional occupied footprint about 28-34 pixels, centered with at least 3 transparent pixels of clearance. One character, one pose only. Crisp square pixels, binary transparent background, opaque silhouette, nearest-neighbor aesthetic. No anti-aliasing, blur, gradient, floor, scenery, baked cast shadow, border or contact sheet. Restrained selective dark contour, dim diffuse overcast light with subtle NW highlights, worn fabric and damp metal.\nRecommended colors: #1A1A17 #2E3328 #4A5541 #7A6A53 #9C8F7A #C3B99F #8B3A36 #D46A4F. Additional muted colors allowed; warm accents sparingly. Preserve tonal separation from dark swamp terrain. The overhead camera instruction takes precedence over generic front-facing wording.",
+      "compiled": "Create one full-body pixel art character sprite for a 48×48 game cell. Character brief: One adult military sapper, neutral idle pose, facing screen south, for BUSHWHACKER: Professional Selection. STRICT orthographic bird's-eye camera directly overhead, optical axis 90 degrees to the ground (zero tilt). Hotline Miami camera reference only. See the TOP of the helmet, shoulders and compact torso; boots are foreshortened. South means ground-plane orientation, never an eye-level front portrait. No visible face, no upright paper-doll anatomy, no isometric or three-quarter projection.\nDark detailed military pixel art in an isolated swamp during a prolonged conflict. Worn olive helmet, muddy faded field uniform, compact weathered load-bearing vest, small pouches, gloves, wet scuffed boots. Arms relaxed with a readable silhouette; no held tool, rifle, insignia, flag or text. Equipment details must remain readable at native size, avoid random noisy pixels.\nNative logical canvas 48x48 pixels; provisional occupied footprint about 28-34 pixels, centered with at least 3 transparent pixels of clearance. One character, one pose only. Crisp square pixels, binary transparent background, opaque silhouette, nearest-neighbor aesthetic. No anti-aliasing, blur, gradient, floor, scenery, baked cast shadow, border or contact sheet. Restrained selective dark contour, dim diffuse overcast light with subtle NW highlights, worn fabric and damp metal.\nRecommended colors: #1A1A17 #2E3328 #4A5541 #7A6A53 #9C8F7A #C3B99F #8B3A36 #D46A4F. Additional muted colors allowed; warm accents sparingly. Preserve tonal separation from dark swamp terrain. The overhead camera instruction takes precedence over generic front-facing wording. Follow the brief for the subject and its anatomy; do not add outfits, gear, or props that the brief does not call for. Draw a single front-facing (south) idle pose at rest, with a readable silhouette and clear ground contact at the feet or base. Center the whole subject with a small clear margin and keep every part in view. Use a transparent background and an opaque character silhouette. No floor, cast shadow, scene, labels, borders, or additional poses. Use crisp square pixels, no anti-aliasing or blur. 1px dark outline, light from the NW, high detail. Prefer these colors: near black, dark gray, brown, gray, yellow, red.",
+      "language": "en"
+    },
+    "sources": [],
+    "requiredCapabilities": [
+      "text_to_image",
+      "alpha_output"
+    ],
+    "parts": [
+      {
+        "partKey": "image:v1",
+        "unit": "image",
+        "label": "Variante 1"
+      }
+    ],
+    "limits": {
+      "maxSubmissions": 1,
+      "costCeiling": null,
+      "estimate": {
+        "kind": "known",
+        "amount": {
+          "amount": 1,
+          "unit": "generations"
+        },
+        "basis": {
+          "pt-BR": "1 turno(s) do Codex com uma imagem cada, descontado(s) da cota do plano (com login por chave de API, cobrado na conta da API)",
+          "en": "1 Codex turn(s) with one image each, taken from the plan's quota (with API-key login, billed to the API account)"
+        }
+      }
+    },
+    "params": {
+      "logicalSize": [
+        48,
+        48
+      ],
+      "variants": 1,
+      "family": "character",
+      "kind": "base",
+      "transparent": true,
+      "backgroundKey": null
+    }
+  },
+  "digest": "9bb41686d87f7bbca3f0e6563223754c19df6cdb9d7f49b4d765037b145a64d1",
+  "destination": {
+    "profileId": "codex-local",
+    "name": "Codex ChatGPT Plus",
+    "transport": "codex_cli",
+    "simulated": false
+  }
+}

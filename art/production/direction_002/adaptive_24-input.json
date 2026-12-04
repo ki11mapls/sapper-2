@@ -1,0 +1,48 @@
+{
+  "kind": "local_process",
+  "request": {
+    "operation": "apply_palette",
+    "inputs": [
+      {
+        "ref": {
+          "kind": "revision",
+          "fileKey": "image",
+          "revisionId": "rev_dfcba03b4b904c5e88df8f8adaaf2316"
+        },
+        "role": "source"
+      }
+    ],
+    "recipe": {
+      "version": 1,
+      "colors": [
+        "#0D0D0D",
+        "#7C694D",
+        "#0F100F",
+        "#1D1B17",
+        "#594936",
+        "#5D5E47",
+        "#23211B",
+        "#66543F",
+        "#0A0B0A",
+        "#383026",
+        "#413B2C",
+        "#28261E",
+        "#3D3727",
+        "#444432",
+        "#4E3E2E",
+        "#575640",
+        "#302A23",
+        "#322F25",
+        "#3E3226",
+        "#4C4633",
+        "#755F45",
+        "#131412",
+        "#948876",
+        "#2B2A20"
+      ],
+      "tieBreak": "lowest_index",
+      "dither": false,
+      "metric": "srgb8_squared"
+    }
+  }
+}
