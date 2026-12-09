@@ -1,0 +1,30 @@
+{
+  "asset": "map_v02.png",
+  "generator": "built-in image_gen",
+  "kind": "full redraw of the entire drawn environment; existing illustrated layout retained; not a 3D render",
+  "size": [
+    1672,
+    941
+  ],
+  "sha256": "ce91a42e76b29ee5c39ce7657cdda090f4063069c110fd4558beb404808db54f",
+  "references": [
+    {
+      "file": "map_v01.png",
+      "role": "layout blueprint; previous drawn background",
+      "sha256": "dd64e8e01e2b565845634100a84a8a78a413587017c81faad479354b8cb9a928"
+    },
+    {
+      "file": "codex-clipboard-ea794cb9-7e6f-464d-8eca-103117009d2d.png",
+      "role": "primary pixel-art craft reference",
+      "sha256": "d4c645e0bfc54571fd9ae5af489e7f8cd19ba0f7125f8f0e778c64c938f67c2a"
+    },
+    {
+      "file": "codex-clipboard-db975a70-c6ef-4f3d-9e09-3da8dd5816e0.png",
+      "role": "supporting atmosphere and palette reference",
+      "sha256": "0d76c71ba8b1f66a406f09ba02e64e5bab953ef477383bc91edae25858266dff"
+    }
+  ],
+  "source_output": "exec-c2be2eb7-00b6-4be9-8eda-af127ef142d8.png",
+  "prompt": "prompt_v02.txt",
+  "status": "integrated candidate; awaiting user visual feedback"
+}

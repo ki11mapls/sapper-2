@@ -1,0 +1,18 @@
+{
+  "distance_m": 5,
+  "camera_before": [
+    15.652303695678711,
+    -32.26647186279297,
+    29.636089324951172
+  ],
+  "camera_after": [
+    17.317441940307617,
+    -35.837371826171875,
+    32.71439743041992
+  ],
+  "angle_unchanged": true,
+  "lens_unchanged": true,
+  "all_other_objects_and_meshes_unchanged": true,
+  "scene_hash_before": "ba4b8bccacfcc5f0d519b48d605a792c292bcd21cdd6876f77b5beabe077af82",
+  "scene_hash_after": "ba4b8bccacfcc5f0d519b48d605a792c292bcd21cdd6876f77b5beabe077af82"
+}

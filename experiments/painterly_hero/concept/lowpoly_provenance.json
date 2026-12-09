@@ -1,0 +1,29 @@
+{
+  "method": "built-in image_gen",
+  "assets": [
+    {
+      "file": "lowpoly_front.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 1203761,
+      "sha256": "d00a106f14a52bef958d4d702c7eb099b87ab7a085f48f5ea4f4b2325f2d5fc0"
+    },
+    {
+      "file": "lowpoly_turnaround.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 1246326,
+      "sha256": "49c2ab88e5140baa0d2fa4538a08838753dcf3cbbb2841c8ce07bc46a1f522d1"
+    }
+  ],
+  "prompts": [
+    "lowpoly_front_prompt.txt",
+    "lowpoly_turnaround_prompt.txt"
+  ],
+  "purpose": "low-poly gameplay model visual reference, not an exported 3D mesh",
+  "identity": "original character; Harry in-game model used as a visual simplicity target"
+}

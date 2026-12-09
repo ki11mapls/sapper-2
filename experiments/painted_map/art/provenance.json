@@ -1,0 +1,23 @@
+{
+  "asset": "map_v01.png",
+  "generator": "built-in image_gen",
+  "kind": "independently generated drawn 2D background based on the two user art references; not a render of project geometry",
+  "size": [
+    1672,
+    941
+  ],
+  "sha256": "dd64e8e01e2b565845634100a84a8a78a413587017c81faad479354b8cb9a928",
+  "references": [
+    {
+      "file": "codex-clipboard-ea794cb9-7e6f-464d-8eca-103117009d2d.png",
+      "sha256": "d4c645e0bfc54571fd9ae5af489e7f8cd19ba0f7125f8f0e778c64c938f67c2a"
+    },
+    {
+      "file": "codex-clipboard-db975a70-c6ef-4f3d-9e09-3da8dd5816e0.png",
+      "sha256": "0d76c71ba8b1f66a406f09ba02e64e5bab953ef477383bc91edae25858266dff"
+    }
+  ],
+  "source_output": "exec-bba82101-db6b-484d-8272-4d2bbcdb51b0.png",
+  "prompt": "prompt_v01.txt",
+  "approval": "candidate; awaiting visual feedback"
+}

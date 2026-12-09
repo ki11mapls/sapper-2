@@ -1,0 +1,11 @@
+{
+  "vehicle": "ZIL-131 inspired",
+  "reference": "https://zil131.net/zil/131",
+  "axles": [
+    -2.28,
+    1.07,
+    2.32
+  ],
+  "wheels": 6,
+  "collision_meshes": 103
+}

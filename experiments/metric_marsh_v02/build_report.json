@@ -1,0 +1,180 @@
+{
+  "source_project": "ForestLookout",
+  "source_workflow": {
+    "nature_library.py": {
+      "source": "C:\\Users\\ALEXEY\\Documents\\EnvironmentART\\tools\\lookout_draft\\nature_library.py",
+      "sha256": "1d86d7c04be9353c1e2ffbd5eeb30f053d5239eeb201618c8458a4a7f27ebd73"
+    },
+    "modular_helpers.py": {
+      "source": "C:\\Users\\ALEXEY\\Documents\\EnvironmentART\\tools\\lookout_draft\\modular_helpers.py",
+      "sha256": "e0f30ccf223f99a83f2bb310271367dd9a9155b71fea1751a44ae060f25c02c3"
+    }
+  },
+  "trees": [
+    {
+      "name": "Birch with folded leaves 01",
+      "position": [
+        -7.2,
+        -4.5,
+        0.01766740613746933
+      ],
+      "height": 8.2,
+      "faces": 11746
+    },
+    {
+      "name": "Birch with folded leaves 02",
+      "position": [
+        -6.5,
+        0.1,
+        0.0054871247774271855
+      ],
+      "height": 8.8,
+      "faces": 11746
+    },
+    {
+      "name": "Birch with folded leaves 03",
+      "position": [
+        -5.8,
+        8.2,
+        -0.0009773868673238484
+      ],
+      "height": 8.5,
+      "faces": 11746
+    },
+    {
+      "name": "Birch with folded leaves 04",
+      "position": [
+        -0.2,
+        9.8,
+        0.013457891100896208
+      ],
+      "height": 7.6,
+      "faces": 11746
+    },
+    {
+      "name": "Birch with folded leaves 05",
+      "position": [
+        7.2,
+        8.0,
+        0.006796300902421656
+      ],
+      "height": 8.0,
+      "faces": 11746
+    },
+    {
+      "name": "Birch with folded leaves 06",
+      "position": [
+        10.0,
+        -4.0,
+        0.0076859430251688165
+      ],
+      "height": 9.0,
+      "faces": 11746
+    },
+    {
+      "name": "Mature open pine 07",
+      "position": [
+        -11,
+        9,
+        -0.35
+      ],
+      "height": 8,
+      "faces": 17294
+    },
+    {
+      "name": "Dense spruce 08",
+      "position": [
+        -9,
+        11,
+        -0.35
+      ],
+      "height": 10,
+      "faces": 41028
+    },
+    {
+      "name": "Dense spruce 09",
+      "position": [
+        -6,
+        12,
+        -0.015163077595413785
+      ],
+      "height": 9,
+      "faces": 41028
+    },
+    {
+      "name": "Mature open pine 10",
+      "position": [
+        -2,
+        12,
+        -0.01731944328077902
+      ],
+      "height": 10,
+      "faces": 17294
+    },
+    {
+      "name": "Dense spruce 11",
+      "position": [
+        3,
+        12,
+        -0.01873474175242025
+      ],
+      "height": 9,
+      "faces": 41028
+    },
+    {
+      "name": "Dense spruce 12",
+      "position": [
+        8,
+        11,
+        -0.0029643194482788567
+      ],
+      "height": 10,
+      "faces": 41028
+    },
+    {
+      "name": "Mature open pine 13",
+      "position": [
+        11,
+        7,
+        -0.004058756554729132
+      ],
+      "height": 10,
+      "faces": 19702
+    },
+    {
+      "name": "Dense spruce 14",
+      "position": [
+        12,
+        2,
+        0.010648269245665901
+      ],
+      "height": 9,
+      "faces": 41028
+    },
+    {
+      "name": "Dense spruce 15",
+      "position": [
+        11,
+        -5,
+        0.014794815009324247
+      ],
+      "height": 10,
+      "faces": 41028
+    },
+    {
+      "name": "Mature open pine 16",
+      "position": [
+        10,
+        -10,
+        0.0008507563494421552
+      ],
+      "height": 10,
+      "faces": 16090
+    }
+  ],
+  "tree_count": 16,
+  "collision_meshes": 94,
+  "mesh_count": 1453,
+  "geometry_fitted_to_image": false,
+  "previous_scene_unchanged": true
+}

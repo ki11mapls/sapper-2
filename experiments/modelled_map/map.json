@@ -1,0 +1,18 @@
+{
+  "coverage": [
+    24.0,
+    13.507177033492823
+  ],
+  "resolution": [
+    1672,
+    941
+  ],
+  "yaw": 0.22,
+  "spawn": [
+    -1.7,
+    0.12,
+    3.7
+  ],
+  "artwork": "map_v01.png",
+  "composition_reference": "reference/composition.png"
+}

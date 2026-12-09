@@ -1,0 +1,29 @@
+{
+  "method": "built-in image_gen",
+  "assets": [
+    {
+      "file": "tpose_front.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 1357648,
+      "sha256": "cd860284bbeacc25d39b32d3e58d39b50e2cc7631c08755f1c4d9e803923f0ad"
+    },
+    {
+      "file": "tpose_turnaround.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 1351769,
+      "sha256": "e99a9e90ff807516791e61b9c1971777497c70982e449a7aec356692cff2dedb"
+    }
+  ],
+  "prompts": [
+    "tpose_front_prompt.txt",
+    "tpose_turnaround_prompt.txt"
+  ],
+  "old_soldier_reference_used": false,
+  "purpose": "user-supplied image-to-3D generation"
+}

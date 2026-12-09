@@ -1,0 +1,32 @@
+{
+	"artwork": "res://experiments/painted_map/art/map_v02.png",
+	"bake_color": false,
+	"coverage": [
+		24.0,
+		13.5071773529053
+	],
+	"depth_encoding": "rgb5_centered",
+	"far": 100.0,
+	"geometry_signature": "044b4cf94daf80ff2dfe03f7d81b7c7ca42e8227df748a3623cd96b8e22c1757c6173789369c6d396120dee55ec347a2f28614e4e0dafb35bf7332ab916ed5628540eff12f07cff18fdd85839d7eaf2f309c87a370554d25f0bd55dc17da2544",
+	"resolution": [
+		1672.0,
+		941.0
+	],
+	"source": "proxy geometry; world-space normals and packed centered RGB5x3 depth",
+	"transform": [
+		0.975897490978241,
+		0.0,
+		-0.218229621648788,
+		-0.16692627966404,
+		0.644135713577271,
+		-0.746474921703339,
+		0.140569478273392,
+		0.764911234378815,
+		0.628610372543335,
+		3.49167394638062,
+		19.5,
+		15.6143589019775
+	],
+	"version": 2.0,
+	"yaw": 0.22
+}

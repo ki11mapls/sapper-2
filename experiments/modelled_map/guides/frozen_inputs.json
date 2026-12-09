@@ -1,0 +1,15 @@
+{
+  "workflow": "approved composition -> native Blender scene -> re-opened GLB -> Godot physics -> generated overpaint",
+  "files": {
+    "reference/composition.png": "d49acbfcff6269c04ddcc3f5aee1a642a37be90a85156a109927c9a2942d9746",
+    "blender/marsh_environment.blend": "784bfef13e78cfca859d3152a9f9607720545033ff1d64356886bf91ed5f2795",
+    "blender/environment.glb": "91390256773a1cf850355820eac7088625725a2a0690ca07dcd51739c13578ec",
+    "blender/renders/model_reference.png": "af32c82ad57043a58fa552bc9b373594fa6996d5e0f591465533931607002f9d",
+    "blender/renders/inspection_angle.png": "47abb8fddc0921d94f84f4f14aa1e7f2f86fcc8d21ea23854ec5b5a4006b5954",
+    "blender/audit.json": "3d78659be3947e59249bbde9c62041a7a2615057cc2848f6b908d613bc6d6d4c",
+    "guides/camera.json": "554c3662c6556ff1e31e0aca27df612f6e4cfe8eb85eabca926dba8e372c743b",
+    "map.json": "b2917d25972647f7dfc18c546bfdc64c41e65a81e19826bded83ce4075f96e75",
+    "layout.json": "03869d71ebfc576588a0129cc5300994a1f57c2e224fdcf429268cceb72a3712",
+    "blender_world.gd": "b19d623c364ad455e7f04d10cc241384995625bfdceb42ed5fcdce7f54bc75f4"
+  }
+}

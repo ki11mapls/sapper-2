@@ -1,0 +1,10 @@
+{
+  "units": "metres",
+  "workflow": "physical 3D scene -> camera -> render -> pixel-art overpaint",
+  "station": {"position": [-4.5, 4.5, 0.0], "yaw_degrees": 0, "width": 5.2, "depth": 3.8, "wall_height": 3.0, "door_width": 1.2, "door_height": 2.25},
+  "truck": {"position": [4.1, 5.0, 0.0], "yaw_degrees": -18, "width": 2.35, "length": 6.5, "cab_height": 2.65, "hood_height": 1.55, "wheel_radius": 0.58, "wheelbase": 3.8},
+  "bench": {"position": [4.4, -3.7, 0.0], "yaw_degrees": -8, "length": 1.9, "seat_height": 0.46, "back_height": 0.98},
+  "camera": {"position": [14, -24, 22], "target": [0.0, 1.3, 0.7], "lens_mm": 52, "sensor_width_mm": 36, "near": 0.1, "far": 150},
+  "resolution": [1920, 1080],
+  "seed": 72423
+}

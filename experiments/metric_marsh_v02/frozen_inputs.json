@@ -1,0 +1,12 @@
+{
+  "workflow": "ForestLookout nature kit -> native Blender review from two angles -> audit -> drawn overpaint",
+  "files": {
+    "scene_spec.json": "8f5448a1bf09431cdbfce94e58df4688cded6245686bf23a27d483238dec85e3",
+    "marsh_metric.blend": "de11a28a54416e37735f537d7328d649445906e1edd231ba087ba8678b2ec08f",
+    "environment.glb": "237c5b7ceedc86cf5b9375246cf0d8a1906c3906ed1d4da11bd5227d614b2776",
+    "camera.json": "1f13733483eee97f237c90031954513128eb0eb18d86b80828a6b17898229249",
+    "audit.json": "9ea4e8d372f5a42874cb6e45f335b4e8304a367485a26c7cfa7fe75102be6a2d",
+    "renders/01_perspective.png": "7d0f3f94d7aae206f1bb33cd3dc0cd6ac40aa1d61ba9f13606a8a00673a75abc",
+    "renders/02_inspection.png": "6dc20058e01c944b5ba3eb8b82bd0e39705085f898665d1b654796acad522c21"
+  }
+}

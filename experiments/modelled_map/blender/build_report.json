@@ -1,0 +1,40 @@
+{
+  "blender": "5.3.0",
+  "reference_sha256": "d49acbfcff6269c04ddcc3f5aee1a642a37be90a85156a109927c9a2942d9746",
+  "resolution": [
+    1672,
+    941
+  ],
+  "coverage": [
+    24.0,
+    13.507177033492823
+  ],
+  "camera_location": [
+    3.4916739463806152,
+    -15.614358901977539,
+    19.5
+  ],
+  "camera_rotation_quaternion": [
+    0.9337134957313538,
+    0.34077540040016174,
+    0.037637222558259964,
+    0.10312476754188538
+  ],
+  "truck_parameters": [
+    5.895136088006358,
+    6.359769060248479,
+    -1.9868419712158496,
+    2.0,
+    1.9068783883231792,
+    1.3915968974530981,
+    1.4230215349669788,
+    1.6397836930424998,
+    2.845842544851033,
+    2.0,
+    0.55
+  ],
+  "truck_landmark_rms_pixels": 28.23075289519714,
+  "mesh_objects": 1425,
+  "materials": 25,
+  "workflow": "approved composition -> native Blender geometry -> inspected renders -> generated overpaint"
+}

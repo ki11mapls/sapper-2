@@ -1,0 +1,10 @@
+{
+  "workflow": "final cleared blockout -> camera pulled back -> pixel-art overpaint",
+  "source_files": {
+    "cleared_blockout.blend": "0dd4594803023678fcd4913111e30a13a478b84682e43e2e99f7f797ecfc2bf3",
+    "cleared_environment.glb": "038223126c9a98345bab65401e725d76402d914671d70b8048cf984125cce0a4",
+    "cleared_camera.json": "9c9452c110f17970fc9eb80d4f61e15d3b9c000e28f23549cf62cc81205eea21",
+    "renders/cleared_view_wider.png": "53c449f79dcd3a813535fadc4fe6ebf4869f29aa266d84f82bc2a990779f5dff"
+  },
+  "water": "drawn at left edge only, dry bank around shed"
+}

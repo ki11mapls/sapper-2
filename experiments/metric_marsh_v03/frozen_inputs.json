@@ -1,0 +1,13 @@
+{
+  "workflow": "model ZIL-131 -> inspect front and rear -> audit native and GLB -> update painted truck",
+  "files": {
+    "marsh_metric.blend": "b0ff37a8e69e9f6e07b269d273305740c358738ce41ec9b53bdc3dde7ce6631b",
+    "environment.glb": "b8d2384a220e6c9a31f3affcde4adbcc2e720200afb999966c5d65f27868e68b",
+    "camera.json": "1f13733483eee97f237c90031954513128eb0eb18d86b80828a6b17898229249",
+    "scene_spec.json": "54e86d2b7b8f39abea945c009738f87f98357e77c08d51b7bede263f50907d9f",
+    "audit.json": "bf1995634631a3c11ff853aebc2067c2735d1b1d24bf90fa4512a3e2716ffc4c",
+    "renders/01_perspective.png": "7fbbcdbd42f5505eb477cf68ba65514f2c2104f443a489535afa33f7210dd296",
+    "renders/02_truck_front.png": "17aaaf874aad24ff05f70a5885276b7746c282d31de657bdce2b8f5f127788d8",
+    "renders/03_truck_rear.png": "3988672f2642c9983cf0b14a71f7104fc0c4a2442bcd4a4b9369d7e1def89320"
+  }
+}

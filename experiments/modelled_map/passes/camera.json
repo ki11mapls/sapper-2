@@ -1,0 +1,33 @@
+{
+	"artwork": "",
+	"bake_color": true,
+	"coverage": [
+		24.0,
+		13.5071773529053
+	],
+	"depth_encoding": "rgb5_centered",
+	"far": 100.0,
+	"geometry_signature": "b2917d25972647f7dfc18c546bfdc64c41e65a81e19826bded83ce4075f96e7503869d71ebfc576588a0129cc5300994a1f57c2e224fdcf429268cceb72a371291390256773a1cf850355820eac7088625725a2a0690ca07dcd51739c13578ecb19d623c364ad455e7f04d10cc241384995625bfdceb42ed5fcdce7f54bc75f48540eff12f07cff18fdd85839d7eaf2f309c87a370554d25f0bd55dc17da2544",
+	"resolution": [
+		1672.0,
+		941.0
+	],
+	"source": "proxy geometry; world-space normals and packed centered RGB5x3 depth",
+	"transform": [
+		0.975897490978241,
+		0.0,
+		-0.218229621648788,
+		-0.16692627966404,
+		0.644135713577271,
+		-0.746474921703339,
+		0.140569478273392,
+		0.764911234378815,
+		0.628610372543335,
+		3.49167394638062,
+		19.5,
+		15.6143589019775
+	],
+	"version": 2.0,
+	"workflow": "model first; generated overpaint from the exact camera render",
+	"yaw": 0.22
+}

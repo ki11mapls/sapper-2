@@ -1,0 +1,11 @@
+{
+  "height_m": 1.7629999872297049,
+  "triangles": 1908,
+  "bones": 16,
+  "vertices": 1002,
+  "actions": [
+    "Idle",
+    "Walk"
+  ],
+  "old_soldier_reference_used": false
+}

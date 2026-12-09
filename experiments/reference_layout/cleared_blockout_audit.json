@@ -1,0 +1,63 @@
+{
+  "source": "reference_layout.blend",
+  "output": "cleared_blockout.blend",
+  "trees_moved": [
+    {
+      "tree": "Trunk light volume.003",
+      "delta": [
+        -0.8452366590499878,
+        1.8126155138015747,
+        0.022466659545898438
+      ],
+      "occluded_truck_samples_before": 71,
+      "after": 0
+    },
+    {
+      "tree": "Trunk light volume.004",
+      "delta": [
+        -0.8452366590499878,
+        1.8126155138015747,
+        0.007974624633789062
+      ],
+      "occluded_truck_samples_before": 15,
+      "after": 0
+    },
+    {
+      "tree": "Trunk light volume.010",
+      "delta": [
+        -2.718923330307007,
+        -1.267854928970337,
+        -0.01259613037109375
+      ],
+      "occluded_truck_samples_before": 18,
+      "after": 0
+    },
+    {
+      "tree": "Trunk light volume.011",
+      "delta": [
+        1.8126155138015747,
+        0.845236599445343,
+        0.003864288330078125
+      ],
+      "occluded_truck_samples_before": 542,
+      "after": 0
+    },
+    {
+      "tree": "Trunk light volume.012",
+      "delta": [
+        1.8126155138015747,
+        0.845236599445343,
+        0.011178970336914062
+      ],
+      "occluded_truck_samples_before": 9,
+      "after": 0
+    }
+  ],
+  "truck_ray_samples": 3881,
+  "tree_occlusion_after": 0,
+  "water_hidden": true,
+  "all_meshes_unchanged": true,
+  "all_scales_unchanged": true,
+  "camera_shed_truck_other_objects_unchanged": true,
+  "painting_generated": false
+}

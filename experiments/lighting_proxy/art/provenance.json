@@ -1,0 +1,13 @@
+{
+  "asset": "map_v01.png",
+  "generator": "built-in image_gen",
+  "prompt": "prompt_v01.txt",
+  "render_source": "../renders/01_perspective.png",
+  "previous_art": "../../metric_marsh_v02/art/map_v01.png",
+  "render_sha256": "7fbbcdbd42f5505eb477cf68ba65514f2c2104f443a489535afa33f7210dd296",
+  "sha256": "ebec70350224cf4d9234a4057f5509ca3f6a198c171b5e073fb7fa2577064b7b",
+  "source_output": "exec-d8b60793-3971-4976-b41e-a92d33764768.png",
+  "lighting_geometry": "../environment.glb",
+  "original_geometry_source": "../../metric_marsh_v03/marsh_metric.blend",
+  "original_geometry_sha256": "b8d2384a220e6c9a31f3affcde4adbcc2e720200afb999966c5d65f27868e68b"
+}

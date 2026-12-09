@@ -1,0 +1,23 @@
+Use case: style-transfer.
+Asset type: a game-ready pixel-art background painted over a finished Blender scene.
+
+The attached image is the ONLY geometry and composition source. It is a real metric 3D environment rendered through one 52 mm perspective camera. Its architecture, vehicle, furniture and terrain have already been built and inspected in Blender. Preserve that coherent 3D construction exactly. This image is the edit target.
+
+Redraw the rendered surfaces as dark, damp, unsettling cinematic pixel art with the material richness of REPLACED and the intentional pixel-cluster illustration craft associated with 6VCR. The output must be an authored pixel-art illustration: deliberate small clusters, crisp stepped contours, selective hatching and controlled texture, not a filtered 3D render, smooth digital painting, vector art, voxel art or photography.
+
+GEOMETRY AND CAMERA ARE LOCKED:
+Keep the exact 16:9 composition, field of view and perspective of the input. Keep all vanishing directions. Do not turn it into an orthographic or isometric view. Preserve the building's rectangular floor plan, straight walls, roof slope and parallel sheet edges, the window and doorway openings; the vehicle's rigid body shape, correct proportions, four-wheel construction, cabin/bonnet/cargo-bed relationships, window inclination, wheel positions, bumper and mirrors; all crates, barrels, pallet, bench, fence, sign and route-marker positions. Do not stretch, skew, enlarge, rotate, move or redesign these objects. Keep the same depth and overlap relationships. Do not add new buildings, vehicles or large obstacles. Preserve the usable central path. Do not trace or restore any earlier illustration: this Blender render alone controls geometry.
+
+SURFACE ART:
+Give the concrete convincing stains, selected cracks, chipped corners and a little moss; corrugated steel has dull oxidized ridges and restrained rust; timber has readable worn planks and grain; the truck has desaturated olive painted metal, scratches, a few rust patches, dark rubber tread and dull glass. Keep the actual modeled edges and construction legible. The open doorway stays dark and open. The warning board may carry one small worn skull/danger pictogram, with no lettering.
+
+Develop the terrain as wet peat, rutted mud, small stones, subdued scattered autumn leaves and shallow reflective puddles. Replace the coarse stair-step MATERIAL boundary around the road with a natural drawn transition on the same ground surface, without changing the path's width, route, shoreline or model footprints. Detail reeds, birch bark, pine boughs and sparse leaves on the existing trees. Vegetation can become richer inside the rendered border forest masses; keep it out of the main walking space. Keep trunks at their actual ground contacts.
+
+ART DIRECTION:
+Cold charcoal/slate shadows, damp olive and pine, umber earth, weathered concrete, restrained ochre/rust accents. Quiet abandoned military marshland, tense and lonely, with dark woodland framing and readable silhouettes. Organize detail into material groups; quieter central ground against denser border vegetation. Avoid a uniform carpet of bright leaf speckles, glossy toy-like surfaces, rounded cartoon shapes and artificial heavy outlines.
+
+LIGHTING:
+Retain readable local surface colors under restrained cool overcast illumination and subtle contact shade. The game will calculate dynamic lights and shadows from these exact 3D models. Do not bake a flashlight cone, dramatic warm pool, heavy cast shadows, rain streaks, opaque fog, vignette or complete night darkness into the texture. Atmospheric tension should come from palette, value grouping and drawn material treatment.
+
+OUTPUT:
+One finished environment-only image, ideally at the input's 1920x1080 size, full bleed with exactly the same framing. No characters, people, animals, enemies, HUD, inventory, panels, UI, text, captions, labels, logos or watermarks.

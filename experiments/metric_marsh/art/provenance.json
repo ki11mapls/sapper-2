@@ -1,0 +1,18 @@
+{
+  "asset": "map_v01.png",
+  "generator": "built-in image_gen",
+  "prompt": "prompt_v01.txt",
+  "geometry_source": "../marsh_metric.blend",
+  "render_source": "../renders/01_perspective.png",
+  "source_images_used_for_geometry": false,
+  "projection": "perspective",
+  "size": [
+    1672,
+    941
+  ],
+  "sha256": "5d415f482b02b7158835c2a259c89c20b039f4f85b8f337d4c8861233d19b9ce",
+  "render_sha256": "330049980c1bb1d9dbfff167a46c9dd569164c625a6907db562394f740c74c9a",
+  "geometry_sha256": "2c03bb07d90dbe696dc5161319a92b6af7ddc997abd7d303bd9652272de87361",
+  "source_output": "exec-8cc99c0b-9f88-4511-8119-c181ebe88843.png",
+  "status": "candidate overpaint of the validated metric Blender render"
+}

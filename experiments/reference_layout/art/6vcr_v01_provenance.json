@@ -1,0 +1,17 @@
+{
+  "asset": "6vcr_v01.png",
+  "generator": "built-in image_gen",
+  "prompt": "6vcr_v01_prompt.txt",
+  "input_record": "6vcr_v01_inputs.json",
+  "source_render": "../renders/cleared_view_wider.png",
+  "camera": "../cleared_camera.json",
+  "native_scene": "../cleared_blockout.blend",
+  "sha256": "280895bcc07b5add4d0bbb26c58316281efcded34709f0a3a77185326d98b83d",
+  "size": [
+    1672,
+    941
+  ],
+  "source_output": "exec-a11b2c0d-f2a3-4f4c-b2d7-1a6e87eeda1e.png",
+  "status": "candidate painted pixel-art background; no scene or geometry edits",
+  "water": "painted left-edge marsh; shed foundation stays on dry bank"
+}

@@ -1,0 +1,20 @@
+Use case: style-transfer / full environment redraw.
+Asset type: final illustrated 2D background plate for the playable BUSHWHACKER marsh map.
+
+Input roles:
+Image 1 is the existing DRAWN map and the edit target. Use it as a strict layout and camera blueprint only. Redraw the entire environment, every visible object and every terrain surface, as a fresh authored illustration; this must be a substantial new art pass, not a color filter or a light touch-up.
+Image 2 is the primary pixel-art craft and material reference. Image 3 supplies the restrained, unsettling forest atmosphere and cool shadow palette. Do not include their characters, interface, rain or flashlight illumination.
+
+Layout invariants:
+Keep the full landscape 16:9 canvas, same elevated orthographic three-quarter camera, same scale and framing as Image 1. Keep the small concrete pump shed in the upper left, military utility truck in the upper right, marsh and irregular shoreline on the left, broad winding muddy road through the center, bench and warning board in the lower right, and broken fence behind them. Preserve the shed's outer roof silhouette, entrance position and threshold, the truck's silhouette and tire ground contacts, the ground-contact locations of crates/barrels/tree trunks, the bench endpoints and footprint, the sign position, shoreline and red/white route-marker line. These shapes are already matched to gameplay. The road and central courtyard must stay open and readable. No additional large obstacles, buildings or vehicles. Draw continuous natural terrain to all four edges, without a frame, floating island or exposed diorama base.
+
+Full redraw:
+Reinvent the drawing of all vegetation, water, mud, stones, roots, scattered autumn leaves, shelter concrete and corrugated roof, timber, rusty metal, truck panels/tires, crates, barrels, pallet, fence, bench and warning board. The setting is a neglected wet autumn birch-and-conifer marsh, quiet, cold and believable. Treat the image as a carefully drawn game illustration with an engraved sense of material: selective fine scratch marks, broken hatching, strong shape construction, deliberate tiny pixel clusters and rich but controlled detail. Sharpen silhouettes and simplify the interior texture into readable material groups. The concrete should have broad cool stained planes with selected cracks and chipped edges; wood should have clear planks and grain; the olive truck should have coherent panel shapes, dark tires and a few well-placed rust accents. The warning board can carry a simple faded skull/danger pictogram, no lettering.
+
+Pixel-art finish:
+Match the dense, convincing pixel illustration in Image 2, with crisp intentional pixel edges and well-designed clusters at a consistent scale. Materials must read at normal game size. Use irregular organic silhouettes, layered reeds and sedges, selected leaf clusters and small reflective water highlights. Avoid a uniform carpet of orange speckles, ubiquitous bright edge outlines, random noise, checkerboard dithering, blur, glossy materials, airbrushing, vector shapes, voxel art, low-poly geometry, a photoreal render or a 3D render styled as a painting. This is a DRAWN background, not a rendered model.
+
+Palette and runtime-lighting constraints:
+Muted moss/olive greens, peat umber, cold slate blue water, soot darks, weathered gray concrete, restrained ochre and rust-red accents. Make the ground less uniformly orange and the water darker and colder than Image 1. Maintain a clear hierarchy: calm walkable road, detailed but grouped edge vegetation, clean large silhouettes. Soft neutral overcast daytime illumination, visible local colors, subtle contact shading only. No strong painted directional cast shadows, no sunset, no warm pool at the shed entrance, no flashlight cone, no baked night scene, no falling rain, no heavy fog layer or vignette; the game adds these dynamically.
+
+Output: one finished full-bleed background image only, preferably 2048x1152 or higher at exactly the original wide 16:9 framing. No people, player, animals, enemies, HUD, inventory, gauges, menus, labels, captions, logos or watermarks.

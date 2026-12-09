@@ -1,0 +1,70 @@
+{
+  "mesh_count": 172,
+  "all_mesh_hashes_unchanged": true,
+  "all_scales_unchanged": true,
+  "all_world_proportions_unchanged": true,
+  "allowed_operations": "rigid translations and rotations only",
+  "placements": [
+    {
+      "name": "02_Pump_station",
+      "position": [
+        -6.720947742462158,
+        4.323619842529297,
+        -0.25286865234375
+      ],
+      "yaw_degrees": 42.08769901727787,
+      "landmark_error_pixels": 20.10370099440157
+    },
+    {
+      "name": "03_Truck",
+      "position": [
+        3.7509689331054688,
+        9.034398078918457,
+        0.01081085205078125
+      ],
+      "yaw_degrees": 51.13878514405682,
+      "landmark_error_pixels": 52.52512634905753
+    },
+    {
+      "name": "04_Bench",
+      "position": [
+        6.29775857925415,
+        -1.2318267822265625,
+        -0.016330718994140625
+      ],
+      "yaw_degrees": 41.92282860514961,
+      "landmark_error_pixels": 7.2638764813223435
+    },
+    {
+      "name": "08_Warning_sign",
+      "position": [
+        7.7811279296875,
+        0.6998838186264038,
+        0.00896453857421875
+      ],
+      "yaw_degrees": 47.82258210725054,
+      "landmark_error_pixels": 1.8828419076986596
+    },
+    {
+      "name": "07_Fence_and_warning_board",
+      "position": [
+        -0.40838056802749634,
+        5.974250793457031,
+        -0.0033473968505859375
+      ],
+      "yaw_degrees": -9.770883412875392,
+      "landmark_error_pixels": 17.57799613842847
+    },
+    {
+      "name": "09_Route_markers",
+      "position": [
+        3.2106478214263916,
+        5.1471710205078125,
+        -0.010784149169921875
+      ],
+      "yaw_degrees": -12.604981859187232,
+      "landmark_error_pixels": 10.249786894071988
+    }
+  ],
+  "painting_generated": false
+}

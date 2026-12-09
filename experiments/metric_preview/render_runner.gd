@@ -1,0 +1,17 @@
+extends SceneTree
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func run() -> void:
+	root.mode = Window.MODE_MINIMIZED
+	var viewport = SubViewport.new()
+	viewport.size = Vector2i(1280,720)
+	viewport.own_world_3d = true
+	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(viewport)
+	viewport.add_child(preload("res://experiments/metric_preview/render_checks.gd").new())
+
+func _process(_delta: float) -> bool:
+	RenderingServer.force_draw(false)
+	return false

@@ -1,0 +1,25 @@
+Use case: style-transfer.
+Asset type: final drawn pixel-art environment plate for the BUSHWHACKER playable map.
+
+IMAGE ROLES AND PRIORITY:
+Image 1 is the EDIT TARGET: a native Blender render of the finished editable 3D reconstruction. Its camera, framing, object footprints, projected silhouettes and ground contacts are locked. Paint over THIS geometry. The same exported Blender models are used at runtime for light, depth, shadows and collision, so matching Image 1 is essential.
+Image 2 is the user's approved composition and subject/material reference. The 3D models were reconstructed from this exact image. Preserve this same recognizable location and arrangement, including the pump shed upper left, military truck upper right, marsh water along the left edge, open muddy center road, fence/bench/warning board lower right and route flags on the right. Do not copy any alternative composition.
+Image 3 is a 6VCR pixel-art craft reference ONLY: study the intentional small pixel clusters, controlled texture, atmospheric depth and shape readability. Do not include its snow, season, architecture or objects.
+
+TASK:
+Redraw every visible surface of Image 1 as a richly authored, dark and unsettling PIXEL ART game background, with the cinematic material/light sensibility of REPLACED and the pixel illustration craft of 6VCR. This is hand-drawn-looking pixel art over a 3D layout, not a photo, not a low-poly render with textures, not voxel art and not a smooth high-resolution painting with a pixel filter. Crisp deliberate pixel clusters, stepped contours, selective fine hatching and purposeful material shapes; coherent pixel scale across the whole image. Work in the same 1672x941 wide canvas and framing as Image 1.
+
+GEOMETRY LOCK:
+Keep the exact position and projected four-corner outlines of the shed roof, its walls, window and open doorway; the truck's cabin roof, windscreen, hood, bumper, cargo-bed rails and visible tyre centres; the crate and drum volumes; pallet; bench slats/back/legs; warning board/supports; tree trunk feet; log; fence posts/rails; and red/white route-marker poles and cord. Preserve every opening and gap. Do not shift, enlarge, rotate, replace, add or remove a major object. Add material details, moss, corrosion, bark, foliage detail and small ground texture to the existing forms. Keep substantial vegetation within the established side/top forest masses; keep the middle playable road clear. Soften the stylized polygon boundaries of mud and water with small natural edge detail without moving the shoreline or closing a passage. In particular, keep the shed's doorway exactly where the model opening is, and keep the wheels attached at the modelled positions. Do not redesign the truck or the shelter.
+
+SCENE AND MATERIALS:
+A neglected autumn military marsh location. Weathered concrete pump shed with corrugated rusty roof, dark interior pipe visible through the open door, broken dark window, timber pallet, worn crates and metal drums. Olive utility truck with dark worn tyres, scratched panels, dull glass, rusty grille and weathered open cargo bed. Damp birches, dark conifers, sedge and reeds, peat mud, shallow puddles and scattered dull fallen leaves. Small warning board with a simple faded skull pictogram, no text. Draw the finished forest and terrain between the modelled objects with the density and organic atmosphere of Image 2; the modelled roof, branches, reeds and foliage in Image 1 should become convincing drawn materials and vegetation of the same projected extent.
+
+PALETTE AND MOOD:
+Cold charcoal blue, desaturated slate, peat brown, muted pine/olive, tarnished iron and sparse dirty ochre/rust. Dark, damp, lonely and anxious. Clear value grouping and restrained detail: quieter muddy road against denser edge vegetation, clean silhouettes against deep openings, selective tiny wet highlights. Do not turn the whole image into uniformly bright orange leaf speckle. The scene should remain readable.
+
+RUNTIME LIGHTING:
+This is a local-color background for a game with dynamic lights. Use restrained cool overcast/dusk ambient and modest contact shade. Do not bake a flashlight beam, hard directional cast shadows, bright warm light pools, dense foreground fog, rain streaks or vignette into the plate. The game will add moving light/shadows and night weather. Keep the pixel edges and materials crisp in the shadows.
+
+OUTPUT:
+One complete environment-only image. Full bleed to all edges, same fixed elevated three-quarter orthographic camera as Image 1, no zoom/crop/perspective change, no horizon, border, floating island or diorama plinth. No people, player sprite, animals, enemies, HUD, UI, inventory, gauges, captions, labels, text, logos or watermarks.

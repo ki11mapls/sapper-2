@@ -1,0 +1,21 @@
+{
+  "only_camera_changed": true,
+  "non_camera_scene_hash_before": "92c781b4cc7f46b06635e8fdc623707eeaacb1a267bd53653b0df4ef6b66cf5a",
+  "non_camera_scene_hash_after": "92c781b4cc7f46b06635e8fdc623707eeaacb1a267bd53653b0df4ef6b66cf5a",
+  "unchanged_files": {
+    "environment.glb": "f8f530c6b6428185e6b5f30e18aa5e929a2be7c59d2bbd70e55534a272a77d15",
+    "art/map_v01.png": "ebec70350224cf4d9234a4057f5509ca3f6a198c171b5e073fb7fa2577064b7b",
+    "scene_spec.json": "54e86d2b7b8f39abea945c009738f87f98357e77c08d51b7bede263f50907d9f"
+  },
+  "camera_position": [
+    -8.0,
+    -28.0,
+    23.0
+  ],
+  "target": [
+    -0.30000001192092896,
+    1.2999999523162842,
+    0.699999988079071
+  ],
+  "lens_mm": 52.0
+}

@@ -1,5 +1,25 @@
 # BUSHWHACKER — Pixel Studio Workflow
 
+## Локальная установка на компьютере Алексея — 5 декабря 2026
+
+Установлен официальный Pixel Studio из https://github.com/alanfrigo/pixel-studio
+в `build/tools/pixel-studio/`; подключение агента — через установленный навык
+`.agents/skills/pixel-studio/SKILL.md` и локальный HTTP API.
+Это локальный инструмент, а не установка карточки из каталога ChatGPT Plugins.
+
+- Интерфейс: http://127.0.0.1:3000, API: http://127.0.0.1:3000/api/v1.
+- Запуск после перезагрузки: `./tools/start-pixel-studio.ps1`.
+- Node 24.17.0, отдельный Python 3.14.10 / Pillow 13.0.0, схема SQLite 6.
+- Каталог и файлы: `build/tools/pixel-studio-data/`; логи процессов:
+  `build/tools/pixel-studio-runtime/`. Системный Python не менялся.
+- Проверено: интерфейс HTTP 200, `health.ok=true`, `python.ok=true`,
+  `worker.online=true`. Реальные генерации и платные вызовы не выполнялись.
+- Доступ только через loopback; общая папка `build/` исключена из Git и
+  содержит `.gdignore`, чтобы Godot не импортировал Node-зависимости.
+
+Ниже сохранена история предыдущей установки и художественных исследований.
+
+
 Проверено 4 декабря 2026 (Asia/Vladivostok).
 Скилл: `.agents/skills/pixel-studio/SKILL.md`, основной справочник `references/core.md`.
 Сервер: http://127.0.0.1:3000/api/v1. Установка: `C:\Users\Admin\pixel-studio`.

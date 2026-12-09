@@ -1,0 +1,12 @@
+{
+  "purpose": "low-poly lighting, depth and collision proxy; visual detail lives in the unchanged painting",
+  "source_triangles": 1000162,
+  "proxy_triangles": 4298,
+  "truck_triangles": 348,
+  "source_meshes": 2014,
+  "proxy_meshes": 172,
+  "collision_meshes": 74,
+  "primitive_collisions": 73,
+  "terrain_collisions": 1,
+  "unchanged_art_sha256": "ebec70350224cf4d9234a4057f5509ca3f6a198c171b5e073fb7fa2577064b7b"
+}

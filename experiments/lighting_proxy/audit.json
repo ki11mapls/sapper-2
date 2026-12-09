@@ -1,0 +1,17 @@
+{
+  "checks": 11,
+  "failures": 0,
+  "results": [
+    "saved source meets the polygon budget",
+    "truck meets the lighting-only polygon budget",
+    "no bevel/subdivision modifiers in the light proxy",
+    "finite geometry",
+    "original perspective camera is preserved",
+    "GLB retains the same low polygon count",
+    "GLB retains physical-shape tags",
+    "primitive collision tags are exported",
+    "truck collision hull stays separate from visual volumes",
+    "painting is unchanged",
+    "camera metadata is unchanged"
+  ]
+}

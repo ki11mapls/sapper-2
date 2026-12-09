@@ -1,0 +1,14 @@
+{
+  "workflow": "metric 3D modelling -> one perspective camera -> render -> generated pixel-art overpaint",
+  "files": {
+    "scene_spec.json": "8f5448a1bf09431cdbfce94e58df4688cded6245686bf23a27d483238dec85e3",
+    "marsh_metric.blend": "286427369c2e9fcd9580f0a906b067174aeb27b5b5c852b7427425c1376c826a",
+    "environment.glb": "2c03bb07d90dbe696dc5161319a92b6af7ddc997abd7d303bd9652272de87361",
+    "camera.json": "1f13733483eee97f237c90031954513128eb0eb18d86b80828a6b17898229249",
+    "audit.json": "63f9cab58e6c8be06a316807348e0b379e1049c24f11a5cb7708787fc9097594",
+    "renders/01_perspective.png": "330049980c1bb1d9dbfff167a46c9dd569164c625a6907db562394f740c74c9a",
+    "renders/02_inspection.png": "ac44d6cfb0b5ddde70074564fe7144a515161c02fb7ac420269b94a354c539e5",
+    "renders/03_top_plan.png": "45819ad63c56d75a7d787f43b5796b3905b8e444a7d8ccc00334fa310e5b7d43"
+  },
+  "geometry_source_images": []
+}
