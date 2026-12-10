@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cmi6t"]
+albedo_color = Color(0.4627451, 0.47058824, 0.29411766, 1)
+roughness = 0.96
+
+[sub_resource type="SphereMesh" id="SphereMesh_k2fp0"]
+radius = 0.44205758
+height = 0.75149786
+radial_segments = 7
+rings = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uk41t"]
+albedo_color = Color(0.44192156, 0.44941175, 0.28088236, 1)
+roughness = 0.96
+
+[sub_resource type="SphereMesh" id="SphereMesh_ohidm"]
+radius = 0.50038457
+height = 0.85065377
+radial_segments = 7
+rings = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s17ra"]
+albedo_color = Color(0.42109802, 0.4282353, 0.26764706, 1)
+roughness = 0.96
+
+[sub_resource type="SphereMesh" id="SphereMesh_5lyh7"]
+radius = 0.4765538
+height = 0.81014144
+radial_segments = 7
+rings = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_04rih"]
+albedo_color = Color(0.40027452, 0.40705884, 0.2544118, 1)
+roughness = 0.96
+
+[sub_resource type="SphereMesh" id="SphereMesh_8dfme"]
+radius = 0.5181375
+height = 0.88083375
+radial_segments = 7
+rings = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yvtsm"]
+albedo_color = Color(0.37945098, 0.38588235, 0.24117647, 1)
+roughness = 0.96
+
+[sub_resource type="SphereMesh" id="SphereMesh_6erdc"]
+radius = 0.5695802
+height = 0.96828634
+radial_segments = 7
+rings = 3
+
+[node name="Bush" type="Node3D" unique_id=1330535069]
+
+[node name="Canopy" type="MeshInstance3D" parent="." unique_id=806181555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16622171, 0.35675585, 0.48093718)
+material_override = SubResource("StandardMaterial3D_cmi6t")
+mesh = SubResource("SphereMesh_k2fp0")
+
+[node name="Canopy2" type="MeshInstance3D" parent="." unique_id=1342482919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.035767317, 0.585626, -0.31909654)
+material_override = SubResource("StandardMaterial3D_uk41t")
+mesh = SubResource("SphereMesh_ohidm")
+
+[node name="Canopy3" type="MeshInstance3D" parent="." unique_id=1795165835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3545786, 0.30561635, 0.30645818)
+material_override = SubResource("StandardMaterial3D_s17ra")
+mesh = SubResource("SphereMesh_5lyh7")
+
+[node name="Canopy4" type="MeshInstance3D" parent="." unique_id=1794008999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14075509, 0.47958767, 0.07098526)
+material_override = SubResource("StandardMaterial3D_04rih")
+mesh = SubResource("SphereMesh_8dfme")
+
+[node name="Canopy5" type="MeshInstance3D" parent="." unique_id=967047912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04187417, 0.5897259, -0.05311328)
+material_override = SubResource("StandardMaterial3D_yvtsm")
+mesh = SubResource("SphereMesh_6erdc")

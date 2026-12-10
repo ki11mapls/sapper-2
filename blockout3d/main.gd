@@ -54,6 +54,9 @@ var audio: AudioStreamPlayer
 var impact_audio: AudioStreamPlayer
 var checkpoint: Dictionary = {}
 var save_path := "user://quiet_ground_blockout_v2.json"
+var spawn_position := SPAWN
+var objective_position := DESTINATION
+var route_verification_required := true
 var collision_probe: CapsuleShape3D
 
 func _ready() -> void:
@@ -69,7 +72,7 @@ func _ready() -> void:
 		elif "ВХОД / ЭВАКУАЦИЯ" in label.text: label.text = "ОПОРНЫЙ ПУНКТ"
 	player = Player.new()
 	add_child(player)
-	player.position = SPAWN
+	player.position = spawn_position
 	camera = get_node("IsometricCamera")
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.keep_aspect = Camera3D.KEEP_HEIGHT
@@ -92,7 +95,8 @@ func _ready() -> void:
 	load_at_start.call_deferred()
 	focus = player.position + Vector3.UP
 	update_camera(1, true)
-	print("GDD_BLOCKOUT_READY: 180 x 164 m / manual probe / ambiguous signals / surveyed route / radio verification")
+	if route_verification_required:
+		print("GDD_BLOCKOUT_READY: 180 x 164 m / manual probe / ambiguous signals / surveyed route / radio verification")
 
 func active() -> bool:
 	return not (briefing or paused or map_open or failed or completed)
@@ -400,7 +404,7 @@ func rebuild_links() -> void:
 func segment_surveyed(points: Array[Vector3]) -> bool:
 	for p in points:
 		# The staffed starting area is already checked; the field beyond it is not.
-		if p.distance_to(SPAWN) < 6: continue
+		if p.distance_to(spawn_position) < 6: continue
 		var key := Vector2i(roundi(p.x), roundi(p.z))
 		var sample: Vector2 = surveyed.get(key, Vector2(-100, 0))
 		if absf(sample.x - p.y) > 0.35 or sample.y < 0.8: return false
@@ -416,8 +420,8 @@ func route_path(verified := false) -> Array[int]:
 	var queue: Array[int] = []
 	var parents: Dictionary = {}
 	for i in range(markers.size()):
-		if markers[i].kind != "route" or markers[i].pos.distance_to(SPAWN) > 6: continue
-		var start_points := walkable_points(SPAWN, markers[i].pos)
+		if markers[i].kind != "route" or markers[i].pos.distance_to(spawn_position) > 6: continue
+		var start_points := walkable_points(spawn_position, markers[i].pos)
 		if start_points.is_empty(): continue
 		if verified and not (segment_surveyed(start_points) and segment_safe(start_points)): continue
 		queue.append(i)
@@ -426,8 +430,8 @@ func route_path(verified := false) -> Array[int]:
 	while cursor < queue.size():
 		var current: int = queue[cursor]
 		cursor += 1
-		if markers[current].pos.distance_to(DESTINATION) < 6:
-			var end_points := walkable_points(markers[current].pos, DESTINATION)
+		if markers[current].pos.distance_to(objective_position) < 6:
+			var end_points := walkable_points(markers[current].pos, objective_position)
 			if not end_points.is_empty() and (not verified or (segment_surveyed(end_points) and segment_safe(end_points))):
 				var path: Array[int] = [current]
 				while parents[path[0]] != -1: path.push_front(parents[path[0]])
@@ -441,10 +445,10 @@ func route_path(verified := false) -> Array[int]:
 	return []
 
 func at_base() -> bool:
-	return player.position.distance_to(SPAWN) < 6
+	return player.position.distance_to(spawn_position) < 6
 
 func at_radio() -> bool:
-	return player.position.distance_to(DESTINATION) < 3.2
+	return player.position.distance_to(objective_position) < 3.2
 
 func update_report(delta: float) -> void:
 	if not at_radio() or not Input.is_physical_key_pressed(KEY_E):
@@ -563,7 +567,7 @@ func wake_from_nightmare() -> void:
 	flash = 0
 	report_progress = 0
 	report_result = ""
-	player.position = SPAWN
+	player.position = spawn_position
 	player.velocity = Vector3.ZERO
 	player.enabled = true
 	notify("Вы проснулись в опорном пункте. Разведка после последнего отдыха потеряна.", 9)
@@ -580,7 +584,7 @@ func new_mission() -> void:
 	briefing = true
 	flash = 0
 	report_result = ""
-	player.position = SPAWN
+	player.position = spawn_position
 	player.velocity = Vector3.ZERO
 	tool = 1
 	last_marker = "danger"

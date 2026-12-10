@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xtc3f"]
+albedo_color = Color(0.5372549, 0.5294118, 0.48235294, 1)
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="BoxMesh_ce84e"]
+size = Vector3(1.03, 0.2, 0.66)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vefsi"]
+size = Vector3(1.03, 0.2, 0.66)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3rjf7"]
+albedo_color = Color(0.3647059, 0.4, 0.3137255, 1)
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="BoxMesh_akw4m"]
+size = Vector3(0.94, 1.28, 0.54)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i7vnw"]
+size = Vector3(0.94, 1.28, 0.54)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l212w"]
+albedo_color = Color(0.44729412, 0.47800002, 0.4029412, 1)
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="BoxMesh_msoux"]
+size = Vector3(0.83, 1.12, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vuajr"]
+albedo_color = Color(0.25490198, 0.2784314, 0.27450982, 1)
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="BoxMesh_ab6hh"]
+size = Vector3(0.055, 0.16, 0.045)
+
+[node name="Cabinet" type="Node3D" unique_id=1677734410]
+
+[node name="Plinth" type="MeshInstance3D" parent="." unique_id=2083340663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+material_override = SubResource("StandardMaterial3D_xtc3f")
+mesh = SubResource("BoxMesh_ce84e")
+
+[node name="Collision" type="StaticBody3D" parent="Plinth" unique_id=1096665977]
+
+[node name="Shape" type="CollisionShape3D" parent="Plinth/Collision" unique_id=953079811]
+shape = SubResource("BoxShape3D_vefsi")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1125601291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79, 0)
+material_override = SubResource("StandardMaterial3D_3rjf7")
+mesh = SubResource("BoxMesh_akw4m")
+
+[node name="Collision" type="StaticBody3D" parent="Body" unique_id=1745863522]
+
+[node name="Shape" type="CollisionShape3D" parent="Body/Collision" unique_id=1152750148]
+shape = SubResource("BoxShape3D_i7vnw")
+
+[node name="Door" type="MeshInstance3D" parent="." unique_id=2128667787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.295)
+material_override = SubResource("StandardMaterial3D_l212w")
+mesh = SubResource("BoxMesh_msoux")
+
+[node name="Handle" type="MeshInstance3D" parent="." unique_id=1111197473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.77, 0.34)
+material_override = SubResource("StandardMaterial3D_vuajr")
+mesh = SubResource("BoxMesh_ab6hh")
