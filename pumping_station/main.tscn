@@ -5,12 +5,17 @@
 
 [node name="PumpingStation" type="Node3D"]
 script = ExtResource("1")
+default_camera_size = 19.428571
+min_camera_size = 9.0
+zoom_step = 1.75
+zoom_response = 9.0
+density_profile = 3
 
 [node name="Level" parent="." instance=ExtResource("2")]
 
 [node name="IsometricCamera" type="Camera3D" parent="."]
 projection = 1
-size = 34.0
+size = 19.428571
 near = 0.1
 far = 350.0
 current = true

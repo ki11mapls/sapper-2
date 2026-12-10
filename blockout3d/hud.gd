@@ -135,10 +135,11 @@ func draw_map(rect: Rect2) -> void:
 		else:
 			draw_line(p - Vector2(3, 3), p + Vector2(3, 3), RED, 2, true)
 			draw_line(p - Vector2(-3, 3), p + Vector2(-3, 3), RED, 2, true)
-	for target in world.targets:
-		if target.found:
-			var p := map_pos(target.pos, rect)
-			draw_rect(Rect2(p - Vector2(3, 3), Vector2(6, 6)), MUTED, false, 1)
+	if world.show_automatic_target_markers:
+		for target in world.targets:
+			if target.found:
+				var p := map_pos(target.pos, rect)
+				draw_rect(Rect2(p - Vector2(3, 3), Vector2(6, 6)), MUTED, false, 1)
 	for sector in world.sectors:
 		var p := map_pos(Vector3(sector.center.x, 0, sector.center.y), rect)
 		text_at(sector.id + " / " + sector.title, p + Vector2(-40, 4), 11, MUTED)
@@ -167,6 +168,7 @@ func draw_full_map(view: Vector2) -> void:
 	paragraph(objective_text, side + Vector2(0, 30), 250, 14)
 	text_at("УСЛОВНЫЕ ОБОЗНАЧЕНИЯ", side + Vector2(0, 180), 12)
 	var instructions := ["Белые точки и трос — маршрут", "Красный крест — опасность", "Серый квадрат — найденный сигнал", "Светлая полоса — след обследования", "", "Сигнал не определяет тип предмета.", "Тишина не гарантирует безопасность.", "Трос показывает связь меток.", "Проход подтверждается после доклада."]
+	if not world.show_automatic_target_markers: instructions.remove_at(2)
 	if not world.route_verification_required: instructions.pop_back()
 	for i in range(instructions.size()): text_at(instructions[i], side + Vector2(0, 207 + i * 25), 12, RED if i == 1 else MUTED)
 	text_at("Маршрутных меток: %d" % world.marker_count("route"), side + Vector2(0, size.y - 200), 15)
@@ -191,6 +193,9 @@ func draw_modal(view: Vector2) -> void:
 	elif world.failed:
 		title = "ПРОБУЖДЕНИЕ В ОПОРНОМ ПУНКТЕ"
 		body = "Короткий хлопок. Белая вспышка. Вы просыпаетесь в опорном пункте. Результаты после последнего отдыха будут потеряны; сохранённая разметка и обследование останутся."
+		if not world.route_verification_required:
+			title = "СРАБОТАЛА МИНА"
+			body = "Вы погибли и вернётесь к опорному пункту. Сохранённая разметка и результаты обследования восстановятся."
 		button = "ПРОСНУТЬСЯ / ENTER / R"
 	elif world.completed:
 		title = "ПРОХОД ПОДТВЕРЖДЁН"

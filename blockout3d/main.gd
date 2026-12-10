@@ -11,6 +11,13 @@ const SURVEY_RADIUS := 0.85
 const ROUTE_MARGIN := 1.25
 const SAVE_VERSION := 2
 
+@export_group("Camera zoom")
+@export_range(1.0, 100.0, 0.01) var default_camera_size := 34.0
+@export_range(1.0, 100.0, 0.01) var min_camera_size := 22.0
+@export_range(1.0, 100.0, 0.01) var max_camera_size := 52.0
+@export_range(0.1, 25.0, 0.1) var zoom_step := 3.0
+@export_range(0.1, 40.0, 0.1) var zoom_response := 7.0
+
 var player: CharacterBody3D
 var camera: Camera3D
 var hud: Control
@@ -57,6 +64,7 @@ var save_path := "user://quiet_ground_blockout_v2.json"
 var spawn_position := SPAWN
 var objective_position := DESTINATION
 var route_verification_required := true
+var show_automatic_target_markers := true
 var collision_probe: CapsuleShape3D
 
 func _ready() -> void:
@@ -76,6 +84,7 @@ func _ready() -> void:
 	camera = get_node("IsometricCamera")
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.keep_aspect = Camera3D.KEEP_HEIGHT
+	target_zoom = clamp_camera_size(default_camera_size)
 	player.camera = camera
 	collision_probe = CapsuleShape3D.new()
 	collision_probe.radius = 0.34
@@ -139,15 +148,17 @@ func build_stations() -> void:
 	add_sign("ТОЧКА СБОРА / РАДИО", DESTINATION + Vector3(0, 3.8, 0))
 
 func add_target(pos: Vector3, kind: String, response := 1.0) -> void:
-	var node := Node3D.new()
-	node.position = pos
-	node.visible = false
-	add_child(node)
-	# Located signals share one marker; neither sound nor graphics identify them.
-	for i in range(4):
-		var size := Vector3(0.75, 0.035, 0.04) if i < 2 else Vector3(0.04, 0.035, 0.75)
-		var p := Vector3(0, 0.07, -0.375 if i == 0 else 0.375) if i < 2 else Vector3(-0.375 if i == 2 else 0.375, 0.07, 0)
-		cube(node, p, size, 0.73)
+	var node: Node3D
+	if show_automatic_target_markers:
+		node = Node3D.new()
+		node.position = pos
+		node.visible = false
+		add_child(node)
+		# Located signals share one marker in the original prototype.
+		for i in range(4):
+			var size := Vector3(0.75, 0.035, 0.04) if i < 2 else Vector3(0.04, 0.035, 0.75)
+			var p := Vector3(0, 0.07, -0.375 if i == 0 else 0.375) if i < 2 else Vector3(-0.375 if i == 2 else 0.375, 0.07, 0)
+			cube(node, p, size, 0.73)
 	targets.append({"pos": pos, "kind": kind, "response": response, "scan": 0.0, "found": false, "node": node})
 	if kind == "visual":
 		for i in range(3): cube(self, pos + Vector3(-0.45 + i * 0.38, 0.045, i * 0.12), Vector3(0.28, 0.09, 0.5), 0.28)
@@ -182,11 +193,15 @@ func update_camera(delta: float, snap := false) -> void:
 	var weight := 1.0 if snap else 1.0 - exp(-7 * delta)
 	focus = focus.lerp(player.global_position + Vector3(0, 0.8, 0), weight)
 	camera_angle = lerp(camera_angle, target_angle, weight)
-	zoom = lerp(zoom, target_zoom, weight)
+	zoom = lerp(zoom, target_zoom, 1.0 if snap else 1.0 - exp(-zoom_response * delta))
+	if absf(zoom - target_zoom) < 0.001: zoom = target_zoom
 	var angle := deg_to_rad(camera_angle)
 	camera.global_position = focus + Vector3(sin(angle) * 60, 60 / sqrt(2.0), cos(angle) * 60)
 	camera.look_at(focus)
 	camera.size = zoom
+
+func clamp_camera_size(value: float) -> float:
+	return clampf(value, minf(min_camera_size,max_camera_size), maxf(min_camera_size,max_camera_size))
 
 func ground_at(pos: Vector3, rise := 3.0) -> Dictionary:
 	var query := PhysicsRayQueryParameters3D.create(pos + Vector3.UP * rise, pos - Vector3.UP * 4, 1)
@@ -258,8 +273,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_E:
 				if at_base(): save_checkpoint()
 	if event is InputEventMouseButton and event.pressed and active():
-		if event.button_index == MOUSE_BUTTON_WHEEL_UP: target_zoom = clampf(target_zoom - 3, 22, 52)
-		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN: target_zoom = clampf(target_zoom + 3, 22, 52)
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP: target_zoom = clamp_camera_size(target_zoom - zoom_step * event.factor)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN: target_zoom = clamp_camera_size(target_zoom + zoom_step * event.factor)
 		elif event.button_index == MOUSE_BUTTON_LEFT and tool in [2, 3]:
 			aim_at(cursor_ground(event.position))
 			place_marker_at(probe_pos, "route" if tool == 2 else "danger")
@@ -303,7 +318,7 @@ func update_detection(delta: float) -> void:
 			var previous: Vector2 = surveyed.get(cell, Vector2(probe_pos.y, 0))
 			surveyed[cell] = Vector2(probe_pos.y, minf(1, previous.y + delta / 0.25))
 	for target in targets:
-		if target.response <= 0: continue
+		if target.response <= 0 or target.get("spent",false): continue
 		var distance: float = probe_pos.distance_to(target.pos)
 		if distance >= SIGNAL_RADIUS: continue
 		if not visible_between(probe_pos + Vector3.UP * 0.18, target.pos + Vector3.UP * 0.18): continue
@@ -312,7 +327,7 @@ func update_detection(delta: float) -> void:
 			target.scan = minf(1, target.scan + delta / 0.65)
 			if target.scan >= 1 and not target.found:
 				target.found = true
-				target.node.visible = true
+				if is_instance_valid(target.node): target.node.show()
 				notify("Сигнал локализован. Тип предмета неизвестен. Обозначьте опасность и выберите обход.", 6)
 	if signal_strength > 0.03:
 		beep_timer -= delta
@@ -481,13 +496,18 @@ func check_danger() -> void:
 	for target in targets:
 		if target.kind == "metal": continue
 		if player.position.distance_to(target.pos) < 0.62:
-			failed = true
-			flash = 1
-			wake_delay = 0.8
-			player.enabled = false
-			player.velocity = Vector3.ZERO
-			impact_audio.play()
+			trigger_danger()
 			return
+
+func trigger_danger() -> void:
+	if failed: return
+	failed = true
+	flash = 1
+	wake_delay = 0.8
+	player.enabled = false
+	player.velocity = Vector3.ZERO
+	audio.stop()
+	impact_audio.play()
 
 func update_sector() -> void:
 	current_sector = -1
@@ -515,14 +535,14 @@ func restore(data: Dictionary) -> void:
 	for target in targets:
 		target.found = false
 		target.scan = 0.0
-		target.node.visible = false
+		if is_instance_valid(target.node): target.node.hide()
 	for cell in data.get("survey", []):
 		if cell is Array and cell.size() == 4: surveyed[Vector2i(int(cell[0]), int(cell[1]))] = Vector2(float(cell[2]), float(cell[3]))
 	for id in data.get("found", []):
 		if int(id) >= 0 and int(id) < targets.size():
 			targets[int(id)].found = true
 			targets[int(id)].scan = 1.0
-			targets[int(id)].node.visible = true
+			if is_instance_valid(targets[int(id)].node): targets[int(id)].node.show()
 	for flag in data.get("markers", []):
 		if flag is not Dictionary or not flag.get("pos") is Array or flag.pos.size() != 3: continue
 		place_marker_at(Vector3(float(flag.pos[0]), float(flag.pos[1]), float(flag.pos[2])), str(flag.get("kind", "danger")), false, false)
