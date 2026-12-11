@@ -50,6 +50,7 @@ func _process(delta: float) -> void:
 		float(_pressed(KEY_D, KEY_RIGHT)) - float(_pressed(KEY_A, KEY_LEFT)),
 		float(_pressed(KEY_S, KEY_DOWN)) - float(_pressed(KEY_W, KEY_UP)))
 	var travel := Vector2(screen.x + screen.y, screen.y - screen.x).normalized() * SPEED * delta
+	var before := _player
 	if screen != Vector2.ZERO:
 		_move(travel)
 		_quiet = 0.0
@@ -70,6 +71,7 @@ func _process(delta: float) -> void:
 	if _feedback_time == 0.0:
 		_status.text = "Слушайте и перемещайтесь. E — отметить участок." if listening else "Остановитесь, чтобы услышать сигнал."
 	_board.player = _player
+	_board.update_walk(_player - before, delta)
 	_board.listening = _quiet / HOLD
 	_board.queue_redraw()
 
@@ -118,6 +120,7 @@ func _start_round() -> void:
 	_action.text = "Заново"
 	_counter.text = "МЕТКИ   0 / %d" % GOAL
 	_board.player = _player
+	_board.update_walk(Vector2.ZERO, 0.0)
 	_board.listening = 0.0
 	_board.queue_redraw()
 	_sound.stop()
@@ -187,7 +190,7 @@ func _toggle_hint() -> void:
 
 func _build_ui() -> void:
 	var backing := ColorRect.new()
-	backing.color = Color("#152123")
+	backing.color = Color("#24241c")
 	backing.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(backing)
 	backing.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -261,7 +264,7 @@ func _button(value: String, primary: bool) -> Button:
 	for state in ["font_color", "font_hover_color", "font_pressed_color"]:
 		button.add_theme_color_override(state, foreground)
 	var colors := [AMBER, Color("#f0dc9d"), Color("#c5ad70")] if primary else [
-		Color("#263537"), Color("#354746"), Color("#21302f")]
+		Color("#37382b"), Color("#4b4c37"), Color("#2d2e23")]
 	var states := ["normal", "hover", "pressed"]
 	for i in states.size():
 		var box := StyleBoxFlat.new()

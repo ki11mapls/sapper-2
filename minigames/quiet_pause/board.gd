@@ -2,45 +2,73 @@ extends Control
 
 const SIZE := 10
 const TILE := Vector2(32, 16)
-const FLOOR_COLORS := [Color("#303d39"), Color("#35423d"), Color("#394640")]
-const SHEDS := [Vector2i(1, 1), Vector2i(1, 2), Vector2i(2, 1), Vector2i(8, 2),
-	Vector2i(8, 3), Vector2i(2, 7), Vector2i(2, 8), Vector2i(7, 7), Vector2i(8, 7)]
+const ART := "res://assets/game_art/"
+const DIRECTIONS := ["S", "E", "N", "W"]
+const TILE_UVS := [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]
+const PROPS := {
+	Vector2i(1, 1): "vegetation_pine", Vector2i(1, 2): "outside_log",
+	Vector2i(2, 1): "vegetation_bush", Vector2i(8, 2): "vegetation_pine",
+	Vector2i(8, 3): "vegetation_bush", Vector2i(2, 7): "furniture_crates",
+	Vector2i(2, 8): "furniture_crates", Vector2i(7, 7): "vegetation_reeds",
+	Vector2i(8, 7): "outside_log",
+}
+const PROP_HEIGHT := {
+	"vegetation_pine": 74.0, "outside_log": 29.0, "vegetation_bush": 33.0,
+	"furniture_crates": 41.0, "vegetation_reeds": 35.0,
+}
 
 var player := Vector2(5.5, 8.5)
 var marks: Array[Vector2] = []
 var listening := 0.0
+var _direction := 2
+var _walking_time := 0.0
+var _stepping := false
+var _textures: Dictionary = {}
+var _bounds: Dictionary = {}
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	resized.connect(queue_redraw)
+	for name in ["terrain_mud", "terrain_grass", "terrain_path"]:
+		_load_texture(name)
+	for name in PROP_HEIGHT:
+		_load_texture(name)
+	for direction in DIRECTIONS:
+		for frame in ["idle", "step"]:
+			_load_texture("sapper_%s_%s" % [direction, frame])
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), Color("#101a1c"))
+	draw_rect(Rect2(Vector2.ZERO, size), Color("#181a14"))
 	var zoom := minf(size.x / 727.0, size.y / 397.0)
 	draw_set_transform(size * Vector2(0.5, 0.53), 0.0, Vector2.ONE * zoom)
 	var shadow := _tile(Vector2.ZERO, Vector2(SIZE, SIZE))
 	for i in shadow.size():
 		shadow[i] += Vector2(0, 14)
-	draw_colored_polygon(shadow, Color("#0a1214"))
-	draw_colored_polygon(_tile(Vector2.ZERO, Vector2(SIZE, SIZE)), Color("#263330"))
+	draw_colored_polygon(shadow, Color("#11120e"))
+	draw_colored_polygon(_tile(Vector2.ZERO, Vector2(SIZE, SIZE)), Color("#373428"))
 	for depth in range(SIZE * 2 - 1):
 		for x in SIZE:
 			var y := depth - x
 			if y < 0 or y >= SIZE:
 				continue
 			var cell := Vector2(x, y)
-			var points := _tile(cell, cell + Vector2.ONE)
-			draw_colored_polygon(points, FLOOR_COLORS[(x * 7 + y * 11) % FLOOR_COLORS.size()])
-			draw_line(points[0], points[1], Color("#4c5750"), 0.7, true)
-			draw_line(points[0], points[3], Color("#4c5750"), 0.7, true)
-			if not blocked(cell) and (x * 13 + y * 17) % 4 == 0:
-				var p := _project(cell + Vector2(0.45, 0.65))
-				draw_line(p, p + Vector2(8, -4), Color("#546057"), 1.3, true)
+			var terrain := "terrain_grass"
+			if absi(x - (4 + y / 4)) <= 1:
+				terrain = "terrain_path"
+			elif (x * 7 + y * 11) % 4 == 0:
+				terrain = "terrain_mud"
+			var uvs := PackedVector2Array()
+			for i in 4:
+				uvs.append(TILE_UVS[(i + x * 3 + y) % 4])
+			draw_polygon(_tile(cell, cell + Vector2.ONE), PackedColorArray([Color("#aaa28b")]),
+				uvs, _textures[terrain])
+
 	var rim := _tile(Vector2.ZERO, Vector2(SIZE, SIZE))
 	rim.append(rim[0])
-	draw_polyline(rim, Color("#7d897d"), 1.6, true)
+	draw_polyline(rim, Color("#706a56"), 1.2, true)
 	for mark in marks:
 		var p := _project(mark)
 		draw_arc(p, 9.0, 0.0, TAU, 22, Color("#d6bd75"), 1.8, true)
@@ -52,34 +80,47 @@ func _draw() -> void:
 		if not player_drawn and player.x + player.y < float(depth) + 1.0:
 			_draw_player()
 			player_drawn = true
-		for cell in SHEDS:
+		for cell: Vector2i in PROPS:
 			if cell.x + cell.y == depth:
-				_draw_shed(Vector2(cell))
+				_draw_art(PROPS[cell], _project(Vector2(cell) + Vector2(0.5, 0.5)), PROP_HEIGHT[PROPS[cell]])
 	if not player_drawn:
 		_draw_player()
 
 
-func _draw_shed(cell: Vector2) -> void:
-	var p := _tile(cell + Vector2(0.10, 0.10), cell + Vector2(0.90, 0.90))
-	var top := p.duplicate()
-	var h := 28.0 + 8.0 * int(cell.x < 4)
-	for i in top.size():
-		top[i].y -= h
-	draw_colored_polygon(PackedVector2Array([p[1], p[2], top[2], top[1]]), Color("#414a47"))
-	draw_colored_polygon(PackedVector2Array([p[2], p[3], top[3], top[2]]), Color("#52615a"))
-	draw_colored_polygon(top, Color("#65716a"))
-	draw_line(top[3], top[2], Color("#829084"), 1.0, true)
+func _load_texture(name: String) -> void:
+	var texture := load(ART + name + ".png") as Texture2D
+	_textures[name] = texture
+	_bounds[name] = texture.get_image().get_used_rect()
+
+
+func _draw_art(name: String, anchor: Vector2, height: float) -> void:
+	var texture: Texture2D = _textures[name]
+	var box: Rect2 = _bounds[name]
+	var scale_factor := height / box.size.y
+	var offset := Vector2(box.get_center().x, box.end.y) * scale_factor
+	draw_texture_rect(texture, Rect2(anchor - offset, texture.get_size() * scale_factor), false)
 
 
 func _draw_player() -> void:
 	var p := _project(player)
 	if listening > 0.0:
 		draw_arc(p, 16.0, -PI / 2.0, -PI / 2.0 + TAU * listening, 32, Color("#d6bd75"), 2.0, true)
-	draw_circle(p + Vector2(0, 3), 9, Color("#111719"))
-	draw_line(p + Vector2(-4, 0), p + Vector2(-3, -9), Color("#e6ebe2"), 3, true)
-	draw_line(p + Vector2(5, 0), p + Vector2(3, -9), Color("#e6ebe2"), 3, true)
-	draw_circle(p + Vector2(0, -13), 7, Color("#dce6d8"))
-	draw_circle(p + Vector2(0, -23), 5, Color("#edcd86"))
+	draw_circle(p + Vector2(0, 1), 8, Color(0.05, 0.05, 0.03, 0.6))
+	var frame := "step" if _stepping and int(_walking_time * 7.0) % 2 == 1 else "idle"
+	_draw_art("sapper_%s_%s" % [DIRECTIONS[_direction], frame], p, 43.0)
+
+
+func update_walk(travel: Vector2, delta: float) -> void:
+	_stepping = travel.length_squared() > 0.000001
+	if not _stepping:
+		_walking_time = 0.0
+		return
+	_walking_time += delta
+	var heading := _project(travel) - _project(Vector2.ZERO)
+	if absf(heading.x) > absf(heading.y):
+		_direction = 1 if heading.x > 0.0 else 3
+	else:
+		_direction = 0 if heading.y > 0.0 else 2
 
 
 func _tile(low: Vector2, high: Vector2) -> PackedVector2Array:
@@ -92,4 +133,4 @@ func _project(p: Vector2) -> Vector2:
 
 
 func blocked(p: Vector2) -> bool:
-	return Vector2i(p.floor()) in SHEDS
+	return Vector2i(p.floor()) in PROPS
