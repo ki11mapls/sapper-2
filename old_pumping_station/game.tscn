@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://old_pumping_station/level.tscn" id="level"]
+[ext_resource type="Script" path="res://old_pumping_station/ascent.gd" id="session"]
+
+[node name="OldPumpingStation" instance=ExtResource("level")]
+
+[node name="Ascent" type="Node3D" parent="Gameplay"]
+script = ExtResource("session")
+

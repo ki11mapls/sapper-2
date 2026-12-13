@@ -53,6 +53,25 @@ func _draw() -> void:
 		var notice := Rect2(24, 145, 376, 105)
 		panel(notice)
 		paragraph(world.message, notice.position + Vector2(16, 25), 344, 14, WHITE, 21)
+	draw_tools(h)
+	var context := ""
+	if world.at_base(): context = "E — отдых и сохранение в опорном пункте"
+	elif world.at_radio():
+		context = "Удерживайте E — доложить и запросить проверку" if world.route_verification_required else "Удерживайте E — проверить щит управления"
+	elif world.route_connected and world.route_verification_required: context = "Разметка дошла до точки сбора. Нужна проверка группы."
+	if not context.is_empty():
+		var rect := Rect2((w - 570) / 2, h - 140, 570, 56)
+		panel(rect)
+		text_at(context, rect.position + Vector2(18, 30), 14)
+		if world.report_progress > 0: draw_rect(Rect2(rect.position + Vector2(18, 43), Vector2(534 * world.report_progress, 4)), WHITE)
+	draw_rect(Rect2(0, h - 48, w, 48), INK)
+	text_at("WASD  движение   SHIFT  бег   1  детектор   2  маршрут   3  опасность   ЛКМ  метка   X  убрать", Vector2(24, h - 19), 13, MUTED)
+	text_at("M  схема    Q / C  поворот    Колесо  масштаб    ESC  пауза", Vector2(w - 440, h - 19), 12, MUTED)
+	if world.map_open: draw_full_map(view)
+	if world.briefing or world.paused or world.failed or world.completed: draw_modal(view)
+	if world.flash > 0: draw_rect(Rect2(Vector2.ZERO, view), Color(1, 1, 1, world.flash))
+
+func draw_tools(h: float) -> void:
 	# Character and probe indicators only represent what the player controls.
 	if not world.briefing:
 		var marker: Vector2 = world.camera.unproject_position(world.player.global_position + Vector3(0, 2.3, 0))
@@ -79,22 +98,6 @@ func _draw() -> void:
 	else:
 		text_at("ЛКМ — поставить   /   X — убрать", p + Vector2(16, 58), 14, MUTED)
 		text_at("ПРОБЕЛ / ПКМ — временно обследовать", p + Vector2(16, 84), 12, MUTED)
-	var context := ""
-	if world.at_base(): context = "E — отдых и сохранение в опорном пункте"
-	elif world.at_radio():
-		context = "Удерживайте E — доложить и запросить проверку" if world.route_verification_required else "Удерживайте E — проверить щит управления"
-	elif world.route_connected and world.route_verification_required: context = "Разметка дошла до точки сбора. Нужна проверка группы."
-	if not context.is_empty():
-		var rect := Rect2((w - 570) / 2, h - 140, 570, 56)
-		panel(rect)
-		text_at(context, rect.position + Vector2(18, 30), 14)
-		if world.report_progress > 0: draw_rect(Rect2(rect.position + Vector2(18, 43), Vector2(534 * world.report_progress, 4)), WHITE)
-	draw_rect(Rect2(0, h - 48, w, 48), INK)
-	text_at("WASD  движение   SHIFT  бег   1  детектор   2  маршрут   3  опасность   ЛКМ  метка   X  убрать", Vector2(24, h - 19), 13, MUTED)
-	text_at("M  схема    Q / C  поворот    Колесо  масштаб    ESC  пауза", Vector2(w - 440, h - 19), 12, MUTED)
-	if world.map_open: draw_full_map(view)
-	if world.briefing or world.paused or world.failed or world.completed: draw_modal(view)
-	if world.flash > 0: draw_rect(Rect2(Vector2.ZERO, view), Color(1, 1, 1, world.flash))
 
 func map_pos(pos: Vector3, rect: Rect2) -> Vector2:
 	return rect.position + (Vector2(pos.x,pos.z)-map_bounds.position) / map_bounds.size * rect.size
@@ -106,7 +109,7 @@ var map_bounds := Rect2(-90,-82,180,164)
 var map_paths: Array[PackedVector3Array] = []
 var map_water := PackedVector3Array()
 
-func draw_map(rect: Rect2) -> void:
+func draw_map(rect: Rect2, destination_label := "") -> void:
 	draw_rect(rect, Color(0.13, 0.13, 0.13))
 	for sector in world.sectors:
 		var area := map_rect(sector.rect, rect)
@@ -148,7 +151,7 @@ func draw_map(rect: Rect2) -> void:
 	text_at("ОПОРНЫЙ ПУНКТ", start + Vector2(-42, 21), 10)
 	var destination := map_pos(world.objective_position, rect)
 	draw_rect(Rect2(destination - Vector2(6, 4), Vector2(12, 8)), WHITE, false, 2)
-	text_at("РАДИО / СБОР" if world.route_verification_required else "ЩИТ", destination + Vector2(12, 5), 11)
+	text_at(destination_label if destination_label else ("РАДИО / СБОР" if world.route_verification_required else "ЩИТ"), destination + Vector2(12, 5), 11)
 	var player := map_pos(world.player.position, rect)
 	draw_circle(player, 4, WHITE)
 	draw_arc(player, 7, 0, TAU, 24, WHITE, 1, true)
