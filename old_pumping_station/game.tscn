@@ -1,10 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://k7er6vr7edog"]
 
-[ext_resource type="PackedScene" path="res://old_pumping_station/level.tscn" id="level"]
-[ext_resource type="Script" path="res://old_pumping_station/ascent.gd" id="session"]
+[ext_resource type="PackedScene" uid="uid://biyi6tqismp67" path="res://old_pumping_station/level.tscn" id="level"]
+[ext_resource type="Script" uid="uid://rhiddtdvpy4v" path="res://old_pumping_station/ascent.gd" id="session"]
 
-[node name="OldPumpingStation" instance=ExtResource("level")]
+[node name="OldPumpingStation" unique_id=1345674902 instance=ExtResource("level")]
 
-[node name="Ascent" type="Node3D" parent="Gameplay"]
+[node name="Ascent" type="Node3D" parent="Gameplay" unique_id=739282776]
 script = ExtResource("session")
-

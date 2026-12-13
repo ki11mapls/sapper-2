@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[node name="GameplayMarkers" type="Node3D"]
+
+[node name="MAIN_DANGER_ASCENT" type="Marker3D" parent="."]
+position = Vector3(79.0000000, 17.6150131, -79.0000000)
+
+[node name="MARKER_INTERACTION_A" type="Marker3D" parent="."]
+position = Vector3(60.0000000, 3.3150003, -36.0000000)
+
+[node name="MARKER_INTERACTION_B" type="Marker3D" parent="."]
+position = Vector3(126.0000000, 14.0950003, -73.0000000)
+
+[node name="MARKER_LEVEL_END" type="Marker3D" parent="."]
+position = Vector3(111.0000000, 29.4149818, -130.0000000)
+
+[node name="MARKER_NPC_OPERATOR" type="Marker3D" parent="."]
+position = Vector3(147.0000000, 30.0595856, -96.0000000)
+
+[node name="MARKER_OPERATOR_ROOM" type="Marker3D" parent="."]
+position = Vector3(149.0000000, 30.2849998, -106.0000000)
+
+[node name="MARKER_OPTIONAL_INTERACTION" type="Marker3D" parent="."]
+position = Vector3(21.0000000, 7.0650001, -58.0000000)
+
+[node name="MARKER_PLAYER_SPAWN" type="Marker3D" parent="."]
+position = Vector3(27.0000000, 1.0157230, -19.0000000)
+
+[node name="MARKER_PUMP_HALL" type="Marker3D" parent="."]
+position = Vector3(156.0000000, 30.2849998, -109.0000000)
+
+[node name="MARKER_STATION_APPROACH" type="Marker3D" parent="."]
+position = Vector3(136.0000000, 30.0148373, -85.0000000)
+
+[node name="MARKER_STATION_ENTRANCE" type="Marker3D" parent="."]
+position = Vector3(153.0000000, 30.0550804, -102.0000000)
+
+[node name="MARKER_TUTORIAL" type="Marker3D" parent="."]
+position = Vector3(37.0000000, 1.5649970, -26.0000000)
+
+[node name="MARKER_YARD_INTERACTION_A" type="Marker3D" parent="."]
+position = Vector3(137.0000000, 30.0572929, -105.0000000)
+
+[node name="MARKER_YARD_INTERACTION_B" type="Marker3D" parent="."]
+position = Vector3(159.0000000, 30.0673904, -96.0000000)

@@ -1,0 +1,61 @@
+extends Node3D
+
+@onready var player = $Player
+@onready var camera: Camera3D = $Camera
+@onready var station: Node3D = $Environment/Station
+@onready var markers = $GameplayMarkers
+var cutaway: Array[Node3D] = []
+var trees: Array = []
+var indoors := false
+
+func _ready() -> void:
+	player.camera = camera
+	player.position = markers.get_node("MARKER_PLAYER_SPAWN").position + Vector3.UP * 0.05
+	player.set_probe(player.position, false)
+	var scans := preload("res://station_sapper/megascans.gd").new()
+	var earth := scans.ground()
+	for branch in [$Environment/Terrain, $Environment/Background]:
+		for item: MeshInstance3D in branch.find_children("*","MeshInstance3D",true,false):
+			if item.name != &"Watershed" and not item.name.begins_with("Valley"):
+				continue
+			assert(item.mesh.surface_get_format(0) & Mesh.ARRAY_FORMAT_COLOR)
+			item.set_surface_override_material(0, earth)
+	for branch in [$Environment/River, $Environment/Background/BackgroundWater, $Environment/Background/BufferWater]:
+		for water: MeshInstance3D in branch.find_children("*","MeshInstance3D",true,false):
+			var mat := water.get_active_material(0).duplicate() as StandardMaterial3D
+			mat.roughness = 0.35
+			water.material_override = mat
+	cutaway.append(station.get_node("Roof"))
+	for m in station.find_children("*","MeshInstance3D",true,false):
+		var label: String = m.get_meta("source_name",str(m.name))
+		if label.begins_with("South facade") or label.begins_with("East cable") or label.begins_with("Return wall_001") or label.begins_with("Main leaf") or label.begins_with("Service leaf"):
+			cutaway.append(m)
+	preload("res://station_sapper/physics.gd").build($Environment, $Collisions)
+	scans.decorate($Environment)
+	for m in $Environment/Vegetation.find_children("Fir*","MeshInstance3D",true,false):
+		trees.append(m)
+	follow(true)
+	print("Station v3 ready: ",markers.get_child_count()," markers, ",$Collisions.get_child_count()," shapes, ",cutaway.size()," cutaway nodes")
+
+func _process(delta: float) -> void:
+	follow(false,delta)
+
+func follow(snap: bool, delta := 0.0) -> void:
+	var p: Vector3 = player.position
+	indoors = p.x > 146.85 and p.x < 159.15 and p.z < -102.4 and p.z > -112.1
+	for part in cutaway:
+		part.visible = not indoors
+	var target := p + Vector3.UP * 0.9 + camera.basis.z * 50.0
+	var weight := 1.0 if snap else 1.0 - exp(-14.0*delta)
+	camera.position = camera.position.lerp(target, weight)
+	camera.size = lerpf(camera.size, 9.0 if indoors else 15.0, weight)
+	for tree: MeshInstance3D in trees:
+		var diff := tree.global_position - p
+		var obscure := false
+		if diff.length_squared() < 400 and diff.dot(camera.basis.z) > 0:
+			var local := diff * camera.basis
+			var bounds := tree.get_aabb()
+			obscure = absf(local.x) < bounds.size.x * 0.54 + 0.35 and local.y < 1.55 and local.y + bounds.size.z*0.75 > 0
+		tree.visible = not obscure
+
+

@@ -29,6 +29,13 @@ func _ready() -> void:
 	add_child(collision)
 	model = Node3D.new()
 	add_child(model)
+	build_model()
+	instrument = Node3D.new()
+	add_child(instrument)
+	shaft = part(instrument, Vector3.ZERO, Vector3(0.06, 0.06, 1), 0.25)
+	head = part(instrument, Vector3.ZERO, Vector3(0.65, 0.1, 0.45), 0.82)
+
+func build_model() -> void:
 	part(model, Vector3(0, 1.1, 0), Vector3(0.65, 0.7, 0.4), 0.75)
 	part(model, Vector3(0, 1.68, 0), Vector3(0.43, 0.43, 0.43), 0.84)
 	part(model, Vector3(0, 1.7, -0.224), Vector3(0.32, 0.1, 0.025), 0.19)
@@ -43,10 +50,6 @@ func _ready() -> void:
 	right_leg.position = Vector3(0.19, 0.75, 0)
 	model.add_child(right_leg)
 	part(right_leg, Vector3(0, -0.35, 0), Vector3(0.23, 0.7, 0.28), 0.3)
-	instrument = Node3D.new()
-	add_child(instrument)
-	shaft = part(instrument, Vector3.ZERO, Vector3(0.06, 0.06, 1), 0.25)
-	head = part(instrument, Vector3.ZERO, Vector3(0.65, 0.1, 0.45), 0.82)
 
 func set_probe(world_pos: Vector3, deployed: bool) -> void:
 	var offset := world_pos - global_position
@@ -88,10 +91,7 @@ func _physics_process(delta: float) -> void:
 		right.y = 0
 		back.y = 0
 		direction = (right.normalized() * input.x + back.normalized() * input.y).limit_length()
-	var speed := 4.6
-	if scanning: speed = 2.0
-	elif Input.is_physical_key_pressed(KEY_SHIFT): speed = 7.8
-	if working: speed = 0.0
+	var speed := movement_speed(direction, delta)
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed
 	if not is_on_floor(): velocity.y -= 24.0 * delta
@@ -102,6 +102,16 @@ func _physics_process(delta: float) -> void:
 	elif direction.length() > 0.05 and not working:
 		facing = direction
 		model.rotation.y = lerp_angle(model.rotation.y, atan2(-direction.x, -direction.z), 12 * delta)
+	animate_model(direction, speed, delta)
+
+func movement_speed(_direction: Vector3, _delta: float) -> float:
+	var speed := 4.6
+	if scanning: speed = 2.0
+	elif Input.is_physical_key_pressed(KEY_SHIFT): speed = 7.8
+	if working: speed = 0.0
+	return speed
+
+func animate_model(direction: Vector3, speed: float, delta: float) -> void:
 	time += delta * speed * 2.2
 	var step := sin(time) * 0.48 if direction.length() > 0.05 and not working else 0.0
 	left_leg.rotation.x = step
