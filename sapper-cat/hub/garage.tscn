@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://hub/garage.gd" id="1"]
+[ext_resource type="Script" path="res://uaz_van.gd" id="2"]
+
+[ext_resource type="Script" path="res://hub/patriot_pickup.gd" id="3"]
+
+[ext_resource type="Script" path="res://hub/uaz_3151.gd" id="4"]
+
+[node name="MotorPool" type="Node3D"]
+script = ExtResource("1")
+
+[node name="PatriotStory" type="StaticBody3D" parent="."]
+position = Vector3(-4.6, -1.6, -11.71)
+rotation = Vector3(0, 3.141593, 0)
+script = ExtResource("3")
+
+[node name="Uaz3151Side" type="StaticBody3D" parent="."]
+position = Vector3(0, -1.6, -11.71)
+rotation = Vector3(0, 3.141593, 0)
+script = ExtResource("4")
+
+[node name="VanTraining" type="StaticBody3D" parent="."]
+position = Vector3(4.6, -1.6, -11.71)
+rotation = Vector3(0, 3.141593, 0)
+script = ExtResource("2")
+monochrome = true
