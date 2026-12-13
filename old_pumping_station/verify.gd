@@ -48,7 +48,7 @@ func run() -> void:
 	key.physical_keycode = KEY_W
 	key.pressed = true
 	Input.parse_input_event(key)
-	for f in range(24):await physics_frame
+	for f in range(48):await physics_frame
 	key.pressed = false
 	Input.parse_input_event(key)
 	await physics_frame

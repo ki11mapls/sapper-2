@@ -12,15 +12,13 @@ func _ready() -> void:
 	player.camera = camera
 	player.position = markers.get_node("MARKER_PLAYER_SPAWN").position + Vector3.UP * 0.05
 	player.set_probe(player.position, false)
+	var scans := preload("res://old_pumping_station/megascans.gd").new()
+	var earth := scans.ground()
 	for branch in [$Environment/Terrain, $Environment/Background]:
 		for item: MeshInstance3D in branch.find_children("*","MeshInstance3D",true,false):
 			if item.name != &"Watershed" and not item.name.begins_with("Valley"):
 				continue
 			assert(item.mesh.surface_get_format(0) & Mesh.ARRAY_FORMAT_COLOR)
-			var earth := ShaderMaterial.new()
-			earth.shader = preload("res://old_pumping_station/ground.gdshader")
-			
-			
 			item.set_surface_override_material(0, earth)
 	for branch in [$Environment/River, $Environment/Background/BackgroundWater, $Environment/Background/BufferWater]:
 		for water: MeshInstance3D in branch.find_children("*","MeshInstance3D",true,false):
@@ -33,6 +31,7 @@ func _ready() -> void:
 		if label.begins_with("South facade") or label.begins_with("East cable") or label.begins_with("Return wall_001") or label.begins_with("Main leaf") or label.begins_with("Service leaf"):
 			cutaway.append(m)
 	preload("res://old_pumping_station/physics.gd").build($Environment, $Collisions)
+	scans.decorate($Environment)
 	for m in $Environment/Vegetation.find_children("Fir*","MeshInstance3D",true,false):
 		trees.append(m)
 	follow(true)
