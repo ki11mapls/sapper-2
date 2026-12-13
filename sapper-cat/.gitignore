@@ -1,0 +1,36 @@
+# Godot cache, generated exports and local export credentials
+/.godot/
+/.import/
+/.cache/
+/android/
+/export_templates/
+/build/
+/dist/
+export_credentials.cfg
+*.keystore
+*.jks
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Local secrets and saves
+.env
+.env.*
+!.env.example
+/.secrets/
+/campaign.cfg
+
+# Editor state, logs and temporary files
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.cache
+*.log
+*.tmp
+*.bak
+*.blend1
+*.swp
+*~
