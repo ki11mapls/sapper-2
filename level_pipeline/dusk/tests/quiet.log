@@ -1,0 +1,37 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+Station v3 ready: 14 markers, 248 shapes, 6 cutaway nodes
+Intensity quiet visible 3
+ASCENT_READY 20 signals / 7 stages
+MARKER_INTERACTION_A true
+MARKER_OPTIONAL_INTERACTION true
+MARKER_INTERACTION_B true
+closed EastBend_0 (93.99789, 9.604582, -54.07659)
+capsule crossing EastBend_0 (93.98877, 9.985007, -56.39166)
+closed YardFront_0 (143.5, 29.9967, -87.59964)
+capsule crossing YardFront_0 (143.5, 30.04884, -89.97604)
+closed ServiceGate_0 (141.0, 29.99479, -124.4043)
+capsule crossing ServiceGate_0 (141.0, 30.04884, -122.0243)
+Station v3 ready: 14 markers, 248 shapes, 6 cutaway nodes
+Intensity quiet visible 3
+ASCENT_READY 20 signals / 7 stages
+stage 0 actual 1 markers 0 position (36.94804, 1.550539, -25.95844)
+stage 1 actual 2 markers 0 position (44.92805, 4.408211, -42.03152)
+stage 2 actual 3 markers 0 position (93.9517, 9.590041, -53.93709)
+stage 3 actual 4 markers 0 position (78.92808, 17.60053, -78.98768)
+stage 4 actual 5 markers 0 position (93.94157, 24.0929, -101.996)
+stage 5 actual 6 markers 0 position (135.9462, 29.99962, -85.02999)
+stage 6 actual 6 markers 0 position (146.9517, 30.04883, -95.93022)
+RUN 0 seconds 164.85 air 1 scans 0
+Station v3 ready: 14 markers, 248 shapes, 6 cutaway nodes
+Intensity quiet visible 3
+ASCENT_READY 20 signals / 7 stages
+stage 0 actual 1 markers 0 position (36.94804, 1.550539, -25.95844)
+stage 1 actual 2 markers 0 position (44.91215, 4.406436, -42.01015)
+stage 2 actual 3 markers 0 position (93.93517, 9.592949, -53.99386)
+stage 3 actual 4 markers 0 position (78.94188, 17.60053, -78.98816)
+stage 4 actual 5 markers 0 position (93.91704, 24.09073, -102.0036)
+stage 5 actual 6 markers 0 position (135.9282, 29.99955, -85.04366)
+stage 6 actual 6 markers 0 position (146.9516, 30.04884, -95.93021)
+RUN 1 seconds 162.733333333333 air 1 scans 0
+ASCENT_TEST failures=0

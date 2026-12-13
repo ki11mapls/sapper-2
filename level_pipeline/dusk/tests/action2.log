@@ -1,0 +1,66 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 596.49 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+Station v3 ready: 14 markers, 248 shapes, 6 cutaway nodes
+Intensity balanced visible 7
+ASCENT_READY 36 signals / 7 stages
+OK no tutorial
+OK live equip
+OK light with grapple
+OK light preset cycle
+OK light off
+OK live switch
+OK fixture cleanup
+OK hold at maximum
+OK free cast
+OK empty return
+OK buried targets have no surface mesh
+OK all visible from start
+OK closed EastBend_0
+OK separate entity
+OK physical barrier
+OK equipped
+OK A
+OK short cast
+OK cancel
+OK pause interrupts
+OK flight
+OK switch during flight
+OK flight
+OK timeout
+OK recoil
+OK no flag
+OK flash and scar
+OK persistent scar
+OK closed YardFront_0
+OK separate entity
+OK physical barrier
+OK equipped
+OK B
+OK flight
+OK series
+OK committed
+OK ready, flag retired
+OK detector and switch
+OK front open
+OK neighbors intact
+OK rollback
+OK restore
+OK closed ServiceGate_0
+OK separate entity
+OK physical barrier
+OK equipped
+OK C
+OK flight
+OK series
+OK committed
+OK ready, flag retired
+OK detector and switch
+OK rear open
+OK buried states unchanged
+OK wall obstruction
+Station v3 ready: 14 markers, 248 shapes, 6 cutaway nodes
+Intensity balanced visible 7
+ASCENT_READY 36 signals / 7 stages
+OK restart
+CAT_TEST failures=0

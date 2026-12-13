@@ -18,7 +18,7 @@ func check(ok: bool, label: String):
 		push_error(label)
 
 func load_run():
-	app=load("res://station_sapper/game.tscn").instantiate()
+	app=load("res://station_sapper/survey.tscn").instantiate()
 	root.add_child(app)
 	game=app.get_node("Gameplay/Ascent")
 	actor=app.player
@@ -155,6 +155,3 @@ func run():
 	for variant in 2:await complete(variant)
 	print("ASCENT_TEST failures=",faults)
 	quit(1 if faults else 0)
-
-
-

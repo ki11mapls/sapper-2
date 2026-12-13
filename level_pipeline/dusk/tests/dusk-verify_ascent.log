@@ -1,0 +1,28 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+Station v3 ready: 14 markers, 248 shapes, 6 cutaway nodes
+ASCENT_READY 71 signals / 7 stages
+MARKER_INTERACTION_A true
+MARKER_OPTIONAL_INTERACTION true
+MARKER_INTERACTION_B true
+Station v3 ready: 14 markers, 248 shapes, 6 cutaway nodes
+ASCENT_READY 71 signals / 7 stages
+stage 0 actual 1 markers 3 remaining (1, 1) position (36.94804, 1.550539, -25.95844)
+stage 1 actual 2 markers 5 remaining (1, 1) position (44.92805, 4.408211, -42.03152)
+stage 2 actual 3 markers 7 remaining (1, 1) position (93.9517, 9.590041, -53.93709)
+stage 3 actual 4 markers 9 remaining (1, 1) position (78.92789, 17.60053, -78.98766)
+stage 4 actual 5 markers 11 remaining (1, 1) position (93.94012, 24.09276, -101.9959)
+stage 5 actual 6 markers 13 remaining (0, 0) position (135.9463, 29.99962, -85.02997)
+stage 6 actual 6 markers 13 remaining (0, 0) position (146.9557, 30.04884, -95.93566)
+RUN 0 seconds 168.833333333333 air 1 scans 6
+Station v3 ready: 14 markers, 248 shapes, 6 cutaway nodes
+ASCENT_READY 71 signals / 7 stages
+stage 0 actual 1 markers 3 remaining (1, 1) position (36.94804, 1.550539, -25.95844)
+stage 1 actual 2 markers 5 remaining (1, 1) position (44.91215, 4.406436, -42.01015)
+stage 2 actual 3 markers 7 remaining (1, 1) position (93.93517, 9.592949, -53.99386)
+stage 3 actual 4 markers 9 remaining (1, 1) position (78.94202, 17.60054, -78.9882)
+stage 4 actual 5 markers 11 remaining (1, 1) position (93.91522, 24.09056, -102.0037)
+stage 5 actual 6 markers 13 remaining (0, 0) position (135.9236, 29.99955, -85.04645)
+stage 6 actual 6 markers 13 remaining (0, 0) position (146.9517, 30.04883, -95.9303)
+RUN 1 seconds 166.716666666667 air 1 scans 6
+ASCENT_TEST failures=0

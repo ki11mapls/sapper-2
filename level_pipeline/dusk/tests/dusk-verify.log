@@ -1,0 +1,17 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+Station v3 ready: 14 markers, 248 shapes, 6 cutaway nodes
+Controller W: 1.43681514263153 m
+Terrain 287809 (0.4863, 0.302, 0.1333, 1.0) (0.2549, 0.2, 0.0941, 1.0)
+PASS lower (47.91281, 5.386056, -50.97347)
+PASS ascent (93.96519, 9.592271, -53.95457)
+PASS ridge (146.9517, 30.04884, -95.93033)
+PASS entry (152.7696, 30.30083, -105.3892)
+PASS pump hall (155.9897, 30.30083, -108.9334)
+PASS operator (149.0935, 30.30009, -106.1477)
+PASS electrical (149.0714, 30.30022, -109.8587)
+PASS west (21.09966, 7.050835, -57.99917)
+PASS B (125.9615, 14.08048, -72.99017)
+PASS A (59.93817, 3.300738, -36.00794)
+PASS service (111.0996, 29.40014, -129.9997)
+physics frames 6776 grounded 6776 failures 0

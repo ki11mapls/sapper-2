@@ -7,6 +7,8 @@ extends Node3D
 var cutaway: Array[Node3D] = []
 var trees: Array = []
 var indoors := false
+@export_enum("Day","A","B","C") var lighting_preset := "C"
+var evening := preload("res://station_sapper/evening.gd").new()
 
 func _ready() -> void:
 	player.camera = camera
@@ -39,6 +41,7 @@ func _ready() -> void:
 			cutaway.append(m)
 	preload("res://station_sapper/physics.gd").build($Environment, $Collisions)
 	scans.decorate($Environment)
+	add_child(evening)
 	for m in $Environment/Vegetation.find_children("Fir*","MeshInstance3D",true,false):
 		trees.append(m)
 	follow(true)

@@ -1,9 +1,18 @@
+
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://station_sapper/level.tscn" id="level"]
-[ext_resource type="Script" path="res://station_sapper/ascent.gd" id="session"]
+[ext_resource type="Script" path="res://station_sapper/free.gd" id="session"]
+[ext_resource type="Script" path="res://station_sapper/cat_tool.gd" id="cat"]
+[ext_resource type="Script" path="res://station_sapper/cat_finds.gd" id="finds"]
 
 [node name="OldPumpingStation" unique_id=1345674902 instance=ExtResource("level")]
 
 [node name="Ascent" type="Node3D" parent="Gameplay" unique_id=739282776]
 script = ExtResource("session")
+
+[node name="CatTool" type="Node3D" parent="Gameplay/Ascent"]
+script = ExtResource("cat")
+
+[node name="Finds" type="Node3D" parent="Gameplay/Ascent/CatTool"]
+script = ExtResource("finds")

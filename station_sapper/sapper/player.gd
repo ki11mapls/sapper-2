@@ -54,3 +54,20 @@ func animate_model(direction: Vector3, speed: float, _delta: float) -> void:
 		if moving:
 			animator.seek(phase * animator.current_animation_length)
 	animator.speed_scale = clampf(rate, 0.35, 1.35)
+
+var bones: Skeleton3D
+var left: int
+var right_hand: int
+
+func _ready() -> void:
+	super._ready()
+	bones = model.get_child(0).get_node("Skeleton3D")
+	left = bones.find_bone("mixamorig_LeftHand")
+	right_hand = bones.find_bone("mixamorig_RightHand")
+
+func hand_position(right: bool) -> Vector3:
+	var bone := right_hand if right else left
+	return bones.to_global(bones.get_bone_global_pose(bone).origin) - Vector3.UP*.065
+
+func _process(_delta: float) -> void:
+	if instrument.visible: update_rod()

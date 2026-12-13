@@ -376,14 +376,8 @@ func place_marker_at(pos: Vector3, kind: String, enforce_reach := true, rebuild 
 	var node := Node3D.new()
 	node.position = p
 	add_child(node)
-	cube(node, Vector3(0, 0.6, 0), Vector3(0.055, 1.2, 0.055), 0.75)
-	var cloth := cube(node, Vector3(0.25, 1.03, 0), Vector3(0.5, 0.3, 0.08), 0.92 if kind == "route" else 0.22)
-	if kind == "danger":
-		var red := StandardMaterial3D.new()
-		red.albedo_color = Color(0.62, 0.15, 0.12)
-		red.roughness = 1
-		cloth.material_override = red
-		cube(node, Vector3(0, 0.08, 0), Vector3(0.7, 0.1, 0.7), 0.25)
+	var variant := posmod(roundi(p.x*3+p.z*7),2)
+	node.add_child(preload("res://station_sapper/kit.gd").make(("cloth" if kind=="route" else "red")+str(variant)))
 	markers.append({"pos": p, "kind": kind, "node": node})
 	if rebuild: rebuild_links()
 	return true

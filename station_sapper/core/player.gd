@@ -32,8 +32,12 @@ func _ready() -> void:
 	build_model()
 	instrument = Node3D.new()
 	add_child(instrument)
-	shaft = part(instrument, Vector3.ZERO, Vector3(0.06, 0.06, 1), 0.25)
-	head = part(instrument, Vector3.ZERO, Vector3(0.65, 0.1, 0.45), 0.82)
+	var kit := preload("res://station_sapper/kit.gd")
+	shaft = kit.make("Stem")
+	head = kit.make("Coil")
+	instrument.add_child(shaft)
+	instrument.add_child(head)
+	instrument.add_child(kit.make("Grip"))
 
 func build_model() -> void:
 	part(model, Vector3(0, 1.1, 0), Vector3(0.65, 0.7, 0.4), 0.75)
@@ -61,11 +65,20 @@ func set_probe(world_pos: Vector3, deployed: bool) -> void:
 	instrument.rotation.y = atan2(-probe_direction.x, -probe_direction.z)
 	var local_height := world_pos.y - global_position.y + 0.17
 	head.position = Vector3(0, local_height, -probe_length)
-	var start := Vector3(0, 0.9, -0.3)
-	var end := Vector3(0, local_height, -probe_length)
+	update_rod()
+
+func update_rod() -> void:
+	var start := instrument.to_local(hand_position(true))
+	var end := head.position + Vector3.UP*.04
+	var grip := instrument.get_child(2) as Node3D
+	grip.position = start
+	start += Vector3(0,-.076,-.057)
 	shaft.position = (start + end) / 2
 	shaft.scale.z = start.distance_to(end)
 	shaft.look_at(instrument.to_global(end), Vector3.UP)
+
+func hand_position(right: bool) -> Vector3:
+	return model.to_global(Vector3(.25 if right else -.25,.93,-.1))
 
 func part(parent: Node3D, pos: Vector3, size: Vector3, gray: float) -> MeshInstance3D:
 	var item := MeshInstance3D.new()
