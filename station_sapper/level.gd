@@ -23,7 +23,14 @@ func _ready() -> void:
 	for branch in [$Environment/River, $Environment/Background/BackgroundWater, $Environment/Background/BufferWater]:
 		for water: MeshInstance3D in branch.find_children("*","MeshInstance3D",true,false):
 			var mat := water.get_active_material(0).duplicate() as StandardMaterial3D
-			mat.roughness = 0.35
+			mat.albedo_color = Color("465c54")
+			mat.normal_enabled = true
+			mat.normal_texture = preload("res://station_sapper/megascans/slate_Normal.jpg")
+			mat.uv1_triplanar = true
+			mat.uv1_world_triplanar = true
+			mat.uv1_scale = Vector3(.15,.55,.55)
+			mat.normal_scale = .19
+			mat.roughness = .53
 			water.material_override = mat
 	cutaway.append(station.get_node("Roof"))
 	for m in station.find_children("*","MeshInstance3D",true,false):
@@ -55,7 +62,5 @@ func follow(snap: bool, delta := 0.0) -> void:
 		if diff.length_squared() < 400 and diff.dot(camera.basis.z) > 0:
 			var local := diff * camera.basis
 			var bounds := tree.get_aabb()
-			obscure = absf(local.x) < bounds.size.x * 0.54 + 0.35 and local.y < 1.55 and local.y + bounds.size.z*0.75 > 0
+			obscure = absf(local.x) < bounds.size.x * tree.scale.x * 0.54 + 0.35 and local.y < 1.55 and local.y + bounds.size.y*tree.scale.y*0.75 > 0
 		tree.visible = not obscure
-
-

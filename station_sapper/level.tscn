@@ -34,7 +34,7 @@ background_mode = 1
 background_color = Color(0.55, 0.64, 0.71, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.78, 0.84, 0.93, 1)
-ambient_light_energy = 0.52
+ambient_light_energy = 0.62
 tonemap_white = 3.5
 
 [node name="OldPumpingStation" type="Node3D" unique_id=1347253036]
@@ -103,7 +103,7 @@ script = ExtResource("level")
 [node name="Sun" type="DirectionalLight3D" parent="Lighting" unique_id=315971301]
 transform = Transform3D(0.61374575, 0.60850126, -0.5030332, 0, 0.6371511, 0.7707389, 0.78950375, -0.47303772, 0.3910488, 0, 0, 0)
 light_color = Color(1, 0.956, 0.88, 1)
-light_energy = 0.79
+light_energy = 0.68
 shadow_enabled = true
 shadow_bias = 0.16
 shadow_normal_bias = 1.8
