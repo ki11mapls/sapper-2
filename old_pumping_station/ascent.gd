@@ -2,13 +2,12 @@ extends "res://pumping_station/hazard_session.gd"
 
 const AscentHud = preload("res://old_pumping_station/ascent_hud.gd")
 @onready var level = get_parent().get_parent()
+@onready var cat = $CatTool
 var config: Dictionary
 var stages: Array
 var paths: Array[Dictionary] = []
 var stage := 0
 var ready_to_play := false
-var outside := 0.0
-var last_inside: Vector3
 var retries := 0
 var debug_mode := false
 var immune := false
@@ -41,6 +40,7 @@ func _ready() -> void:
 	if OS.is_debug_build():
 		setup_debug()
 	await get_tree().physics_frame
+	cat.setup()
 	spawn_position = anchor("MARKER_PLAYER_SPAWN")
 	for i in stages.size():
 		var part: Dictionary = stages[i]
@@ -55,10 +55,12 @@ func _ready() -> void:
 			else:
 				add_hazard(pos)
 			targets.back().stage = i
+	cat.finds.build_passages(config.passages)
 	for branch in config.branches:
 		add_path(int(branch.unlock),branch.points)
-	objective_position = stages[0].goal
-	last_inside = spawn_position
+	objective_position = stages.back().goal
+	briefing=false
+	tool=4
 	checkpoint = snapshot()
 	ready_to_play = true
 	print("ASCENT_READY ",targets.size()," signals / ",stages.size()," stages")
@@ -85,6 +87,9 @@ func _physics_process(delta: float) -> void:
 	if not ready_to_play:return
 	if active():session_time += delta
 	super._physics_process(delta)
+	if active():cat.finds.advance(delta)
+	cat.tick(delta,get_viewport().get_mouse_position())
+	if cat.phase!=cat.Phase.READY:player.working=true
 
 func update_camera(_delta: float,snap := false) -> void:
 	if snap: level.follow(true)
@@ -124,6 +129,7 @@ func on_hazard_entered(body: Node3D,target: Dictionary) -> void:
 	if not immune:super.on_hazard_entered(body,target)
 
 func trigger_danger() -> void:
+	cat.reset()
 	super.trigger_danger()
 	wake_delay = config.retry_delay
 
@@ -133,64 +139,28 @@ func marked(target: Dictionary) -> bool:
 		if flag.kind=="danger" and flag.pos.distance_to(target.pos)<=config.red_radius:return true
 	return false
 
-func progress() -> Vector2i:
-	var count := Vector2i.ZERO
-	for target in targets:
-		if target.stage==stage and marked(target):count.x+=1
-	for i in markers.size():
-		var flag := markers[i]
-		if flag.kind!="route" or flag.pos.distance_to(objective_position)>config.white_radius:continue
-		if stage==0 and not links.any(func(edge):return edge.a==i or edge.b==i):continue
-		count.y+=1
-	return count
-
-func needs() -> Vector2i:
-	return (Vector2i(stages[stage].red,stages[stage].white)-progress()).max(Vector2i.ZERO)
-
-func distance_to_route(p: Vector3) -> float:
-	p.y=0
-	var best := INF
-	for path in paths:
-		if path.unlock>stage:continue
-		var line: PackedVector3Array = path.line
-		for j in range(1,line.size()):
-			best=minf(best,p.distance_to(Geometry3D.get_closest_point_to_segment(p,line[j-1],line[j])))
-	return best
-
-func update_report(delta: float) -> void:
-	if debug_mode and immune:return
-	if distance_to_route(player.position)>config.width:
-		outside+=delta
-		if outside>=config.warning_seconds:
-			player.position=last_inside
-			player.velocity=Vector3.ZERO
-			level.follow(true)
-			outside=0
-			notify("Возврат к границе участка. Схема — M.",2.5)
-		return
-	outside=0
-	if player.is_on_floor():last_inside=player.position
-	if player.position.distance_to(objective_position)>config.arrival or needs()!=Vector2i.ZERO:return
-	if stage+1==stages.size():
+func update_report(_delta: float) -> void:
+	if cat.phase!=cat.Phase.READY or (debug_mode and immune):return
+	if player.position.distance_to(objective_position)<=config.arrival and cat.finds.yard_accessible():
 		completed=true
 		player.enabled=false
 		player.velocity=Vector3.ZERO
 		audio.stop()
 		return
-	spawn_position=objective_position+Vector3.UP*0.06
-	stage+=1
-	saved_stage=stage
-	objective_position=stages[stage].goal
-	checkpoint=snapshot()
-	notify("Контрольная точка сохранена. Дальше — "+str(stages[stage].name).to_lower()+".",3)
+	# Optional checkpoints never gate later ones or move the player.
+	for i in range(stages.size()-2,stage-1,-1):
+		if player.position.distance_to(stages[i].goal)>config.arrival:continue
+		spawn_position=stages[i].goal+Vector3.UP*.06
+		stage=i+1
+		saved_stage=stage
+		checkpoint=snapshot()
+		notify("Прогресс сохранён",1.3)
+		break
 
 func wake_from_nightmare() -> void:
 	stage=saved_stage
-	objective_position=stages[stage].goal
 	super.wake_from_nightmare()
-	last_inside=spawn_position
-	outside=0
-	tool=1
+	tool=4
 	last_marker="danger"
 	signal_strength=0
 	retries+=1
@@ -201,9 +171,21 @@ func new_mission() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not ready_to_play:return
+	if active() and tool==4 and event is InputEventMouseButton:
+		cat.input_event(event)
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key: Key=event.physical_keycode
-		if OS.is_debug_build() and debug_input(key):return
+		if OS.is_debug_build() and debug_input(key):
+			cat.reset()
+			return
+		if active() and key==KEY_4:
+			tool=4
+			return
+		if tool==4:
+			if key in [KEY_1,KEY_2,KEY_3,KEY_M,KEY_TAB,KEY_ESCAPE,KEY_SPACE]:
+				cat.reset()
+			if key==KEY_F or (key==KEY_X and cat.phase!=cat.Phase.READY):return
 		if completed and key==KEY_ENTER:
 			new_mission()
 			return
@@ -211,24 +193,23 @@ func _unhandled_input(event: InputEvent) -> void:
 		if key==KEY_F and not probe_valid:return
 	super._unhandled_input(event)
 
-func update_detection(delta: float) -> void:
-	var was_found: bool = targets[0].found
-	super.update_detection(delta)
-	if stage==0 and not was_found and targets[0].found:
-		notify("Учебный сигнал найден. Выберите 3 и щёлкните по золотому кольцу.",4)
+func _notification(what: int) -> void:
+	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and ready_to_play:cat.reset()
+
+func snapshot() -> Dictionary:
+	var data:=super.snapshot()
+	data.open_passages=cat.finds.open_ids()
+	return data
+
+func restore(data: Dictionary) -> void:
+	cat.reset()
+	cat.finds.clear_effects()
+	super.restore(data)
+	cat.finds.restore_passages(data.get("open_passages",[]))
 
 func place_marker_at(pos: Vector3, kind: String, enforce_reach := true, rebuild := true) -> bool:
 	if enforce_reach and not probe_valid:return false
-	var placed := super.place_marker_at(pos,kind,enforce_reach,rebuild)
-	if placed and enforce_reach:
-		if kind=="danger":
-			if needs().x>0:notify("Флаг установлен. Для зачёта нужен сигнал этого участка в золотом кольце.",3)
-			else:notify("Сигнал отмечен. Красный флаг не отключает опасность.",2)
-		elif stage==0 and marker_count("route")>=2 and links.is_empty():
-			notify("Нет троса. Между флагами нужен свободный проход длиной до 8 м.",3)
-		elif pos.distance_to(objective_position)>config.white_radius:
-			notify("Белый флаг установлен. Следующий поставьте ближе к цели.",2)
-	return placed
+	return super.place_marker_at(pos,kind,enforce_reach,rebuild)
 
 func debug_input(key: Key) -> bool:
 	if not OS.is_debug_build():return false
@@ -272,11 +253,6 @@ func debug_input(key: Key) -> bool:
 			level.follow(true)
 	return true
 
-
-
-
-
-
 # SceneTree's hint alone does not refresh already-instantiated shapes.
 func toggle_shapes() -> void:
 	if not OS.is_debug_build() or not debug_mode:return
@@ -307,4 +283,3 @@ func toggle_shapes() -> void:
 			source.add_child(sync)
 			sync.remote_path=sync.get_path_to(lines)
 			lines.tree_exiting.connect(sync.queue_free)
-

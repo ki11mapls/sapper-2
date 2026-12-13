@@ -11,48 +11,23 @@ func _draw() -> void:
 	elif world.briefing or world.paused or world.failed or world.completed:
 		draw_modal(view)
 	else:
-		draw_tools(view.y)
-		var part: Dictionary=world.stages[world.stage]
-		var left: Vector2i=world.needs()
-		var instruction: String="Дойдите до контрольной точки"
-		if left.x>0:
-			instruction="1 — ведите курсор по земле. Зона поиска — M"
-			for t in world.targets:
-				if t.stage==world.stage and t.found and not world.marked(t):
-					instruction="3 и ЛКМ — красный флаг на найденном сигнале"
-					if world.camera.is_position_in_frustum(t.pos):
-						var at: Vector2=world.camera.unproject_position(t.pos)
-						draw_arc(at,11,0,TAU,32,INK,5,true)
-						draw_arc(at,11,0,TAU,32,GOLD,2,true)
-		elif left.y>0:
-			instruction="2 и ЛКМ — пара белых флагов с тросом" if world.stage==0 else "2 и ЛКМ — белый флаг у контрольной точки"
-		panel(Rect2(22,20,434,112))
-		text_at("СТАРАЯ НАСОСНАЯ	 /	 %02d   ИЗ   %02d"%[world.stage+1,world.stages.size()],Vector2(40,46),13,GOLD)
-		text_at(part.name,Vector2(40,79),24)
-		text_at(instruction,Vector2(40,112),15)
-		var dist: float=world.player.position.distance_to(world.objective_position)
-		var text: String="%.0f м   ·   М — схема"%dist
-		panel(Rect2(view.x-218,20,196,74))
-		text_at(text,Vector2(view.x-200,48),16)
-		text_at("Красных  %d   Белых  %d" % [left.x,left.y],Vector2(view.x-200,76),14,MUTED)
-		var point: Vector2=world.camera.unproject_position(world.objective_position)
-		var offset:=point-view/2
-		var limited:=offset.limit_length(view.y*.32)+view/2
-		var side:=offset.normalized().orthogonal()
-		if offset.length()>view.y*.32:
-			draw_colored_polygon(PackedVector2Array([limited+offset.normalized()*14,limited+side*7,limited-side*7]),TEAL)
+		if world.tool==4 and not world.scan_on:
+			draw_cat(view)
 		else:
-			draw_arc(point,18,0,TAU,32,INK,5,true)
-			draw_arc(point,18,0,TAU,32,TEAL,3,true)
-		if world.outside>0:
-			panel(Rect2(22,142,434,92))
-			text_at("Вне участка  ·  возврат через %.1f с"%(world.config.warning_seconds-world.outside),Vector2(40,175),17,GOLD)
-			text_at("Вернитесь в выделенную область на схеме М",Vector2(40,205),14)
-		elif world.message_time>0:
-			panel(Rect2(22,142,434,82))
-			paragraph(world.message,Vector2(40,170),396,15,WHITE,20)
+			draw_tools(view.y)
+		for t in world.targets:
+			if t.found and not t.get("spent",false) and not world.marked(t) and world.camera.is_position_in_frustum(t.pos):
+				var center:Vector2=world.camera.unproject_position(t.pos)
+				draw_arc(center,14,0,TAU,24,INK,4,true)
+				draw_arc(center,14,0,TAU,24,GOLD,2,true)
+		panel(Rect2(22,20,325,78))
+		text_at("СТАРАЯ НАСОСНАЯ",Vector2(40,47),13,GOLD)
+		text_at("Двор станции   ·   %.0f м   /   M — схема"%world.player.position.distance_to(world.objective_position),Vector2(40,78),16)
+		if world.message_time>0:
+			panel(Rect2(22,112,434,82))
+			paragraph(world.message,Vector2(40,140),396,15,WHITE,20)
 		draw_rect(Rect2(0,view.y-48,view.x,48),INK)
-		text_at("WASD  ходьба	  SHIFT  бег	  1  детектор	  2  белый	  3  красный	  ЛКМ  флаг	  X  убрать	  M  схема	  ESC  пауза",Vector2(24,view.y-18),14)
+		text_at("WASD  ходьба	  SHIFT  бег	  1  детектор	  2  белый	  3  красный   4  кошка	  ЛКМ  действие	  X  убрать	  M  схема	  ESC  пауза",Vector2(24,view.y-18),14)
 	if world.debug_mode:
 		panel(Rect2(20,view.y-260,695,64))
 		text_at("DEV   %.1f s   ·   F1 защита %s   ·   F2 коллизии   ·   F3 откат   ·   F4 заново"%[world.session_time,"+" if world.immune else "−"],Vector2(35,view.y-235),15,GOLD)
@@ -64,20 +39,13 @@ func scheme(view: Vector2) -> void:
 	var s:=minf((view.x-110)/200,(view.y-176)/140)
 	var area:=Rect2((view-Vector2(200,140)*s)/2,Vector2(200,140)*s)
 	panel(area.grow(20))
-	text_at("ПОДЪЁМ   /   "+world.stages[world.stage].name.to_upper(),area.position-Vector2(0,40),22)
+	text_at("СТАРАЯ НАСОСНАЯ",area.position-Vector2(0,40),22)
 	draw_map(area,"ЦЕЛЬ")
 	for path in world.paths:
 
 		var line:=PackedVector2Array()
 		for v in path.line:line.append(map_pos(v,area))
-		if path.unlock<=world.stage or world.debug_mode:
-			draw_polyline(line,Color(.32,.68,.59,.23),world.config.width*s*2,true)
-		else:
-			draw_polyline(line,Color(.38,.38,.38,.65),2,true)
-	for t in world.targets:
-		if t.stage==world.stage and world.needs().x>0:
-			var region:=Vector3(roundf(t.pos.x/8)*8,0,roundf(t.pos.z/8)*8)
-			draw_circle(map_pos(region,area),5*s,Color(.98,.59,.17,.082))
+		draw_polyline(line,Color(.42,.64,.54,.75),3,true)
 	for branch in world.config.branches:
 		var anchor: Vector3=world.anchor(branch.to)
 		var name: String={"MARKER_INTERACTION_A":"A","MARKER_INTERACTION_B":"B","MARKER_OPTIONAL_INTERACTION":"Руины"}[branch.to]
@@ -85,9 +53,12 @@ func scheme(view: Vector2) -> void:
 	for t in world.targets:
 		if world.debug_mode:draw_circle(map_pos(t.pos,area),3,RED)
 		elif t.found:draw_arc(map_pos(t.pos,area),5,0,TAU,14,GOLD,2)
+	for passage in world.cat.finds.passages:
+		var center:=map_pos(passage.pos,area)
+		draw_line(center-Vector2(7,0),center+Vector2(7,0),TEAL if world.cat.finds.is_open(passage) else RED,4)
 	draw_circle(map_pos(world.player.position,area),4,WHITE)
 	draw_arc(map_pos(world.objective_position,area),9,0,TAU,24,TEAL,2)
-	text_at("Зелёный — участок	 /	 Янтарный — зона поиска	 /	 Кольцо — сигнал	 /	 M — закрыть",Vector2(area.position.x,area.end.y+54),14)
+	text_at("Красный — закрыто   /   Зелёный — проход	 /	 Кольцо — сигнал	 /	 M — закрыть",Vector2(area.position.x,area.end.y+54),14)
 
 func draw_modal(view: Vector2) -> void:
 	draw_rect(Rect2(Vector2.ZERO,view),Color(0,0,0,.65))
@@ -95,13 +66,9 @@ func draw_modal(view: Vector2) -> void:
 	var p:=r.position+Vector2(30,38)
 	panel(r)
 	var title:="Пауза"
-	var desc:="Пройдите до двора по отмеченным на схеме участкам. После каждого этапа прогресс сохраняется до конца этой попытки."
+	var desc:="Откройте один из двух входов во двор насосной. Прогресс сохраняется автоматически при прохождении контрольных точек."
 	var action:="Продолжить	/	Esc"
-	if world.briefing:
-		title="Старая насосная"
-		desc="Доберитесь от УАЗа до двора. Первый сигнал учебный. На каждом участке найдите один сигнал, отметьте его красным и оставьте белую метку на пути к бирюзовому кругу."
-		action="Начать подъём	/	Enter"
-	elif world.failed:
+	if world.failed:
 		title="Сработала игровая мина"
 		desc="Персонаж коснулся скрытой опасности. Красный флаг только отмечает её. После возврата сохранятся флаги и сигналы предыдущих участков."
 		action="К контрольной точке	/	R или Enter"
@@ -114,7 +81,7 @@ func draw_modal(view: Vector2) -> void:
 	paragraph(desc,p+Vector2(0,82),625,16,WHITE,24)
 	if not world.completed:
 		text_at("1 + мышь   поиск	 /	 2, 3 + ЛКМ   флаги	 /	 X   убрать	 /	 M   схема",p+Vector2(0,183),15,MUTED)
-		text_at("Обучение: два белых флага у цели, до 8 м между ними. Далее — один.",p+Vector2(0,211),15,MUTED)
+		text_at("4 — кошка. Для наружных объектов поиск и флаги не нужны.",p+Vector2(0,211),15,MUTED)
 	primary_rect=Rect2(p+Vector2(0,244),Vector2(630,48))
 	draw_rect(primary_rect,TEAL)
 	text_at(action,primary_rect.position+Vector2(19,31),17,INK)
@@ -123,4 +90,24 @@ func draw_modal(view: Vector2) -> void:
 		restart_rect=Rect2(p+Vector2(0,304),Vector2(630,44))
 		text_at("Начать заново",restart_rect.position+Vector2(18,28),15,MUTED)
 
-
+func draw_cat(view:Vector2) -> void:
+	var cat=world.cat
+	var at:=Vector2(24,view.y-194)
+	panel(Rect2(at,Vector2(405,128)))
+	text_at("4   /   КОШКА",at+Vector2(16,26),15,GOLD)
+	var label:String=["ГОТОВА","ДАЛЬНОСТЬ","ПОЛЁТ","СЕРИЯ","ВОЗВРАТ"][cat.phase]
+	text_at(label,at+Vector2(280,26),14,GOLD)
+	var info:String=cat.notice if cat.notice_time>0 and not cat.notice.is_empty() else cat.status
+	text_at(info,at+Vector2(16,55),16)
+	var bar:=at+Vector2(17,70)
+	var w:=370.0
+	draw_rect(Rect2(bar,Vector2(w,12)),DIM)
+	if cat.phase==cat.Phase.CHARGE:
+		draw_rect(Rect2(bar,Vector2(cat.charge*w,12)),GOLD)
+		draw_rect(Rect2(bar+Vector2(cat.charge*w-2,-4),Vector2(4,20)),WHITE)
+		var aim:Vector2=world.camera.unproject_position(cat.end)
+		draw_arc(aim,10,0,TAU,24,INK,4,true)
+		draw_arc(aim,10,0,TAU,24,GOLD,2,true)
+	elif cat.phase==cat.Phase.PULL:
+		draw_rect(Rect2(bar,Vector2(w*(1-cat.clock/cat.pulse_seconds),12)),GOLD)
+	text_at("ПКМ — отмена    /    1–3 — сменить инструмент",at+Vector2(16,109),14,MUTED)

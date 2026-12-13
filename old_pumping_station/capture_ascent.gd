@@ -17,8 +17,7 @@ func run():
 	root.add_child(level)
 	game=level.get_node("Gameplay/Ascent")
 	while not game.ready_to_play:await physics_frame
-	await shot("briefing")
-	game.briefing=false
+	game.tool=1
 	await shot("start")
 	game.set_physics_process(false)
 	level.player.position=game.surface([34,24])
@@ -66,7 +65,3 @@ func run():
 	await shot("retry")
 	print("FAIL STATE ",game.failed," stage ",game.stage," links ",game.links.size())
 	quit()
-
-
-
-

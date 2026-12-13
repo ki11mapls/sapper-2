@@ -26,7 +26,7 @@ func load_run():
 	app.set_process(false)
 	game.set_physics_process(false)
 	actor.set_physics_process(false)
-	game.briefing=false
+	check(game.active(),"direct start")
 	app.follow(true)
 	var training:Vector3=game.targets[0].pos
 	check(game.cursor_ground(app.camera.unproject_position(training)).distance_to(training)<.05,"start cursor")
@@ -46,7 +46,7 @@ func step(direction: Vector3):
 	if not game.failed:game.update_report(STEP)
 
 func interact():
-	if game.needs().x>0:
+	if game.stage==0 and game.markers.is_empty():
 		for t in game.targets:
 			if game.stage!=t.stage or game.marked(t):continue
 			var d:=actor.position.distance_to(t.pos)
@@ -61,7 +61,7 @@ func interact():
 			if game.place_marker_at(game.probe_pos,"danger"):
 				visits+=1
 				break
-	if game.needs().y>0 and actor.position.distance_to(game.objective_position)<6.5:
+	if game.stage==0 and visits>0:
 		if game.markers.any(func(m):return m.kind=='route' and actor.position.distance_to(m.pos)<1.9):return
 		game.aim_at(actor.position+Vector3.BACK*0.8)
 		if game.probe_valid:game.place_marker_at(game.probe_pos,"route")
@@ -76,6 +76,10 @@ func follow(points:Array,actions:bool) -> bool:
 			if delta.length()<.09:break
 			if actions and frames%10==0:await interact()
 			var from:=actor.position
+			if not actions:
+				for group in game.cat.finds.passages:
+					if not game.cat.finds.is_open(group) and actor.position.distance_to(group.pos)<3.0:
+						game.cat.finds.complete(group.items[group.items.size()/2])
 			await step(delta.normalized())
 			if game.failed:
 				check(false,"triggered at "+str(actor.position))
@@ -97,36 +101,43 @@ func complete(variant:int):
 			check(Vector2(path[-1][0],path[-1][1]).distance_to(Vector2(info.goal.x,-info.goal.z))<.1,"graph end")
 		prev=info.goal
 		var route=info.paths[mini(variant,info.paths.size()-1)]
-		if not await follow(route,true):break
-		print("stage ",i," actual ",game.stage," markers ",game.markers.size()," remaining ",game.needs()," position ",actor.position)
+		if not await follow(route,false):break
+		print("stage ",i," actual ",game.stage," markers ",game.markers.size()," position ",actor.position)
 		if game.stage==i and not game.completed:
 			check(false,"no advance "+str(i))
 			break
-	check(game.completed and visits==6,"completion")
+	check(game.cat.finds.is_open(game.cat.finds.passages[1]) and not game.cat.finds.is_open(game.cat.finds.passages[2]),"one entrance sufficient")
+	check(game.completed and visits==0 and game.markers.is_empty() and not game.targets.any(func(t):return t.found),"completion")
 	print("RUN ",variant," seconds ",frames*STEP," air ",air," scans ",visits)
+	game.cat.finds.clear_effects()
 	app.queue_free()
 	await process_frame
 
 func checks():
 	await load_run()
 	check(game.targets.size()>1 and game.level.markers.get_child_count()==14,"scene")
-	actor.position=game.anchor("MARKER_NPC_OPERATOR")
-	game.update_report(4)
-	check(game.stage==0 and not game.completed and actor.position.distance_to(game.spawn_position)<1,"shortcut")
+	actor.position=game.anchor("MARKER_INTERACTION_B")
+	var off_route:=actor.position
+	game.update_report(30)
+	check(actor.position==off_route and not game.completed,"free exploration")
+	actor.position=game.spawn_position
+	visits=0
 	await follow(game.stages[0].paths[0],true)
-	check(game.stage==1 and game.links.size()>=1,"tutorial and rope")
-	var saved=game.markers.size()
-	var temp:=actor.position+Vector3.RIGHT*1.35
-	game.aim_at(temp)
-	check(game.place_marker_at(game.probe_pos,"route"),"extra flag")
-	check(game.remove_marker_at(game.probe_pos) and game.markers.size()==saved,"remove flag")
+	check(game.stage==1 and visits==1,"optional scan")
+	check(game.targets[0].node==null and game.cat.finds.open_ids().is_empty(),"independent detection")
+	var saved=game.checkpoint.markers.size()
+	var before=game.markers.size()
+	game.aim_at(actor.position+Vector3.RIGHT*1.35)
+	check(game.place_marker_at(game.probe_pos,"route"),"optional white")
+	check(game.links.size()>=1,"optional rope")
+	check(game.remove_marker_at(game.probe_pos) and game.markers.size()==before,"remove flag")
 	var victim=game.targets[1]
 	actor.position=victim.pos+Vector3.UP*.02
 	for i in 5:await physics_frame
 	check(game.failed and victim.spent and game.flash>0,"death")
 	game.wake_from_nightmare()
 	for i in 4:await physics_frame
-	check(not game.failed and not victim.spent and game.markers.size()==saved and game.links.size()>0 and game.stage==1,"restore")
+	check(not game.failed and not victim.spent and game.markers.size()==saved and game.stage==1,"restore")
 	game.debug_input(KEY_F10)
 	game.debug_input(KEY_F1)
 	game.debug_input(KEY_F2)
@@ -138,23 +149,41 @@ func checks():
 	game.debug_input(KEY_F10)
 	check(not game.immune and not debug_collisions_hint and not game.mines_visible,"debug cleanup")
 	for branch in game.config.branches:
-		game.stage=int(branch.unlock)
-		game.objective_position=game.stages[game.stage].goal
 		actor.position=game.surface(branch.points[0])+Vector3.UP*.04
 		var reached=await follow(branch.points,false)
 		check(reached and actor.position.distance_to(game.anchor(branch.to))<.3,branch.to)
 		print(branch.to," ",reached)
 		for t in game.targets:check(t.pos.distance_to(game.anchor(branch.to))>5,"free pad")
+	actor.position=game.anchor("MARKER_NPC_OPERATOR")
+	game.stage=0
+	game.update_report(.016)
+	check(not game.completed,"cannot skip both entrances")
+	game.cat.finds.restore_passages([])
+	await physics_frame
+	for group in game.cat.finds.passages:
+		var t:Dictionary=group.items[group.items.size()/2]
+		var forward:=Vector3.BACK if group.id=="ServiceGate" else Vector3.FORWARD
+		var start:Vector3=t.pos-forward*1.6
+		actor.position=game.surface([start.x,-start.z])+Vector3.UP*.03
+		actor.velocity=Vector3.ZERO
+		for i in 75:await step(forward)
+		print("closed ",t.id," ",actor.position)
+		check((actor.position-t.pos).dot(forward)<-.25,"closed "+t.id)
+		game.cat.finds.complete(t)
+		for i in 72:await step(forward)
+		check((actor.position-t.pos).dot(forward)>.65,"opened "+t.id)
+		print("capsule crossing ",t.id," ",actor.position)
+		game.cat.finds.restore_passages([])
+		await physics_frame
 	var terrain=app.get_node("Environment/Terrain").get_child(0)
 	check(terrain.get_surface_override_material(0) is ShaderMaterial and terrain.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR].size()==287809,"terrain colors")
+	game.cat.finds.clear_effects()
 	app.queue_free()
 	await process_frame
 
 func run():
 	await checks()
 	for variant in 2:await complete(variant)
+	await create_timer(.2).timeout
 	print("ASCENT_TEST failures=",faults)
 	quit(1 if faults else 0)
-
-
-
