@@ -39,7 +39,7 @@ for area in bpy.context.screen.areas:
         space=area.spaces.active
         space.region_3d.view_location=(151,106,32)
         space.region_3d.view_distance=28
-        space.shading.color_type='MATERIAL'
+        space.shading.color_type='VERTEX'
 s.cycles.samples=c['samples']
 s.cycles.max_bounces=2
 s.render.resolution_x=1280

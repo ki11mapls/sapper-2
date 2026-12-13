@@ -1,0 +1,7 @@
+{
+ "source":"old_pumping_station_v2.blend","result":"old_pumping_station_v3.blend",
+ "seed":40318,"buffer":40,"extent":240,
+ "views":[["01_top",100,70,12,446,0,90],["02_world",100,70,14,306,24,33],["03_start",23,18,1,39,21,43],["04_climb",77,74,14,81,21,43],["05_station",151,106,32,61,21,43],["06_bounds",100,70,12,845,0,90]]
+}
+
+

@@ -1,0 +1,133 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://old_pumping_station/level.gd" id="level"]
+[ext_resource type="Script" path="res://blockout3d/player.gd" id="controller"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/markers.tscn" id="markers"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/Terrain.glb" id="Terrain"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/River.glb" id="River"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/Rocks.glb" id="Rocks"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/Terraces.glb" id="Terraces"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/Vegetation.glb" id="Vegetation"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/Ruins.glb" id="Ruins"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/Vehicles.glb" id="Vehicles"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/Buffer.glb" id="Buffer"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/BufferWater.glb" id="BufferWater"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/BufferForest.glb" id="BufferForest"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/Background.glb" id="Background"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/BackgroundWater.glb" id="BackgroundWater"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/BackgroundForest.glb" id="BackgroundForest"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/Structure.glb" id="Structure"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/Roof.glb" id="Roof"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/Doors.glb" id="Doors"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/Pumps.glb" id="Pumps"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/Pipework.glb" id="Pipework"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/Electrical.glb" id="Electrical"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/Yard.glb" id="Yard"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/OperatorRoom.glb" id="OperatorRoom"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/Interior.glb" id="Interior"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/Equipment.glb" id="Equipment"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/Fence.glb" id="Fence"]
+[ext_resource type="PackedScene" path="res://old_pumping_station/generated/Props.glb" id="Props"]
+
+[sub_resource type="Environment" id="sky"]
+background_mode = 1
+background_color = Color(0.55,0.64,0.71,1)
+ambient_light_source = 2
+ambient_light_color = Color(0.78,0.84,0.93,1)
+ambient_light_energy = 0.52
+tonemap_mode = 0
+tonemap_white = 3.5
+
+[node name="OldPumpingStation" type="Node3D"]
+script = ExtResource("level")
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="Terrain" parent="Environment" instance=ExtResource("Terrain")]
+
+[node name="River" parent="Environment" instance=ExtResource("River")]
+
+[node name="Rocks" parent="Environment" instance=ExtResource("Rocks")]
+
+[node name="Terraces" parent="Environment" instance=ExtResource("Terraces")]
+
+[node name="Vegetation" parent="Environment" instance=ExtResource("Vegetation")]
+
+[node name="Ruins" parent="Environment" instance=ExtResource("Ruins")]
+
+[node name="Vehicles" parent="Environment" instance=ExtResource("Vehicles")]
+
+[node name="Background" type="Node3D" parent="Environment"]
+
+[node name="Buffer" parent="Environment/Background" instance=ExtResource("Buffer")]
+
+[node name="BufferWater" parent="Environment/Background" instance=ExtResource("BufferWater")]
+
+[node name="BufferForest" parent="Environment/Background" instance=ExtResource("BufferForest")]
+
+[node name="Background" parent="Environment/Background" instance=ExtResource("Background")]
+
+[node name="BackgroundWater" parent="Environment/Background" instance=ExtResource("BackgroundWater")]
+
+[node name="BackgroundForest" parent="Environment/Background" instance=ExtResource("BackgroundForest")]
+
+[node name="Station" type="Node3D" parent="Environment"]
+
+[node name="Structure" parent="Environment/Station" instance=ExtResource("Structure")]
+
+[node name="Roof" parent="Environment/Station" instance=ExtResource("Roof")]
+
+[node name="Doors" parent="Environment/Station" instance=ExtResource("Doors")]
+
+[node name="Pumps" parent="Environment/Station" instance=ExtResource("Pumps")]
+
+[node name="Pipework" parent="Environment/Station" instance=ExtResource("Pipework")]
+
+[node name="Electrical" parent="Environment/Station" instance=ExtResource("Electrical")]
+
+[node name="Yard" parent="Environment/Station" instance=ExtResource("Yard")]
+
+[node name="OperatorRoom" parent="Environment/Station" instance=ExtResource("OperatorRoom")]
+
+[node name="Interior" parent="Environment/Station" instance=ExtResource("Interior")]
+
+[node name="Equipment" parent="Environment/Station" instance=ExtResource("Equipment")]
+
+[node name="Fence" parent="Environment/Station" instance=ExtResource("Fence")]
+
+[node name="Props" parent="Environment/Station" instance=ExtResource("Props")]
+
+[node name="Collisions" type="StaticBody3D" parent="."]
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="Sun" type="DirectionalLight3D" parent="Lighting"]
+rotation = Vector3(-0.88, -0.91, 0)
+light_color = Color(1,0.956,0.88,1)
+light_energy = 0.79
+shadow_enabled = true
+shadow_bias = 0.16
+shadow_normal_bias = 1.8
+directional_shadow_max_distance = 88.0
+directional_shadow_mode = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("sky")
+
+[node name="GameplayMarkers" parent="." instance=ExtResource("markers")]
+
+[node name="Gameplay" type="Node3D" parent="."]
+
+[node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(27,1.04,-19)
+script = ExtResource("controller")
+
+[node name="Camera" type="Camera3D" parent="."]
+projection = 1
+current = true
+size = 15.0
+rotation = Vector3(-0.750492, 0.366519, 0)
+position = Vector3(40.1,36.1,15.1)
+far = 180.0
+
+
