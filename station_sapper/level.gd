@@ -7,6 +7,7 @@ extends Node3D
 var cutaway: Array[Node3D] = []
 var trees: Array = []
 var indoors := false
+var dialogue_zoom := 0.0
 @export_enum("Day","A","B","C") var lighting_preset := "C"
 var evening := preload("res://station_sapper/evening.gd").new()
 
@@ -58,7 +59,7 @@ func follow(snap: bool, delta := 0.0) -> void:
 	var target := p + Vector3.UP * 0.9 + camera.basis.z * 50.0
 	var weight := 1.0 if snap else 1.0 - exp(-14.0*delta)
 	camera.position = camera.position.lerp(target, weight)
-	camera.size = lerpf(camera.size, 9.0 if indoors else 15.0, weight)
+	camera.size = lerpf(camera.size, (9.0 if indoors else 15.0)-dialogue_zoom, weight)
 	for tree: MeshInstance3D in trees:
 		var diff := tree.global_position - p
 		var obscure := false

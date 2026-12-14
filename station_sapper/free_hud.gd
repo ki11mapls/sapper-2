@@ -5,6 +5,7 @@ const TEAL := Color("#86d3bf")
 
 func _draw() -> void:
 	if not world or not world.ready_to_play:return
+	if world.dialogue and world.dialogue.locked():return
 	var view:=get_viewport_rect().size
 	if world.map_open:
 		scheme(view)
@@ -75,7 +76,8 @@ func draw_modal(view: Vector2) -> void:
 	elif world.completed:
 		title="Вы во дворе насосной"
 		desc="Подъём завершён за %02d:%02d. Повторных попыток: %d. Белых флагов: %d. Красных: %d."%[int(world.session_time)/60,int(world.session_time)%60,world.retries,world.marker_count("route"),world.marker_count("danger")]
-		action="Новый подъём	/	Enter"
+		action="Новый подъём	/	Enter          E   Поговорить с оператором"
+		if world.dialogue and world.dialogue.finished.has("operator"): action="Новый подъём	/	Enter"
 	text_at("ТИХАЯ ЗЕМЛЯ	 /	 ПОДЪЁМ",p,13,GOLD)
 	text_at(title,p+Vector2(0,45),28)
 	paragraph(desc,p+Vector2(0,82),625,16,WHITE,24)

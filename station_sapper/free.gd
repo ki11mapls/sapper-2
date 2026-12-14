@@ -14,6 +14,7 @@ var immune := false
 var debug_layer: Node3D
 var saved_stage := 0
 var session_time := 0.0
+var dialogue
 
 func _ready() -> void:
 	config = JSON.parse_string(FileAccess.get_file_as_string("res://station_sapper/free.json"))
@@ -68,6 +69,8 @@ func _ready() -> void:
 	tool=4
 	checkpoint = snapshot()
 	ready_to_play = true
+	dialogue = preload("dialogue/station.gd").new()
+	add_child(dialogue)
 	print("ASCENT_READY ",targets.size()," signals / ",stages.size()," stages")
 
 func anchor(key: String) -> Vector3:
@@ -86,7 +89,7 @@ func add_path(unlock: int, points: Array) -> void:
 	if unlock==0: hud.map_paths.append(line)
 
 func active() -> bool:
-	return ready_to_play and super.active()
+	return ready_to_play and super.active() and not (dialogue and dialogue.locked())
 
 func _physics_process(delta: float) -> void:
 	if not ready_to_play:return
@@ -176,6 +179,7 @@ func new_mission() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not ready_to_play:return
+	if dialogue and dialogue.locked():return
 	if active() and tool==4 and event is InputEventMouseButton:
 		cat.input_event(event)
 		return

@@ -1,3 +1,22 @@
 .godot/
 *.tmp
 build/
+
+# Local captures and Godot import metadata. Keep source art and references.
+/dialogue_report/*.png
+/dialogue_report/*.png.import
+/pumping_station/review/*.png
+/pumping_station/review/*.png.import
+/tests/*.png
+/tests/*.png.import
+/art/production/**/screenshots/*.png
+/experiments/**/renders/*.png
+
+# Level review images only (these folders also contain scripts and notes).
+/level_pipeline/dusk/**/*.png
+/level_pipeline/dusk/**/*.jpg
+/level_pipeline/review/**/*.png
+/level_pipeline/review/**/*.jpg
+/level_pipeline/output/**/previews/*.png
+/level_pipeline/output/**/*_previews/*.png
+/level_pipeline/output/terrain_check.png
