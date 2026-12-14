@@ -111,7 +111,7 @@ var map_bounds := Rect2(-90,-82,180,164)
 var map_paths: Array[PackedVector3Array] = []
 var map_water := PackedVector3Array()
 
-func draw_map(rect: Rect2, destination_label := "") -> void:
+func draw_map(rect: Rect2, destination_label := "", show_goal := true) -> void:
 	draw_rect(rect, Color(0.13, 0.13, 0.13))
 	for sector in world.sectors:
 		var area := map_rect(sector.rect, rect)
@@ -151,9 +151,10 @@ func draw_map(rect: Rect2, destination_label := "") -> void:
 	var start := map_pos(world.spawn_position, rect)
 	draw_rect(Rect2(start - Vector2(6, 4), Vector2(12, 8)), WHITE, false, 1)
 	text_at("ОПОРНЫЙ ПУНКТ", start + Vector2(-42, 21), 10)
-	var destination := map_pos(world.objective_position, rect)
-	draw_rect(Rect2(destination - Vector2(6, 4), Vector2(12, 8)), WHITE, false, 2)
-	text_at(destination_label if destination_label else ("РАДИО / СБОР" if world.route_verification_required else "ЩИТ"), destination + Vector2(12, 5), 11)
+	if show_goal:
+		var destination := map_pos(world.objective_position, rect)
+		draw_rect(Rect2(destination - Vector2(6, 4), Vector2(12, 8)), WHITE, false, 2)
+		text_at(destination_label if destination_label else ("РАДИО / СБОР" if world.route_verification_required else "ЩИТ"), destination + Vector2(12, 5), 11)
 	var player := map_pos(world.player.position, rect)
 	draw_circle(player, 4, WHITE)
 	draw_arc(player, 7, 0, TAU, 24, WHITE, 1, true)

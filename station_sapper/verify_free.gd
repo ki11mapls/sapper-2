@@ -23,6 +23,10 @@ func load_run():
 	game=app.get_node("Gameplay/Ascent")
 	actor=app.player
 	while not game.ready_to_play:await physics_frame
+	if not preload("res://station_sapper/dialogue/test_steps.gd").start(game):
+		push_error("Briefing failed")
+		quit(1)
+		return
 	app.set_process(false)
 	game.set_physics_process(false)
 	actor.set_physics_process(false)
@@ -109,11 +113,19 @@ func complete(variant:int):
 		var route=info.paths[mini(variant,info.paths.size()-1)]
 		if not await follow(route,false):break
 		print("stage ",i," actual ",game.stage," markers ",game.markers.size()," position ",actor.position)
-		if game.stage==i and not game.completed:
+		if game.stage==i and not game.dialogue.events.has('yard_reached'):
 			check(false,"no advance "+str(i))
 			break
 	check(game.cat.finds.is_open(game.cat.finds.passages[1]) and not game.cat.finds.is_open(game.cat.finds.passages[2]),"one entrance sufficient")
-	check(game.completed and visits==0 and game.markers.is_empty() and not game.targets.any(func(t):return t.found),"completion")
+	check(not game.completed and game.dialogue.events.has("yard_reached") and visits==0 and game.markers.is_empty() and not game.targets.any(func(t):return t.found),"yard requires operator")
+	var m=game.dialogue
+	await create_timer(3.5).timeout
+	check(m.events.has("greeted") and is_instance_valid(m.prompt),"operator in reach at route end")
+	if is_instance_valid(m.prompt):
+		m.prompt.trigger()
+		check(preload("dialogue/test_steps.gd").through(m,"operator",variant),"operator after walk")
+		await create_timer(17.).timeout
+		check(game.completed and m.events.has("station_incident_reported"),"walk through credits")
 	print("RUN ",variant," seconds ",frames*STEP," air ",air," scans ",visits)
 	game.cat.finds.clear_effects()
 	app.queue_free()
@@ -195,6 +207,10 @@ func checks():
 func run():
 	await checks()
 	for variant in 2:await complete(variant)
-	await create_timer(.2).timeout
+	# The audio thread uses wall time even with --fixed-fps.
+	var until=Time.get_ticks_msec()+250
+	while Time.get_ticks_msec()<until:
+		OS.delay_msec(5)
+		await process_frame
 	print("ASCENT_TEST failures=",faults)
 	quit(1 if faults else 0)

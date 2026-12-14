@@ -103,6 +103,7 @@ func complete(t:Dictionary) -> void:
 	if t.open:return
 	show_result(t,true)
 	burst(t.pos,true,"hook_blast")
+	if t.id.begins_with("EastBend_") and game.dialogue:game.dialogue.east_success()
 	game.notify("Проход открыт",2)
 
 func register(t:Dictionary) -> void:

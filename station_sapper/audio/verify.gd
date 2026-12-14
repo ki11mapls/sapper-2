@@ -40,6 +40,10 @@ func run():
 	game = level.get_node("Gameplay/Ascent")
 	while not game.ready_to_play:
 		await physics_frame
+	if not preload("res://station_sapper/dialogue/test_steps.gd").start(game):
+		push_error("Briefing failed")
+		quit(1)
+		return
 	kit = game.kit
 	kit.played.connect(event)
 	var player = level.player
@@ -52,6 +56,10 @@ func run():
 	await wait(2.5)
 	check(step_count == 0,"idle")
 	check(kit.beds.values().all(func(b):return b.playing and b.stream.loop),"four loops")
+	for accent in kit.ACCENTS:
+		kit.emit_at(accent,player.global_position)
+		check(counts.has(accent) and kit.bank[accent][0].get_length()>0,accent)
+		await wait(.75)
 	var setting = kit.steps_db
 	kit.steps_db = -26.
 	check(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Kit Steps")) == -26.,"volume")

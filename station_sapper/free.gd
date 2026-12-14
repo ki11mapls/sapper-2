@@ -78,6 +78,7 @@ func _ready() -> void:
 	view_menu.game = self
 	hud.add_child(view_menu)
 	kit.bind_session()
+	dialogue.request("van")
 	print("ASCENT_READY ",targets.size()," signals / ",stages.size()," stages")
 
 func anchor(key: String) -> Vector3:
@@ -103,7 +104,7 @@ func editing_view() -> bool:
 
 func _physics_process(delta: float) -> void:
 	if not ready_to_play:return
-	if active():session_time += delta
+	if active() or (dialogue and dialogue.current.get("mode")=="talk"):session_time += delta
 	super._physics_process(delta)
 	if active() or failed:cat.finds.advance(delta)
 	cat.tick(delta,get_viewport().get_mouse_position())
@@ -193,12 +194,7 @@ func marked(target: Dictionary) -> bool:
 
 func update_report(_delta: float) -> void:
 	if cat.phase!=cat.Phase.READY or (debug_mode and immune):return
-	if player.position.distance_to(objective_position)<=config.arrival and cat.finds.yard_accessible():
-		completed=true
-		player.enabled=false
-		player.velocity=Vector3.ZERO
-		audio.stop()
-		return
+	if dialogue: dialogue.reach_yard()
 	# Optional checkpoints never gate later ones or move the player.
 	for i in range(stages.size()-2,stage-1,-1):
 		if player.position.distance_to(stages[i].goal)>config.arrival:continue
@@ -223,12 +219,18 @@ func new_mission() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not ready_to_play:return
+	if completed and event is InputEventKey and event.pressed and event.physical_keycode==KEY_ENTER:
+		new_mission()
+		return
 	if dialogue and dialogue.locked():return
 	if active() and tool==4 and event is InputEventMouseButton:
 		cat.input_event(event)
+		if cat.phase!=cat.Phase.READY:dialogue.seen_tools[KEY_4]=true
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key: Key=event.physical_keycode
+		if active() and key in [KEY_1,KEY_2,KEY_3,KEY_4,KEY_M,KEY_TAB]:
+			dialogue.seen_tools[KEY_M if key==KEY_TAB else key]=true
 		if active() and key==KEY_H:
 			detector_panel=not detector_panel
 			return
@@ -242,9 +244,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			if key in [KEY_1,KEY_2,KEY_3,KEY_M,KEY_TAB,KEY_ESCAPE,KEY_SPACE]:
 				cat.reset()
 			if key==KEY_F or (key==KEY_X and cat.phase!=cat.Phase.READY):return
-		if completed and key==KEY_ENTER:
-			new_mission()
-			return
 		if key in [KEY_Q,KEY_C,KEY_E]:return
 		if key==KEY_F and not probe_valid:return
 	super._unhandled_input(event)
@@ -254,6 +253,7 @@ func _notification(what: int) -> void:
 
 func snapshot() -> Dictionary:
 	var data:=super.snapshot()
+	if dialogue:data.narrative=dialogue.remember()
 	data.open_passages=cat.finds.open_ids()
 	return data
 
@@ -262,6 +262,7 @@ func restore(data: Dictionary) -> void:
 	cat.finds.clear_effects()
 	super.restore(data)
 	cat.finds.restore_passages(data.get("open_passages",[]))
+	if dialogue:dialogue.rollback(data.get("narrative",{}))
 
 func place_marker_at(pos: Vector3, kind: String, enforce_reach := true, rebuild := true) -> bool:
 	if enforce_reach and not probe_valid:return false

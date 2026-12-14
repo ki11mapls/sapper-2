@@ -6,27 +6,38 @@ const TEAL := Color("#86d3bf")
 func _draw() -> void:
 	if not world or not world.ready_to_play:return
 	if world.editing_view():return
-	if world.dialogue and world.dialogue.locked():return
 	var view:=get_viewport_rect().size
+	var story=world.dialogue
+	if story and story.ending>=0:
+		finale(view,story.ending)
+		return
+	if story and story.locked():return
 	if world.map_open:
 		scheme(view)
 	elif world.briefing or world.paused or world.failed or world.completed:
 		draw_modal(view)
 	else:
-		if world.tool==4 and not world.scan_on:
+		if world.tool==4 and not world.scan_on and (story.near_passage() or world.cat.phase!=world.cat.Phase.READY or story.seen_tools.has(KEY_4)):
 			draw_cat(view)
 		elif world.scan_on:
 			if world.detector_panel:draw_tool_panel(view.y)
-		else:
+		elif world.tool in [2,3]:
 			draw_tools(view.y)
-		panel(Rect2(22,20,325,78))
-		text_at("СТАРАЯ НАСОСНАЯ",Vector2(40,47),13,GOLD)
-		text_at("Двор станции   ·   %.0f м   /   M — схема"%world.player.position.distance_to(world.objective_position),Vector2(40,78),16)
+		var assigned=story.events.has("mission_received")
+		if assigned:
+			panel(Rect2(22,20,358,78))
+			var yard=story.events.has("yard_reached")
+			text_at("СТАРАЯ НАСОСНАЯ",Vector2(40,47),13,GOLD)
+			var line="Поговорить с оператором насосной" if yard else "Добраться до насосной"
+			var dest: Vector3=story.actors.operator.position if yard else world.objective_position
+			text_at(line+"  ·  %.0f м"%world.player.position.distance_to(dest),Vector2(40,78),16)
 		if world.message_time>0:
-			panel(Rect2(22,112,434,82))
-			paragraph(world.message,Vector2(40,140),396,15,WHITE,20)
-		draw_rect(Rect2(0,view.y-48,view.x,48),INK)
-		text_at("WASD  ходьба    SHIFT  бег    1  детектор    H  панель    2  белый    3  красный    4  кошка    ЛКМ  действие    X  убрать    M  схема    L  фонарь    V  свет    K  камера    ESC  пауза",Vector2(24,view.y-18),14)
+			panel(Rect2(22,112,400,82))
+			paragraph(world.message,Vector2(40,140),370,15,WHITE,20)
+		var hint=story.hint()
+		if hint:
+			panel(Rect2(24,view.y-60,390,40))
+			text_at(hint,Vector2(40,view.y-34),16,GOLD)
 	if world.debug_mode:
 		panel(Rect2(20,view.y-260,695,64))
 		text_at("DEV   %.1f s   ·   F1 защита %s   ·   F2 коллизии   ·   F3 откат   ·   F4 заново"%[world.session_time,"+" if world.immune else "−"],Vector2(35,view.y-235),15,GOLD)
@@ -39,7 +50,7 @@ func scheme(view: Vector2) -> void:
 	var area:=Rect2((view-Vector2(200,140)*s)/2,Vector2(200,140)*s)
 	panel(area.grow(20))
 	text_at("СТАРАЯ НАСОСНАЯ",area.position-Vector2(0,40),22)
-	draw_map(area,"ЦЕЛЬ")
+	draw_map(area,"",false)
 	for path in world.paths:
 
 		var line:=PackedVector2Array()
@@ -55,8 +66,11 @@ func scheme(view: Vector2) -> void:
 		var center:=map_pos(passage.pos,area)
 		draw_line(center-Vector2(7,0),center+Vector2(7,0),TEAL if world.cat.finds.is_open(passage) else RED,4)
 	draw_circle(map_pos(world.player.position,area),4,WHITE)
-	draw_arc(map_pos(world.objective_position,area),9,0,TAU,24,TEAL,2)
-	text_at("Красный — закрыто   /   Зелёный — проход	 /	 Кольцо — сигнал	 /	 M — закрыть",Vector2(area.position.x,area.end.y+54),14)
+	if world.dialogue.events.has("mission_received"):
+		var goal=world.dialogue.actors.operator.position if world.dialogue.events.has("yard_reached") else world.objective_position
+		draw_arc(map_pos(goal,area),9,0,TAU,24,TEAL,2)
+		text_at("ЦЕЛЬ",map_pos(goal,area)+Vector2(12,5),11,TEAL)
+	text_at("Красный — закрыто   /   Зелёный — проход	 /	 Кольцо — цель	 /	 M — закрыть",Vector2(area.position.x,area.end.y+54),14)
 
 func draw_modal(view: Vector2) -> void:
 	draw_rect(Rect2(Vector2.ZERO,view),Color(0,0,0,.65))
@@ -70,15 +84,14 @@ func draw_modal(view: Vector2) -> void:
 		title="Сработала игровая мина"
 		desc="Персонаж коснулся скрытой опасности. Красный флаг только отмечает её. После возврата сохранятся флаги и сигналы предыдущих участков."
 		action="К контрольной точке	/	R или Enter"
-	elif world.completed:
-		title="Вы во дворе насосной"
-		desc="Подъём завершён за %02d:%02d. Повторных попыток: %d. Белых флагов: %d. Красных: %d."%[int(world.session_time)/60,int(world.session_time)%60,world.retries,world.marker_count("route"),world.marker_count("danger")]
-		action="Новый подъём	/	Enter          E   Поговорить с оператором"
-		if world.dialogue and world.dialogue.finished.has("operator"): action="Новый подъём	/	Enter"
+	elif not world.dialogue.events.has("mission_received"):
+		desc="R — ответить Дозору. Разговор можно продолжить после закрытия рации."
+	elif world.dialogue.events.has("yard_reached"):
+		desc="Поговорите с оператором у скамьи во дворе."
 	text_at("ТИХАЯ ЗЕМЛЯ	 /	 ПОДЪЁМ",p,13,GOLD)
 	text_at(title,p+Vector2(0,45),28)
 	paragraph(desc,p+Vector2(0,82),625,16,WHITE,24)
-	if not world.completed:
+	if world.dialogue.events.has("warning_completed"):
 		text_at("1 + мышь   поиск	 /	 2, 3 + ЛКМ   флаги	 /	 X   убрать	 /	 M   схема",p+Vector2(0,183),15,MUTED)
 		text_at("4 — кошка. Для наружных объектов поиск и флаги не нужны.",p+Vector2(0,211),15,MUTED)
 	primary_rect=Rect2(p+Vector2(0,244),Vector2(630,48))
@@ -112,3 +125,18 @@ func draw_cat(view:Vector2) -> void:
 	elif cat.phase==cat.Phase.PULL:
 		draw_rect(Rect2(bar,Vector2(w*(1-cat.clock/cat.pulse_seconds),12)),GOLD)
 	text_at("ПКМ — отмена    /    1–3 — сменить инструмент",at+Vector2(16,109),14,MUTED)
+
+func finale(view:Vector2,elapsed:float):
+	draw_rect(Rect2(Vector2.ZERO,view),Color(0,0,0,smoothstep(1.7,3.8,elapsed)))
+	if elapsed<3.8:return
+	var x=view.x*.5
+	var y=view.y*.5
+	var alpha=smoothstep(3.8,4.6,elapsed)
+	var rows=["ТИХАЯ ЗЕМЛЯ","Старая насосная","Конец демонстрационного эпизода.","Продолжение следует.",
+		"%02d:%02d    ·    Повторов %d    ·    Белых %d    ·    Красных %d"%[int(world.session_time)/60,int(world.session_time)%60,world.retries,world.marker_count("route"),world.marker_count("danger")],
+		"Enter    /    Новый подъём"]
+	for i in rows.size():
+		var ink=GOLD if i in [0,5] else (MUTED if i==4 else WHITE)
+		draw_string(ThemeDB.fallback_font,Vector2(x-400,y+[-126,-64,10,46,114,168][i]),rows[i],HORIZONTAL_ALIGNMENT_CENTER,800,[20,40,22,22,16,16][i],Color(ink,alpha))
+	primary_rect=Rect2(x-180,y+136,360,48)
+	restart_rect=Rect2()

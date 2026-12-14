@@ -6,6 +6,7 @@ extends Node3D
 @onready var markers = $GameplayMarkers
 var cutaway: Array[Node3D] = []
 var trees: Array = []
+var director
 var indoors := false
 var dialogue_zoom := 0.0
 @export_range(0.5, 3.0, 0.05) var camera_zoom := 1.5
@@ -59,6 +60,7 @@ func follow(snap: bool, delta := 0.0) -> void:
 	indoors = p.x > 146.85 and p.x < 159.15 and p.z < -102.4 and p.z > -112.1
 	for part in cutaway:
 		part.visible = not indoors
+	if director and director.blend>0 and not snap: return
 	var perspective := camera.projection == Camera3D.PROJECTION_PERSPECTIVE
 	var frame := (9.0 if indoors else 15.0) - dialogue_zoom
 	var distance := view_distance * frame / 15.0 if perspective else 50.0

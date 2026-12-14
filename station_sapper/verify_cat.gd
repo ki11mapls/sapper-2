@@ -96,6 +96,10 @@ func run() -> void:
 	current_scene=app
 	game=app.get_node("Gameplay/Ascent")
 	while not game.ready_to_play:await physics_frame
+	if not preload("res://station_sapper/dialogue/test_steps.gd").start(game):
+		push_error("Briefing failed")
+		quit(1)
+		return
 	cat=game.cat
 	check(game.active() and game.tool==4,"no tutorial")
 	key(KEY_4)
@@ -255,6 +259,7 @@ func run() -> void:
 	await scene_changed
 	var fresh=current_scene.get_node("Gameplay/Ascent")
 	while not fresh.ready_to_play:await physics_frame
-	check(fresh.cat.finds.open_ids().is_empty() and fresh.tool==4 and fresh.markers.is_empty() and not fresh.targets[0].found and fresh.cat.phase==fresh.cat.Phase.READY,"restart")
+	check(fresh.dialogue.current.get("id")=="van" and fresh.cat.finds.open_ids().is_empty() and fresh.tool==4 and fresh.markers.is_empty() and not fresh.targets[0].found and fresh.cat.phase==fresh.cat.Phase.READY,"restart")
+	await create_timer(.3).timeout
 	print("CAT_TEST failures=",faults)
 	quit(1 if faults else 0)

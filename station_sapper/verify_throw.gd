@@ -39,6 +39,10 @@ func run():
 	root.add_child(scene)
 	game = scene.get_node("Gameplay/Ascent")
 	while not game.ready_to_play: await physics_frame
+	if not preload("res://station_sapper/dialogue/test_steps.gd").start(game):
+		push_error("Briefing failed")
+		quit(1)
+		return
 	actor = game.player
 	cat = game.cat
 	scene.set_process(false)

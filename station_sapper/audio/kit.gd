@@ -4,6 +4,7 @@ signal played(event: String, variant: int)
 const ROOT := "res://station_sapper/audio/clips/"
 const SURFACES := ["grass","dirt","concrete","gravel","mud","water"]
 # Variant count, bus, trim. The detector has its own existing player and pitch curve.
+const ACCENTS := {"laughter":[1,"Radio",-8.],"cough":[1,"Radio",-12.],"metal":[1,"Tools",-10.]}
 const EVENTS := {
 	"gear":[3,"Steps",-10.], "flag":[3,"Tools",-2.],
 	"swing":[2,"Tools",-4.], "throw":[2,"Tools",-1.], "land":[2,"Tools",0.],
@@ -73,6 +74,8 @@ func bind_session():
 		for i in count:
 			var file := str(key) + (str(i) if count > 1 else "")
 			bank[key].append(load(ROOT+file+".wav"))
+	for key in ACCENTS:
+		bank[key]=[load("res://station_sapper/audio/"+key+".res")]
 	game.audio.stream = preload("clips/detector.wav")
 	game.audio.volume_db = -3.
 	game.audio.bus = "Kit Signal"
@@ -132,7 +135,7 @@ func emit_at(event: String, point := Vector3.ZERO):
 	var gap := 250 if impact else 85
 	if now - last_time.get(event,-1000) < gap:
 		return
-	var spec: Array = EVENTS.get(event,[5,"Steps",0.])
+	var spec: Array = EVENTS.get(event,ACCENTS.get(event,[5,"Steps",0.]))
 	var count: int = spec[0]
 	var pick := rng.randi_range(0,count-1)
 	if count > 1 and last.has(event):

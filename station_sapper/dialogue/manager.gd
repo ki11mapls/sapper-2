@@ -13,6 +13,7 @@ var names := {}
 var library := {}
 var queue := []
 var current := {}
+var started := {}
 var finished := {}
 var events := {}
 var journal := []
@@ -73,7 +74,7 @@ func valid(d):
 		if mode not in MODES or not link_ok(l.get("next",-1),d.lines.size()): return false
 		var choices = l.get("choices",[])
 		if not choices is Array or choices.size()>4: return false
-		if choices and mode not in ["talk","radio"]: return false
+		if choices and mode not in ["talk","radio","hud"]: return false
 		for c in choices:
 			if not c is Dictionary or not c.get("text") is String or not link_ok(c.get("next"),d.lines.size()): return false
 			if not c.get("requires","") is String or not c.get("event","") is String:return false
@@ -109,7 +110,9 @@ func pump():
 	if current or not queue or opened or not available: return
 	if queue.front().mode=="talk" and not can_open: return
 	current = queue.pop_front()
-	if current.index==-1: enter(0)
+	if current.index==-1:
+		started[current.id]=true
+		enter(0)
 	else: play_voice()
 
 func locked():
@@ -132,10 +135,10 @@ func enter(index):
 	s.time=0.0
 	s.delay=0.0
 	s.pause_after=s.line.get("delay",0.0)
-	s.duration=maxf(2.0,s.line.text.length()/16.0)
+	s.duration=maxf(2.35,.55+s.line.text.length()/14.0)
 	s.options=s.line.get("choices",[]).filter(func(c):return not c.has("requires") or events.has(c.requires))
 	if s.mode in ["radio","hud"]: record(s.line.who,s.line.text)
-	if s.mode!="radio": opened=false
+	if s.mode!="radio" and opened: opened=false
 	if s.mode=="radio" and s.line.get("puzzle",false):
 		interference=true
 		puzzle.reset(s.line.get("solution",[[3,2,1],[2,3,-1]]))
@@ -179,7 +182,7 @@ func finish(success):
 		emit_once(old.data.get("event",""))
 
 func advance(choice := -1):
-	if not current or current.time<current.delay: return
+	if not current or current.time<current.delay or (interference and current.get("mode")=="radio"): return
 	var s=current
 	if s.pause_after>0 and s.mode in ["talk","radio"] and not s.options:
 		s.delay=s.time+s.pause_after
@@ -190,13 +193,14 @@ func advance(choice := -1):
 	if s.options:
 		if choice<0 or choice>=s.options.size(): return
 		var c=s.options[choice]
-		if s.mode=="radio": record("hero",c.text)
+		if s.mode in ["radio","hud"]: record("hero",c.text)
 		emit_once(c.get("event",""))
 		next=c.next
 	elif choice>=0: return
 	enter(next)
 
 func toggle():
+	view.drag=-1
 	opened=not opened
 	if not opened:
 		if current.get("mode")=="radio": stop_voice()
@@ -209,7 +213,7 @@ func toggle():
 	elif current.get("mode")=="radio": play_voice()
 
 func confirm():
-	if interference and puzzle.score>=puzzle.threshold:
+	if interference and puzzle.matched():
 		interference=false
 		page=0
 		if current and current.line.get("puzzle",false): advance()
@@ -226,6 +230,7 @@ func _process(delta):
 		current.erase("auto")
 		advance()
 	elif current.mode in ["bark","hud"] and current.time>=current.duration+current.pause_after:
+		if current.options: return
 		if current.data.get("reply",false):
 			current.mode="radio"
 			current.waiting=true
@@ -233,6 +238,9 @@ func _process(delta):
 
 func _input(e):
 	if not available: return
+	if opened and view.slider_input(e):
+		get_viewport().set_input_as_handled()
+		return
 	var key = e.physical_keycode if e is InputEventKey and e.pressed and not e.echo else 0
 	if OS.is_debug_build() and key and e.alt_pressed and debug_key(key):
 		get_viewport().set_input_as_handled()
@@ -246,6 +254,16 @@ func _input(e):
 			if key==KEY_SPACE: advance()
 			if key>=KEY_1 and key<=KEY_4: advance(key-KEY_1)
 	elif can_open:
+		if current.get("mode")=="hud" and current.options and not opened:
+			var option = [KEY_U,KEY_I,KEY_O].find(key)
+			if option >= 0:
+				get_viewport().set_input_as_handled()
+				advance(option)
+				return
+			if e is InputEventMouseButton and e.pressed and e.button_index==MOUSE_BUTTON_LEFT and view.on_button(e.position):
+				get_viewport().set_input_as_handled()
+				view.click(e)
+				return
 		if key==KEY_R:
 			toggle()
 			get_viewport().set_input_as_handled()

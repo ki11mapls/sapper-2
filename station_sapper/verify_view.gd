@@ -42,6 +42,10 @@ func run():
 	root.add_child(level)
 	game=level.get_node("Gameplay/Ascent")
 	while not game.ready_to_play:await physics_frame
+	if not preload("res://station_sapper/dialogue/test_steps.gd").start(game):
+		push_error("Briefing failed")
+		quit(1)
+		return
 	menu=game.view_menu
 	var camera=level.camera
 	menu.preset(true)
