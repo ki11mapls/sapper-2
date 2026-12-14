@@ -76,7 +76,7 @@ func run():
 		player.animate_model(Vector3.RIGHT,1.8,1./60)
 		if i == 1:
 			check(step_count == 1 and player.animator.current_animation == "walk","step on first moving tick")
-	check(step_count == 4,"steps by distance "+str(step_count))
+	check(step_count == 5,"steps by distance "+str(step_count))
 	check(not counts.has("gear"),"no belt on dirt")
 	var stopped := step_count
 	await wait(.5)

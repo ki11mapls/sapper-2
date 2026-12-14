@@ -175,7 +175,7 @@ func _physics_process(delta: float):
 		walking = false
 		return
 	# Half of each Mixamo cycle in metres. Only actual displacement counts.
-	var step := .9275 if speed < 2.5 else (1.1535 if speed < 4.2 else 1.5165)
+	var step: float = (game.player.WALK_CYCLE if speed < 2.5 else game.player.RUN_CYCLE) * .5
 	# First contact coincides with movement. Brief stops cannot retrigger it twice.
 	if not walking:
 		walking = true

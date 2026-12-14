@@ -49,6 +49,7 @@ func paint(color: Color) -> StandardMaterial3D:
 	return m
 
 func setup() -> void:
+	game.player.pose.cat = self
 	head.name="Cat"
 	add_child(head)
 	head.add_child(preload("res://station_sapper/kit.gd").make("Grapple"))
@@ -157,7 +158,7 @@ func pose(point:Vector3) -> void:
 	offset.y=0
 	if offset.length()>.08:facing=offset.normalized()
 	var right:=facing.cross(Vector3.UP)
-	hold=game.player.hand_position(true)+facing*hand_offset-Vector3.UP*.097
+	hold=game.player.hand_position(true)+facing*hand_offset-Vector3.UP*.045
 	if not game.visible_between(pos+Vector3.UP*1.1,hold):
 		hold=pos+Vector3.UP*1.1+right*.16
 
@@ -197,7 +198,7 @@ func tick(delta:float,_mouse:Vector2) -> void:
 				if clock <= delta:cue.emit("rope",head.position)
 				status="Возврат"
 				var t:=smoothstep(0,return_seconds,clock)
-				head.position=arc(end,origin,t)
+				pose_return(t)
 				if t>=1:
 					var success:=win
 					var timed_out:=not locked.is_empty()
@@ -210,8 +211,8 @@ func tick(delta:float,_mouse:Vector2) -> void:
 	kick=maxf(0,kick-delta)
 	var strength:=sin(PI*kick/finds.recoil_seconds)
 	if phase!=Phase.READY:
-		game.player.model.rotation.y=atan2(-facing.x,-facing.z)
-		game.player.model.rotation.x=strength*.19
+		game.player.model.rotation.x=strength*.035
+		game.player.model.rotation.y=lerp_angle(game.player.model.rotation.y,atan2(-facing.x,-facing.z),1-exp(-18*delta))
 	if not locked.is_empty():
 		locked.node.position=Vector3(.028*sin(48*kick),.045,0)*strength
 		if phase==Phase.PULL:head.position=end-facing*.07*strength
@@ -220,13 +221,25 @@ func tick(delta:float,_mouse:Vector2) -> void:
 		reset()
 		feedback("Путь перекрыт")
 		return
+	# Keep collision checks on the gameplay arc. Only the rendered mesh and
+	# the free end of the rope follow the wrist through the release.
+	var tip := head.position
+	if phase==Phase.FLIGHT:
+		var hand := start+facing*hand_offset-Vector3.UP*.045
+		tip=hand.lerp(tip,smoothstep(.13,.25,clock))
+	head.get_child(0).global_position=tip
 	for i in segments.size():
 		var piece_node:=segments[i]
-		var sag:=.13*(1-strength) if phase==Phase.PULL else 0.0
-		var a:=start.lerp(head.position,i/10.0)+Vector3.DOWN*sag*sin(i*PI/10)
-		var b:=start.lerp(head.position,(i+1)/10.0)+Vector3.DOWN*sag*sin((i+1)*PI/10)
+		var sag:=minf(.24,start.distance_to(tip)*.085)
+		if phase==Phase.PULL:sag=.11*(1-strength)
+		var a:=start.lerp(tip,i/10.0)+Vector3.DOWN*sag*sin(i*PI/10)
+		var b:=start.lerp(tip,(i+1)/10.0)+Vector3.DOWN*sag*sin((i+1)*PI/10)
 		piece_node.visible=a.distance_squared_to(b)>.000001
 		if not piece_node.visible:continue
 		piece_node.position=(a+b)*.5
 		piece_node.look_at(b,Vector3.RIGHT if absf((a-b).normalized().y)>.99 else Vector3.UP)
 		piece_node.scale.z=a.distance_to(b)*1.01
+
+func pose_return(t:float) -> void:
+	var catch_point:Vector3=game.player.hand_position(true)+facing*hand_offset-Vector3.UP*.045
+	head.position=arc(end,origin.lerp(catch_point,t),t)

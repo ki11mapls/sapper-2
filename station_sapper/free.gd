@@ -138,13 +138,26 @@ func cursor_ground(screen_pos := Vector2.INF) -> Vector3:
 	if not hit.is_empty():return hit.position
 	return origin-ray*(4.0/ray.y)
 
+var sweep_time := 0.0
+var sweep_angle := 0.0
+
 func aim_at(world_pos: Vector3) -> void:
-	# Shorten a long cursor ray on steeper steps instead of losing the tool.
+	if scan_on:
+		var ray := (world_pos-player.position).slide(Vector3.UP)
+		if ray.length() < .1: ray = player.facing
+		# The coil and the game sample use the same point on the fixed arc.
+		var yaw := atan2(-ray.x,-ray.z)
+		# Limit sudden reversals while keeping small cursor motions precise.
+		var step := get_physics_process_delta_time()
+		sweep_time += step
+		if not player.deployed:
+			sweep_angle = yaw
+		sweep_angle = rotate_toward(sweep_angle,yaw,step*5.2)
+		var sway := .085*sin(sweep_time*2.35+.19*sin(sweep_time*1.1))
+		world_pos = player.position + Vector3.FORWARD.rotated(Vector3.UP,sweep_angle+sway)*player.ARC_RADIUS
 	super.aim_at(world_pos)
-	if not probe_valid:
-		var flat := world_pos-player.position
-		flat.y=0
-		super.aim_at(player.position+flat.limit_length(1.38))
+	if not scan_on and not probe_valid:
+		super.aim_at(player.position + (world_pos-player.position).slide(Vector3.UP).limit_length(1.38))
 
 func check_danger() -> void:
 	super.check_danger()
@@ -250,6 +263,7 @@ func place_marker_at(pos: Vector3, kind: String, enforce_reach := true, rebuild 
 	if enforce_reach and not probe_valid:return false
 	var placed := super.place_marker_at(pos,kind,enforce_reach,rebuild)
 	if placed and enforce_reach:
+		player.pose.place(markers.back().node)
 		kit.emit_at("flag", markers.back().pos)
 	return placed
 

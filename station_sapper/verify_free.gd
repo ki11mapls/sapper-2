@@ -51,6 +51,11 @@ func interact():
 			if game.stage!=t.stage or game.marked(t):continue
 			var d:=actor.position.distance_to(t.pos)
 			if d>2.42 or d<1.15:continue
+			# Approach on foot until the fixed arc crosses the test point.
+			for i in 30:
+				var ray: Vector3 = (t.pos-actor.position).slide(Vector3.UP)
+				if ray.length() <= actor.ARC_RADIUS+.03: break
+				await step(ray.normalized())
 			game.aim_at(t.pos)
 			if not game.probe_valid or game.probe_pos.distance_to(t.pos)>.15:continue
 			for i in 41:
@@ -61,7 +66,8 @@ func interact():
 			if game.place_marker_at(game.probe_pos,"danger"):
 				visits+=1
 				break
-	if game.stage==0 and visits>0:
+	if visits>0:
+		game.scan_on=false
 		if game.markers.any(func(m):return m.kind=='route' and actor.position.distance_to(m.pos)<1.9):return
 		game.aim_at(actor.position+Vector3.BACK*0.8)
 		if game.probe_valid:game.place_marker_at(game.probe_pos,"route")
