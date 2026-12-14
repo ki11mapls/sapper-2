@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Старая насосная · Visual Style Lab</title>
+<style>
+body{background:#121819;color:#e6e5dc;font:16px system-ui;margin:2% auto;padding:0 2%;max-width:1440px}
+header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+h1{font-size:clamp(20px,3vw,32px);margin:0 auto 0 0;font-weight:550}
+button,select,a{font:inherit;background:#253034;color:inherit;padding:8px 12px;border:0;border-radius:4px;cursor:pointer;text-decoration:none}
+button.active,button:hover{background:#edc27e;color:#171c1b}
+main{position:relative;cursor:ew-resize;touch-action:pan-y;--x:50%;aspect-ratio:8/5}
+img{position:absolute;width:100%;height:100%;user-select:none;pointer-events:none}
+#after{clip-path:inset(0 0 0 var(--x))}
+main:after{content:"";position:absolute;left:var(--x);height:100%;width:2px;background:#ffda99}
+input{flex:1;accent-color:#edc27e;min-width:100px}
+small{color:#b4c0ba;letter-spacing:.13em}
+</style>
+<small>STATION SAPPER  /  FORWARD+  /  1440 × 900</small>
+<header><h1>Старая насосная</h1><select id="scene" aria-label="Ракурс">
+<option value="station">Общий план</option><option value="road">У автобуса</option><option value="brick">Кирпичные руины</option><option value="grass">Высокая трава</option><option value="light">Машинный зал</option><option value="water">Берег</option></select>
+<a href="panel.png">Панель</a><a href="frames.csv">Замеры CSV</a></header>
+<nav></nav>
+<main><img id="before" alt="Исходный кадр"><img id="after" alt="Выбранный вариант"></main>
+<footer>00 Original<input type="range" min="0" max="100" value="50" aria-label="Граница сравнения"><a id="full">PNG</a></footer>
+<p>Перетащите границу на кадре. Клавиши 0–5 переключают варианты. Ссылка справа открывает полный кадр.</p>
+<script>
+const $=q=>document.querySelector(q),names=['Original','Subtle','Painterly','Oil Painting','Disco Inspired','Extreme']
+let current=2
+function show(i){
+ current=i
+ const src=$('#scene').value+'_0'
+ $('#before').src=src+'0.png'
+ $('#full').href=$('#after').src=src+i+'.png'
+ $('#full').textContent='0'+i+' '+names[i]+' ↗'
+ document.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('active',i===j))
+}
+names.forEach((name,i)=>{const b=document.createElement('button');b.textContent='0'+i+' '+name;b.onclick=()=>show(i);$('nav').append(b)})
+$('#scene').onchange=()=>show(current)
+const stage=$('main'),range=$('input')
+range.oninput=()=>stage.style.setProperty('--x',range.value+'%')
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);slide(e)}
+function slide(e){range.value=100*(e.clientX-stage.getBoundingClientRect().left)/stage.clientWidth;range.oninput()}
+stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))slide(e)}
+onkeydown=e=>{if(/^[0-5]$/.test(e.key))show(+e.key)}
+show(current)
+</script></html>

@@ -20,3 +20,7 @@ build/
 /level_pipeline/output/**/previews/*.png
 /level_pipeline/output/**/*_previews/*.png
 /level_pipeline/output/terrain_check.png
+
+# Local PPMagic captures
+/visual_tests/ppmagic/**/*.png
+/visual_tests/ppmagic/**/*.png.import

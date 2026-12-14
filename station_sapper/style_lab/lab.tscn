@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://station_sapper/game.tscn" id="game"]
+[ext_resource type="Script" path="res://station_sapper/style_lab/lab.gd" id="lab"]
+
+[node name="OldPumpingStation" instance=ExtResource("game")]
+
+[node name="StyleLab" type="CanvasLayer" parent="."]
+layer = 120
+script = ExtResource("lab")
