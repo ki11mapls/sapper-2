@@ -59,14 +59,17 @@ func update(dt: float, clip: String) -> void:
 
 	scan = move_toward(scan, float(actor.deployed), dt*4.5)
 	if scan > 0:
-		var target := model.to_local(actor.grip_target())
-		var turn := clampf(target.x-.23,-.35,.35)
-		rotate("Spine",Basis(Vector3.RIGHT,-.12*scan))
-		rotate("Spine2",Basis(Vector3.UP,-turn*.55*scan))
-		rotate("Head",Basis(Vector3.RIGHT,-.20*scan)*Basis(Vector3.UP,-turn*.4*scan))
+		var aim: Vector3 = model.global_basis.inverse()*actor.probe_direction
+		var turn := clampf(atan2(-aim.x,-aim.z),-.65,.65)
+		var lean := lerpf(.035,.41,actor.extension)
+		rotate("Spine",Basis(Vector3.RIGHT,-lean*scan)*Basis(Vector3.UP,turn*.42*scan))
+		rotate("Spine2",Basis(Vector3.UP,turn*.48*scan))
+		rotate("Head",Basis(Vector3.RIGHT,lerpf(-.34,.04,actor.extension)*scan))
+		var goal := model.to_local(actor.grip_target(not is_instance_valid(flag)))
+		reach("Left",goal+model.global_basis.inverse()*actor.support_offset()+Vector3.UP*.065,scan)
 	place_motion(dt)
 	if scan > 0:
-		reach("Right",model.to_local(actor.grip_target())+Vector3.UP*.065,scan)
+		reach("Right",model.to_local(actor.grip_target(not is_instance_valid(flag)))+Vector3.UP*.065,scan)
 	rope_motion(dt)
 
 var scan := 0.0

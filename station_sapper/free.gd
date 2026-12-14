@@ -140,21 +140,25 @@ func cursor_ground(screen_pos := Vector2.INF) -> Vector3:
 
 var sweep_time := 0.0
 var sweep_angle := 0.0
+var sweep_distance := 1.45
 
 func aim_at(world_pos: Vector3) -> void:
 	if scan_on:
 		var ray := (world_pos-player.position).slide(Vector3.UP)
-		if ray.length() < .1: ray = player.facing
-		# The coil and the game sample use the same point on the fixed arc.
+		var radius := clampf(ray.length(),player.NEAR_REACH,player.FAR_REACH)
+		if ray.length() < .1: ray = player.probe_direction
+		# The coil and the game sample use the same point on the cursor arc.
 		var yaw := atan2(-ray.x,-ray.z)
 		# Limit sudden reversals while keeping small cursor motions precise.
 		var step := get_physics_process_delta_time()
 		sweep_time += step
 		if not player.deployed:
 			sweep_angle = yaw
+			sweep_distance = radius
+		sweep_distance = move_toward(sweep_distance,radius,step*1.65)
 		sweep_angle = rotate_toward(sweep_angle,yaw,step*5.2)
 		var sway := .085*sin(sweep_time*2.35+.19*sin(sweep_time*1.1))
-		world_pos = player.position + Vector3.FORWARD.rotated(Vector3.UP,sweep_angle+sway)*player.ARC_RADIUS
+		world_pos = player.position + Vector3.FORWARD.rotated(Vector3.UP,sweep_angle+sway)*sweep_distance
 	super.aim_at(world_pos)
 	if not scan_on and not probe_valid:
 		super.aim_at(player.position + (world_pos-player.position).slide(Vector3.UP).limit_length(1.38))

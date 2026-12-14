@@ -111,11 +111,14 @@ func _physics_process(delta: float) -> void:
 	else: velocity.y = -0.1
 	move_and_slide()
 	if scanning:
-		model.rotation.y = lerp_angle(model.rotation.y, atan2(-probe_direction.x, -probe_direction.z), 12 * delta)
+		model.rotation.y = lerp_angle(model.rotation.y, probe_yaw(), 12 * delta)
 	elif direction.length() > 0.05 and not working:
 		facing = direction
 		model.rotation.y = lerp_angle(model.rotation.y, atan2(-direction.x, -direction.z), 12 * delta)
 	animate_model(direction, speed, delta)
+
+func probe_yaw() -> float:
+	return atan2(-probe_direction.x, -probe_direction.z)
 
 func movement_speed(_direction: Vector3, _delta: float) -> float:
 	var speed := 4.6

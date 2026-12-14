@@ -70,6 +70,7 @@ func _ready() -> void:
 	bones = model.get_child(0).get_node("Skeleton3D")
 	pose.setup(self)
 	instrument.hide()
+	build_support()
 	left = bones.find_bone("mixamorig_LeftHand")
 	right_hand = bones.find_bone("mixamorig_RightHand")
 
@@ -77,7 +78,11 @@ func hand_position(right: bool) -> Vector3:
 	var bone := right_hand if right else left
 	return bones.to_global(bones.get_bone_global_pose(bone).origin) - Vector3.UP*.065
 
-const ARC_RADIUS := 1.55
+const NEAR_REACH := 1.18
+const FAR_REACH := 1.67
+const GRIP_SPAN := .285
+var extension := 0.0
+var support: Node3D
 const STEM := 1.39
 var deployed := false
 var coil := Vector3.ZERO
@@ -91,26 +96,65 @@ func set_probe(world_pos: Vector3, active: bool) -> void:
 	var offset := (world_pos-global_position).slide(Vector3.UP)
 	if offset.length() > .1: probe_direction = offset.normalized()
 	coil = world_pos + Vector3.UP*.17
+	extension = clampf(inverse_lerp(NEAR_REACH,FAR_REACH,offset.length()),0,1)
 
-func grip_target() -> Vector3:
-	var end := coil + Vector3.UP*.04
-	var socket := Vector3.DOWN*.076 + probe_direction*.057
-	var preferred := model.to_global(Vector3(.23,1.04,-.35))
-	# Project onto the intersection of the rigid stem and reachable wrist spheres.
-	var center := end - socket
-	var shoulder := model.to_global(pose.point("RightArm")) - Vector3.UP*.065
-	var axis := (shoulder-center).normalized()
-	var d := shoulder.distance_to(center)
-	var desired := center+(preferred-center).normalized()*STEM
-	var reach := .426
-	if desired.distance_to(shoulder) <= reach: return desired
-	var h := clampf((STEM*STEM+d*d-reach*reach)/(2*d),0,STEM)
-	return center+axis*h+(preferred-center).slide(axis).normalized()*sqrt(maxf(0,STEM*STEM-h*h))
+func probe_yaw() -> float:
+	var yaw := super.probe_yaw()
+	if not pose.cat: return yaw
+	# Small sweeps come from the shoulders. Turn the feet past this angle.
+	var offset := angle_difference(model.rotation.y,yaw)
+	return yaw-clampf(offset,-.27,.27)
+
+func build_support() -> void:
+	# A rigid side handle joined to the original stem socket.
+	var grip := instrument.get_child(2) as Node3D
+	support = Node3D.new()
+	grip.add_child(support)
+	support.position = Vector3(-GRIP_SPAN,0,0)
+	for crossbar in [true,false]:
+		var cylinder := CylinderMesh.new()
+		cylinder.radial_segments = 12
+		cylinder.height = Vector2(GRIP_SPAN,.057).length() if crossbar else .17
+		cylinder.top_radius = .014 if crossbar else .023
+		cylinder.bottom_radius = cylinder.top_radius
+		var material := StandardMaterial3D.new()
+		material.albedo_color = Color("#45483e") if crossbar else Color("#232722")
+		material.roughness = .78
+		cylinder.material = material
+		var piece := MeshInstance3D.new()
+		piece.mesh = cylinder
+		support.add_child(piece)
+		if crossbar:
+			piece.rotation = Vector3(0,atan2(.057,GRIP_SPAN),-PI/2)
+			piece.position = Vector3(GRIP_SPAN*.5,-.076,-.0285)
+
+func support_offset() -> Vector3:
+	return -probe_direction.cross(Vector3.UP)*GRIP_SPAN
+
+func grip_target(two_hands: bool) -> Vector3:
+	var side := probe_direction.cross(Vector3.UP)
+	var center := coil + Vector3.UP*.116 - probe_direction*.057
+	var lateral := side*.155
+	# Lower the wrists as the rod extends. Project the rigid handle pair
+	# onto the reachable area of both arms while preserving stem length.
+	var rise := clampf(global_position.y+lerpf(1.34,1.095,extension)-center.y,.38,1.24)
+	var forward := sqrt(STEM*STEM-rise*rise-lateral.length_squared())
+	var desired := center + lateral + Vector3.UP*rise - probe_direction*forward
+	var right := model.to_global(pose.point("RightArm"))-Vector3.UP*.065
+	var left_shoulder := model.to_global(pose.point("LeftArm"))-Vector3.UP*.065-support_offset()
+	for i in 4:
+		desired = right+(desired-right).limit_length(.43)
+		if two_hands:
+			desired = left_shoulder+(desired-left_shoulder).limit_length(.43)
+		desired = center+(desired-center).normalized()*STEM
+	return desired
 
 func update_rod() -> void:
 	if not pose.cat:
+		support.hide()
 		if instrument.visible: super.update_rod()
 		return
+	support.visible = true
 	instrument.visible = pose.scan > .01
 	if not instrument.visible: return
 	var grip := instrument.get_child(2) as Node3D

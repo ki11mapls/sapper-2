@@ -51,10 +51,10 @@ func interact():
 			if game.stage!=t.stage or game.marked(t):continue
 			var d:=actor.position.distance_to(t.pos)
 			if d>2.42 or d<1.15:continue
-			# Approach on foot until the fixed arc crosses the test point.
+			# Approach on foot until the reachable arc crosses the test point.
 			for i in 30:
 				var ray: Vector3 = (t.pos-actor.position).slide(Vector3.UP)
-				if ray.length() <= actor.ARC_RADIUS+.03: break
+				if ray.length() <= actor.FAR_REACH-.08: break
 				await step(ray.normalized())
 			game.aim_at(t.pos)
 			if not game.probe_valid or game.probe_pos.distance_to(t.pos)>.15:continue
