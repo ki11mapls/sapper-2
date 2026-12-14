@@ -6,6 +6,8 @@
 [ext_resource type="Script" path="res://station_sapper/cat_tool.gd" id="cat"]
 [ext_resource type="Script" path="res://station_sapper/cat_finds.gd" id="finds"]
 
+[ext_resource type="Script" path="res://station_sapper/audio/kit.gd" id="kit"]
+
 [node name="OldPumpingStation" unique_id=1345674902 instance=ExtResource("level")]
 
 [node name="Ascent" type="Node3D" parent="Gameplay" unique_id=739282776]
@@ -16,3 +18,6 @@ script = ExtResource("cat")
 
 [node name="Finds" type="Node3D" parent="Gameplay/Ascent/CatTool"]
 script = ExtResource("finds")
+
+[node name="AudioKit" type="Node" parent="Gameplay/Ascent"]
+script = ExtResource("kit")

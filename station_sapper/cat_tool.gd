@@ -1,4 +1,5 @@
 extends Node3D
+signal cue(event: String, point: Vector3)
 enum Phase { READY, CHARGE, FLIGHT, PULL, RECOVER }
 @export_group("Throw")
 @export_range(1.0,12.0,0.1) var reach := 5.5
@@ -13,7 +14,6 @@ enum Phase { READY, CHARGE, FLIGHT, PULL, RECOVER }
 @export_range(0,2,0.05) var arc_height := 0.9
 @export_range(0.01,0.08,0.005) var cable_width := 0.032
 @export_range(0.5,2,0.05) var model_scale := 1.0
-@export_range(-40,0) var feedback_db := -15.0
 @export_range(0.4,5,0.1) var notice_seconds := 1.8
 @export_range(0.01,0.4,0.01) var hand_offset := 0.105
 
@@ -30,7 +30,6 @@ var head := Node3D.new()
 @onready var finds = $Finds
 var kick:=0.0
 var segments: Array[MeshInstance3D] = []
-var sound := AudioStreamPlayer.new()
 var origin: Vector3
 var end: Vector3
 var facing := Vector3.FORWARD
@@ -50,9 +49,6 @@ func paint(color: Color) -> StandardMaterial3D:
 	return m
 
 func setup() -> void:
-	add_child(sound)
-	sound.stream=game.audio.stream
-	sound.volume_db=feedback_db
 	head.name="Cat"
 	add_child(head)
 	head.add_child(preload("res://station_sapper/kit.gd").make("Grapple"))
@@ -79,15 +75,14 @@ func reset() -> void:
 	head.hide()
 	for part in segments:part.hide()
 
-func feedback(text:String, pitch:float) -> void:
+func feedback(text:String) -> void:
 	notice=text
 	notice_time=notice_seconds
-	sound.pitch_scale=pitch
-	sound.play()
+	cue.emit("gear",game.player.position)
 
 func cancel() -> void:
 	reset()
-	feedback("Действие отменено",.67)
+	feedback("Действие отменено")
 
 func aim_throw(point:Vector3) -> void:
 	pose(point)
@@ -112,12 +107,11 @@ func launch(mouse:Vector2) -> void:
 	if not locked.is_empty():end=finds.point(locked)
 	if not clear_path(origin,end):
 		reset()
-		feedback("Путь перекрыт",.56)
+		feedback("Путь перекрыт")
 		return
 	phase=Phase.FLIGHT
 	clock=0
-	sound.pitch_scale=1.27
-	sound.play()
+	cue.emit("throw",origin)
 
 func arc(a:Vector3,b:Vector3,t:float) -> Vector3:
 	return a.lerp(b,t)+Vector3.UP*sin(t*PI)*arc_height
@@ -153,8 +147,7 @@ func input_event(event:InputEvent) -> void:
 		aim_throw(game.cursor_ground(event.position))
 		clock=0
 		notice_time=0
-		sound.pitch_scale=.88
-		sound.play()
+		cue.emit("swing",hold)
 	elif phase==Phase.CHARGE and not event.pressed:
 		launch(event.position)
 
@@ -194,14 +187,14 @@ func tick(delta:float,_mouse:Vector2) -> void:
 				if t>=1:
 					phase=Phase.RECOVER if locked.is_empty() else Phase.PULL
 					clock=0
-					sound.pitch_scale=1.48
-					sound.play()
+					cue.emit("land",end)
 			Phase.PULL:
 				status="ЛКМ или колесо вниз   %d / %d"%[count,pulses]
 				if clock>=pulse_seconds:
 					phase=Phase.RECOVER
 					clock=0
 			Phase.RECOVER:
+				if clock <= delta:cue.emit("rope",head.position)
 				status="Возврат"
 				var t:=smoothstep(0,return_seconds,clock)
 				head.position=arc(end,origin,t)
@@ -210,7 +203,7 @@ func tick(delta:float,_mouse:Vector2) -> void:
 					var timed_out:=not locked.is_empty()
 					if success:finds.complete(locked)
 					reset()
-					if not success and timed_out:feedback("Время вышло",.54)
+					if not success and timed_out:feedback("Время вышло")
 					return
 	head.visible=true
 	head.rotation.y=atan2(-facing.x,-facing.z)
@@ -225,7 +218,7 @@ func tick(delta:float,_mouse:Vector2) -> void:
 	var start: Vector3=game.player.hand_position(true)
 	if phase!=Phase.READY and not game.visible_between(start,head.position):
 		reset()
-		feedback("Путь перекрыт",.56)
+		feedback("Путь перекрыт")
 		return
 	for i in segments.size():
 		var piece_node:=segments[i]

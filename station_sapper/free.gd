@@ -17,6 +17,7 @@ var session_time := 0.0
 var dialogue
 var detector_panel := false
 var view_menu
+@onready var kit = $AudioKit
 
 func _ready() -> void:
 	config = JSON.parse_string(FileAccess.get_file_as_string("res://station_sapper/free.json"))
@@ -76,6 +77,7 @@ func _ready() -> void:
 	view_menu = preload("view_menu.gd").new()
 	view_menu.game = self
 	hud.add_child(view_menu)
+	kit.bind_session()
 	print("ASCENT_READY ",targets.size()," signals / ",stages.size()," stages")
 
 func anchor(key: String) -> Vector3:
@@ -157,6 +159,9 @@ func check_danger() -> void:
 
 func on_hazard_entered(body: Node3D,target: Dictionary) -> void:
 	if not immune:super.on_hazard_entered(body,target)
+
+func play_impact() -> void:
+	kit.emit_at("blast", player.global_position)
 
 func trigger_danger() -> void:
 	cat.reset()
@@ -243,7 +248,10 @@ func restore(data: Dictionary) -> void:
 
 func place_marker_at(pos: Vector3, kind: String, enforce_reach := true, rebuild := true) -> bool:
 	if enforce_reach and not probe_valid:return false
-	return super.place_marker_at(pos,kind,enforce_reach,rebuild)
+	var placed := super.place_marker_at(pos,kind,enforce_reach,rebuild)
+	if placed and enforce_reach:
+		kit.emit_at("flag", markers.back().pos)
+	return placed
 
 func debug_input(key: Key) -> bool:
 	if not OS.is_debug_build():return false

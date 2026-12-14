@@ -1,4 +1,6 @@
 extends Node3D
+signal cue(event: String, point: Vector3)
+signal cleared
 ## Self-contained arcade obstacles. No link to buried signals or flags.
 @onready var game = get_parent().get_parent()
 var passages: Array[Dictionary] = []
@@ -9,7 +11,6 @@ const PROP_LAYER := 4
 @export_range(.1,.45,.01) var recoil_seconds := .24
 @export_range(.5,3,.1) var dust_seconds := 1.8
 @export_range(0,6,.1) var flash_energy := 3.0
-@export_range(-40,0) var effects_db := -10.0
 
 var paints := {}
 var cylinder := CylinderMesh.new()
@@ -17,8 +18,6 @@ var stone := SphereMesh.new()
 var templates: Array[Node3D] = []
 var effects: Array[Dictionary] = []
 var rng := RandomNumberGenerator.new()
-var tug := AudioStreamPlayer.new()
-var boom := AudioStreamPlayer.new()
 
 func _ready() -> void:
 	rng.seed=6735
@@ -26,34 +25,12 @@ func _ready() -> void:
 	cylinder.rings=1
 	stone.radial_segments=7
 	stone.rings=3
-	for player in [tug,boom]:
-		add_child(player)
-		player.volume_db=effects_db
-		player.stream=sound(player==boom)
 	for i in 3:
 		var root:=Node3D.new()
 		add_child(root)
 		root.hide()
 		build(root,i)
 		templates.append(root)
-
-func sound(heavy:bool) -> AudioStreamWAV:
-	var wav:=AudioStreamWAV.new()
-	wav.mix_rate=22050
-	wav.format=AudioStreamWAV.FORMAT_16_BITS
-	var samples:=int(wav.mix_rate*(1.15 if heavy else .21))
-	var bytes:=PackedByteArray()
-	bytes.resize(samples*2)
-	var low:=0.0
-	for i in samples:
-		var t:=float(i)/wav.mix_rate
-		var noise:=rng.randf_range(-1,1)
-		low=lerpf(low,noise,.18)
-		var v:=low*1.6+noise*.32*exp(-16*t)+.47*sin(TAU*(46+63*exp(-20*t))*t)
-		if not heavy:v=.39*sin(TAU*(260+540*t)*t)+low+.55*noise*exp(-60*t)
-		bytes.encode_s16(i*2,int(30000*clampf(v,-1,1)*exp((-4.8 if heavy else -17.0)*t)))
-	wav.data=bytes
-	return wav
 
 func shape(parent:Node3D, mesh:Mesh, pos:Vector3, size:Vector3, color:String) -> MeshInstance3D:
 	if not paints.has(color):
@@ -125,7 +102,7 @@ func restore_passages(ids:Array) -> void:
 func complete(t:Dictionary) -> void:
 	if t.open:return
 	show_result(t,true)
-	burst(t.pos,true)
+	burst(t.pos,true,"hook_blast")
 	game.notify("Проход открыт",2)
 
 func register(t:Dictionary) -> void:
@@ -169,14 +146,14 @@ func show_result(t:Dictionary, finished:bool) -> void:
 		t.scar=scar
 	if t.has("scar"):t.scar.visible=finished
 
-func burst(pos:Vector3, large:bool) -> void:
+func burst(pos:Vector3, large:bool, sound_event := "blast") -> void:
 	var root:=Node3D.new()
 	add_child(root)
 	root.position=pos
 	var life:=dust_seconds if large else .34
 	var bits: Array[Dictionary]=[]
 	if large:
-		boom.play()
+		cue.emit(sound_event,pos)
 		var light:=OmniLight3D.new()
 		light.position.y=.8
 		light.light_color=Color("ffb865")
@@ -193,7 +170,7 @@ func burst(pos:Vector3, large:bool) -> void:
 		core.material_override.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
 		effects.append({"root":root,"light":light,"flare":flare,"bits":bits,"life":life,"age":0.0})
 	else:
-		tug.play()
+		cue.emit("tug",pos)
 		effects.append({"root":root,"bits":bits,"life":life,"age":0.0})
 	for i in (38 if large else 7):
 		var plume:=large and i<10
@@ -239,5 +216,4 @@ func advance(delta:float) -> void:
 func clear_effects() -> void:
 	for e in effects:e.root.queue_free()
 	effects.clear()
-	boom.stop()
-	tug.stop()
+	cleared.emit()

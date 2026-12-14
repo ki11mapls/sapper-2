@@ -504,6 +504,9 @@ func trigger_danger() -> void:
 	player.enabled = false
 	player.velocity = Vector3.ZERO
 	audio.stop()
+	play_impact()
+
+func play_impact() -> void:
 	impact_audio.play()
 
 func update_sector() -> void:
