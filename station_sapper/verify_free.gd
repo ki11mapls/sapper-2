@@ -166,12 +166,17 @@ func checks():
 		var start:Vector3=t.pos-forward*1.6
 		actor.position=game.surface([start.x,-start.z])+Vector3.UP*.03
 		actor.velocity=Vector3.ZERO
-		for i in 75:await step(forward)
-		print("closed ",t.id," ",actor.position)
-		check((actor.position-t.pos).dot(forward)<-.25,"closed "+t.id)
+		for i in 75:
+			await step(forward)
+			if game.failed:break
+		check(game.failed and t.open and not game.cat.finds.effects.is_empty(),"contact "+t.id)
+		game.wake_from_nightmare()
+		await physics_frame
+		check(not game.failed and not t.open and t.node.visible,"restored "+t.id)
+		actor.position=game.surface([start.x,-start.z])+Vector3.UP*.03
 		game.cat.finds.complete(t)
-		for i in 72:await step(forward)
-		check((actor.position-t.pos).dot(forward)>.65,"opened "+t.id)
+		for i in 90:await step(forward)
+		check(not game.failed and (actor.position-t.pos).dot(forward)>.65,"opened "+t.id)
 		print("capsule crossing ",t.id," ",actor.position)
 		game.cat.finds.restore_passages([])
 		await physics_frame

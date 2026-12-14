@@ -15,6 +15,8 @@ var debug_layer: Node3D
 var saved_stage := 0
 var session_time := 0.0
 var dialogue
+var detector_panel := false
+var view_menu
 
 func _ready() -> void:
 	config = JSON.parse_string(FileAccess.get_file_as_string("res://station_sapper/free.json"))
@@ -28,13 +30,13 @@ func _ready() -> void:
 	player.enabled = false
 	route_verification_required = false
 	show_automatic_target_markers = false
+	notify_on_detection = false
 	rope_root = Node3D.new()
 	rope_root.name = "FlagLinks"
 	add_child(rope_root)
 	collision_probe = CapsuleShape3D.new()
 	collision_probe.radius = 0.32
 	collision_probe.height = 1.8
-	build_probe_outline()
 	setup_audio()
 	var layer := CanvasLayer.new()
 	add_child(layer)
@@ -71,6 +73,9 @@ func _ready() -> void:
 	ready_to_play = true
 	dialogue = preload("dialogue/station.gd").new()
 	add_child(dialogue)
+	view_menu = preload("view_menu.gd").new()
+	view_menu.game = self
+	hud.add_child(view_menu)
 	print("ASCENT_READY ",targets.size()," signals / ",stages.size()," stages")
 
 func anchor(key: String) -> Vector3:
@@ -89,13 +94,16 @@ func add_path(unlock: int, points: Array) -> void:
 	if unlock==0: hud.map_paths.append(line)
 
 func active() -> bool:
-	return ready_to_play and super.active() and not (dialogue and dialogue.locked())
+	return ready_to_play and super.active() and not (dialogue and dialogue.locked()) and not editing_view()
+
+func editing_view() -> bool:
+	return view_menu != null and view_menu.visible
 
 func _physics_process(delta: float) -> void:
 	if not ready_to_play:return
 	if active():session_time += delta
 	super._physics_process(delta)
-	if active():cat.finds.advance(delta)
+	if active() or failed:cat.finds.advance(delta)
 	cat.tick(delta,get_viewport().get_mouse_position())
 	if cat.phase!=cat.Phase.READY:player.working=true
 
@@ -113,6 +121,15 @@ func cursor_ground(screen_pos := Vector2.INF) -> Vector3:
 	var mouse := get_viewport().get_mouse_position() if screen_pos==Vector2.INF else screen_pos
 	var ray := camera.project_ray_normal(mouse)
 	var origin := camera.project_ray_origin(mouse)
+	if camera.projection==Camera3D.PROJECTION_PERSPECTIVE:
+		# The top of a wide perspective view can extend above the horizon.
+		var reach := minf(40.0, maxf(0.0,origin.y-player.position.y)/maxf(.001,-ray.y))
+		var end := origin+ray*maxf(20.0,reach+5.0)
+		var surface_hit := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(origin,end,1))
+		if not surface_hit.is_empty():return surface_hit.position
+		var fallback := origin+ray*reach
+		fallback.y=player.position.y
+		return fallback
 	origin += ray * ((player.position.y+4.0-origin.y)/ray.y)
 	var query := PhysicsRayQueryParameters3D.create(origin,origin+ray*20.0,1)
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
@@ -126,12 +143,17 @@ func aim_at(world_pos: Vector3) -> void:
 		var flat := world_pos-player.position
 		flat.y=0
 		super.aim_at(player.position+flat.limit_length(1.38))
-	if probe_valid:
-		var hit := ground_at(probe_pos,0.28)
-		if not hit.is_empty() and hit.normal.y>0.55:
-			var right := Vector3.RIGHT.slide(hit.normal).normalized()
-			probe_outline.basis = Basis(right,hit.normal,right.cross(hit.normal))
-			probe_outline.position.y+=0.045
+
+func check_danger() -> void:
+	super.check_danger()
+	if failed or immune or not active():return
+	for t in cat.finds.objects:
+		if t.open or not t.mount.overlaps_body(player):continue
+		if player.position.distance_squared_to(t.pos)>1.0:continue
+		cat.finds.show_result(t,true)
+		cat.finds.burst(t.pos,true)
+		trigger_danger()
+		return
 
 func on_hazard_entered(body: Node3D,target: Dictionary) -> void:
 	if not immune:super.on_hazard_entered(body,target)
@@ -185,6 +207,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key: Key=event.physical_keycode
+		if active() and key==KEY_H:
+			detector_panel=not detector_panel
+			return
 		if OS.is_debug_build() and debug_input(key):
 			cat.reset()
 			return

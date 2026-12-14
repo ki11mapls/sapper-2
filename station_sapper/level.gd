@@ -8,6 +8,9 @@ var cutaway: Array[Node3D] = []
 var trees: Array = []
 var indoors := false
 var dialogue_zoom := 0.0
+@export_range(0.5, 3.0, 0.05) var camera_zoom := 1.5
+var view_distance := 5.0
+var follow_speed := 14.0
 @export_enum("Day","A","B","C") var lighting_preset := "C"
 var evening := preload("res://station_sapper/evening.gd").new()
 
@@ -56,10 +59,21 @@ func follow(snap: bool, delta := 0.0) -> void:
 	indoors = p.x > 146.85 and p.x < 159.15 and p.z < -102.4 and p.z > -112.1
 	for part in cutaway:
 		part.visible = not indoors
-	var target := p + Vector3.UP * 0.9 + camera.basis.z * 50.0
-	var weight := 1.0 if snap else 1.0 - exp(-14.0*delta)
+	var perspective := camera.projection == Camera3D.PROJECTION_PERSPECTIVE
+	var frame := (9.0 if indoors else 15.0) - dialogue_zoom
+	var distance := view_distance * frame / 15.0 if perspective else 50.0
+	var target := p + Vector3.UP * 0.9 + camera.basis.z * distance
+	var weight := 1.0 if snap else 1.0 - exp(-follow_speed*delta)
 	camera.position = camera.position.lerp(target, weight)
-	camera.size = lerpf(camera.size, (9.0 if indoors else 15.0)-dialogue_zoom, weight)
+	var target_size := frame / camera_zoom
+	camera.size = lerpf(camera.size, target_size, weight)
+	if evening.preset!="Day":
+		var env: Environment = evening.sky.environment
+		var offset := distance - 50.0
+		var fog_start := maxf(0.0,45.5+offset)
+		if not is_equal_approx(env.fog_depth_begin,fog_start) or not is_equal_approx(env.fog_depth_end,evening.LOOKS[evening.preset][2]+offset):
+			env.fog_depth_begin=fog_start
+			env.fog_depth_end=evening.LOOKS[evening.preset][2]+offset
 	for tree: MeshInstance3D in trees:
 		var diff := tree.global_position - p
 		var obscure := false

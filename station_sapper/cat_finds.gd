@@ -4,7 +4,7 @@ extends Node3D
 var passages: Array[Dictionary] = []
 var objects: Array[Dictionary] = []
 const PROP_LAYER := 4
-@export_range(.7,1.5,.05) var find_scale := 1.0
+@export_range(.5,1.5,.05) var find_scale := .7
 @export_range(.5,1.6,.05) var scar_scale := 1.0
 @export_range(.1,.45,.01) var recoil_seconds := .24
 @export_range(.5,3,.1) var dust_seconds := 1.8
@@ -88,8 +88,6 @@ func soil(root:Node3D, burnt:bool) -> void:
 		rock.rotation.y=-a
 
 func build_passages(specs:Array, counts:Array) -> void:
-	# Player collision only. Ground queries and the throw preview keep using layer 1.
-	game.player.collision_mask |= PROP_LAYER
 	for spec in specs:
 		var center:Vector3=game.surface(spec.point)
 		var group:Dictionary={"id":spec.id,"entrance":spec.get("entrance",false),"pos":center,"items":[]}
@@ -132,9 +130,9 @@ func complete(t:Dictionary) -> void:
 
 func register(t:Dictionary) -> void:
 	var kind:int=t.variant
-	var mount:=StaticBody3D.new()
+	var mount:=Area3D.new()
 	mount.collision_layer=PROP_LAYER
-	mount.collision_mask=0
+	mount.collision_mask=game.player.collision_layer
 	add_child(mount)
 	mount.name=t.id
 	mount.position=t.pos

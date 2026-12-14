@@ -57,11 +57,13 @@ func select_passage(index:int,standing:Array) -> void:
 	tick(.016)
 	check(target.node.is_visible_in_tree() and not target.open and not target.collision.disabled,"closed "+target.id)
 	check(not game.targets.has(target) and not target.has("area"),"separate entity")
-	check(blocked(target),"physical barrier")
+	check(blocked(target),"active contact area")
 	check(cat.head.visible and game.tool==4,"equipped")
 
 func blocked(t:Dictionary) -> bool:
 	var q:=PhysicsRayQueryParameters3D.create(t.pos+Vector3.UP*2,t.pos-Vector3.UP,cat.finds.PROP_LAYER)
+	q.collide_with_areas=true
+	q.collide_with_bodies=false
 	return game.get_world_3d().direct_space_state.intersect_ray(q).get("collider")==t.mount
 
 func cast() -> void:
@@ -109,6 +111,13 @@ func run() -> void:
 	key(KEY_1)
 	for i in 2:await physics_frame
 	check(not cat.head.visible and game.scan_on,"live switch")
+	check(not game.detector_panel and game.probe_outline==null,"sound only")
+	await shot("detector_hidden")
+	key(KEY_H)
+	check(game.detector_panel and game.scan_on,"detector panel")
+	await shot("detector_panel")
+	key(KEY_H)
+	check(not game.detector_panel,"hide panel")
 	game.set_physics_process(false)
 	game.player.set_physics_process(false)
 	if images:

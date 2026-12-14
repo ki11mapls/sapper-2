@@ -65,6 +65,7 @@ var spawn_position := SPAWN
 var objective_position := DESTINATION
 var route_verification_required := true
 var show_automatic_target_markers := true
+var notify_on_detection := true
 var collision_probe: CapsuleShape3D
 
 func _ready() -> void:
@@ -235,8 +236,9 @@ func aim_at(world_pos: Vector3) -> void:
 		probe_valid = absf(candidate.y - player.position.y) < 0.65 and visible_between(player.position + Vector3.UP * 0.65, candidate + Vector3.UP * 0.18)
 	probe_pos = candidate
 	player.set_probe(probe_pos, scan_on and probe_valid)
-	probe_outline.visible = scan_on and probe_valid
-	probe_outline.position = probe_pos
+	if probe_outline:
+		probe_outline.visible = scan_on and probe_valid
+		probe_outline.position = probe_pos
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -301,7 +303,7 @@ func _physics_process(delta: float) -> void:
 		update_sector()
 	else:
 		report_progress = 0
-		probe_outline.visible = false
+		if probe_outline: probe_outline.visible = false
 		player.set_probe(probe_pos, false)
 	update_camera(delta)
 
@@ -328,7 +330,8 @@ func update_detection(delta: float) -> void:
 			if target.scan >= 1 and not target.found:
 				target.found = true
 				if is_instance_valid(target.node): target.node.show()
-				notify("Сигнал локализован. Тип предмета неизвестен. Обозначьте опасность и выберите обход.", 6)
+				if notify_on_detection:
+					notify("Сигнал локализован. Тип предмета неизвестен. Обозначьте опасность и выберите обход.", 6)
 	if signal_strength > 0.03:
 		beep_timer -= delta
 		if beep_timer <= 0:

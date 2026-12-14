@@ -82,7 +82,9 @@ func draw_tools(h: float) -> void:
 			draw_arc(probe, 7, 0, TAU, 24, WHITE if world.tool != 3 else RED, 1, true)
 			if world.scan_on and world.signal_strength > 0.05:
 				draw_arc(probe, 11, -PI / 2, -PI / 2 + TAU * world.signal_strength, 32, WHITE, 2, true)
-	# One compact tool panel; the map is opened explicitly.
+	draw_tool_panel(h)
+
+func draw_tool_panel(h: float) -> void:
 	var p := Vector2(24, h - 182)
 	panel(Rect2(p, Vector2(330, 112)))
 	var title := "1 / ДЕТЕКТОР"

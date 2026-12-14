@@ -5,6 +5,7 @@ const TEAL := Color("#86d3bf")
 
 func _draw() -> void:
 	if not world or not world.ready_to_play:return
+	if world.editing_view():return
 	if world.dialogue and world.dialogue.locked():return
 	var view:=get_viewport_rect().size
 	if world.map_open:
@@ -14,13 +15,10 @@ func _draw() -> void:
 	else:
 		if world.tool==4 and not world.scan_on:
 			draw_cat(view)
+		elif world.scan_on:
+			if world.detector_panel:draw_tool_panel(view.y)
 		else:
 			draw_tools(view.y)
-		for t in world.targets:
-			if t.found and not t.get("spent",false) and not world.marked(t) and world.camera.is_position_in_frustum(t.pos):
-				var center:Vector2=world.camera.unproject_position(t.pos)
-				draw_arc(center,14,0,TAU,24,INK,4,true)
-				draw_arc(center,14,0,TAU,24,GOLD,2,true)
 		panel(Rect2(22,20,325,78))
 		text_at("СТАРАЯ НАСОСНАЯ",Vector2(40,47),13,GOLD)
 		text_at("Двор станции   ·   %.0f м   /   M — схема"%world.player.position.distance_to(world.objective_position),Vector2(40,78),16)
@@ -28,7 +26,7 @@ func _draw() -> void:
 			panel(Rect2(22,112,434,82))
 			paragraph(world.message,Vector2(40,140),396,15,WHITE,20)
 		draw_rect(Rect2(0,view.y-48,view.x,48),INK)
-		text_at("WASD  ходьба	  SHIFT  бег	  1  детектор	  2  белый	  3  красный   4  кошка	  ЛКМ  действие	  X  убрать	  M  схема	  L  фонарь   V  свет   ESC  пауза",Vector2(24,view.y-18),14)
+		text_at("WASD  ходьба    SHIFT  бег    1  детектор    H  панель    2  белый    3  красный    4  кошка    ЛКМ  действие    X  убрать    M  схема    L  фонарь    V  свет    K  камера    ESC  пауза",Vector2(24,view.y-18),14)
 	if world.debug_mode:
 		panel(Rect2(20,view.y-260,695,64))
 		text_at("DEV   %.1f s   ·   F1 защита %s   ·   F2 коллизии   ·   F3 откат   ·   F4 заново"%[world.session_time,"+" if world.immune else "−"],Vector2(35,view.y-235),15,GOLD)
@@ -53,7 +51,6 @@ func scheme(view: Vector2) -> void:
 		text_at(name,map_pos(anchor,area)+Vector2(5,-6),14,GOLD)
 	for t in world.targets:
 		if world.debug_mode:draw_circle(map_pos(t.pos,area),3,RED)
-		elif t.found:draw_arc(map_pos(t.pos,area),5,0,TAU,14,GOLD,2)
 	for passage in world.cat.finds.passages:
 		var center:=map_pos(passage.pos,area)
 		draw_line(center-Vector2(7,0),center+Vector2(7,0),TEAL if world.cat.finds.is_open(passage) else RED,4)
@@ -90,6 +87,11 @@ func draw_modal(view: Vector2) -> void:
 	restart_rect=Rect2()
 	if not world.briefing and not world.completed:
 		restart_rect=Rect2(p+Vector2(0,304),Vector2(630,44))
+		if world.paused and not world.failed:
+			restart_rect.size.x=305
+			var camera_button:Rect2=world.view_menu.pause_button()
+			panel(camera_button)
+			text_at("Настройки камеры    /    K",camera_button.position+Vector2(18,28),16,GOLD)
 		text_at("Начать заново",restart_rect.position+Vector2(18,28),15,MUTED)
 
 func draw_cat(view:Vector2) -> void:
@@ -107,9 +109,6 @@ func draw_cat(view:Vector2) -> void:
 	if cat.phase==cat.Phase.CHARGE:
 		draw_rect(Rect2(bar,Vector2(cat.charge*w,12)),GOLD)
 		draw_rect(Rect2(bar+Vector2(cat.charge*w-2,-4),Vector2(4,20)),WHITE)
-		var aim:Vector2=world.camera.unproject_position(cat.end)
-		draw_arc(aim,10,0,TAU,24,INK,4,true)
-		draw_arc(aim,10,0,TAU,24,GOLD,2,true)
 	elif cat.phase==cat.Phase.PULL:
 		draw_rect(Rect2(bar,Vector2(w*(1-cat.clock/cat.pulse_seconds),12)),GOLD)
 	text_at("ПКМ — отмена    /    1–3 — сменить инструмент",at+Vector2(16,109),14,MUTED)

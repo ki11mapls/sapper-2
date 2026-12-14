@@ -57,7 +57,7 @@ func make_trigger(id,pos,radius,kind="enter"):
 	return t
 
 func _process(delta):
-	available=not (game.failed or game.paused or game.map_open or game.briefing)
+	available=not (game.failed or game.paused or game.map_open or game.briefing or game.editing_view())
 	can_open=game.cat.phase==game.cat.Phase.READY
 	view.show_prompt=not game.completed
 	use_trigger.distance=9 if game.completed else 3.8
