@@ -72,6 +72,11 @@ void AStationWalker::BeginPlay()
 {
     Super::BeginPlay();
     Scene=Read(TEXT("world.json"));
+    FString SignText;
+    FFileHelper::LoadFileToString(SignText,*(FPaths::ProjectContentDir()/TEXT("Data/signs.json")));
+    TArray<Value> SignList;
+    if(FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(SignText),SignList))
+        for(auto Point:SignList) Signs.Add(Vector(Point));
     GConfig->GetBool(TEXT("StationCamera"),TEXT("Perspective"),Perspective,GGameUserSettingsIni);
     GConfig->GetFloat(TEXT("StationCamera"),TEXT("Distance"),Distance,GGameUserSettingsIni);
     GConfig->GetFloat(TEXT("StationCamera"),TEXT("Zoom"),Zoom,GGameUserSettingsIni);
@@ -88,6 +93,11 @@ void AStationWalker::BeginPlay()
     for(int I=0;I<3;I++) Clips.Add(LoadObject<UAnimSequence>(nullptr,*Path(TEXT("Sapper"),TEXT("AnimSequence"),I)));
     UE_LOG(LogTemp,Display,TEXT("Sapper bounds %s"),*GetMesh()->Bounds.BoxExtent.ToString());
     Populate();
+    FFileHelper::LoadFileToArray(Surfaces,*(FPaths::ProjectContentDir()/TEXT("Data/steps.bin")));
+    for(auto* Item:{&OperatorBody,&Bike,&Boards}){
+        *Item=Piece(Item==&OperatorBody?TEXT("OperatorSeat"):Item==&Bike?TEXT("Roadster"):TEXT("Boards"));
+        (*Item)->SetWorldRotation(FRotator(0,90,0));
+    }
     for(auto V:Scene->GetArrayField(TEXT("goals"))) Goals.Add(Vector(V));
     for(auto V:Scene->GetArrayField(TEXT("targets"))) if(V->AsArray()[1]->AsNumber()>0) Targets.Add(Vector(V->AsArray()[0]));
     for(auto V:Scene->GetArrayField(TEXT("props"))){
@@ -124,10 +134,14 @@ void AStationWalker::CameraTick(float Dt)
     if(Poles) Poles->SetVisibility(Story.Id!=TEXT("van"));
     if(Story.Id==TEXT("van")){
         Focus=FVector(1765,2655,186); Forward=Focus-FVector(1450,2980,354);
-        Frame=510*Zoom; Range=Perspective?450:1700;
+        Frame=510*Zoom; Range=Perspective?450:1100;
     }else if(Story.Id==TEXT("operator")){
         Focus=FMath::Lerp(FVector(9593,14414,3057),P,.4)+FVector(0,0,32);
-        Forward=FVector(345,-250,-148); Frame=450*Zoom; Range=Perspective?500:900;
+        Forward=FVector(345,-250,-148); Frame=450*Zoom; Range=Perspective?500:960;
+        if(Story.Line && Str(Story.Line,TEXT("animation"))==TEXT("road")){
+            Focus=FVector(12600,14100,2900); Forward=FVector(1100,-500,-900);
+            Frame=1200*Zoom; Range=Perspective?684:2400;
+        }
     }else if(Story.Done()){
         Focus=FVector(10500,15300,3200); Forward=Focus-FVector(9300,14500,3500);
         Frame=1000*Zoom; Range=2400;
@@ -141,11 +155,8 @@ void AStationWalker::CameraTick(float Dt)
     View->SetOrthoNearClipPlane(2);
     View->SetOrthoFarClipPlane(18000);
     View->SetProjectionMode(Perspective?ECameraProjectionMode::Perspective:ECameraProjectionMode::Orthographic);
-    int W=1920,H=1080;
-    if(PC) PC->GetViewportSize(W,H);
-    float Aspect=H>0?float(W)/H:16.f/9;
-    View->SetOrthoWidth(FMath::Lerp(View->OrthoWidth,Frame/Zoom*Aspect,Alpha));
-    View->SetFieldOfView(2*FMath::RadiansToDegrees(FMath::Atan(Aspect)));
+    View->SetOrthoWidth(FMath::Lerp(View->OrthoWidth,Frame/Zoom,Alpha));
+    View->SetFieldOfView(90);
 }
 void AStationWalker::InputTick(float Dt)
 {
@@ -186,7 +197,14 @@ void AStationWalker::InputTick(float Dt)
         else Zoom=FMath::Clamp(Zoom+Wheel*.1f,.5f,3.f);
         return;
     }
-    if(Key(EKeys::R) && !Paused && !Map && Story.Mode!=TEXT("talk")) Story.Radio=!Story.Radio;
+    if(Key(EKeys::R) && !Paused && !Map && Story.Mode!=TEXT("talk")){
+        Story.Radio=!Story.Radio;
+        if(Story.Radio && Story.Id==TEXT("call") && Story.Index==0) Story.Advance();
+    }
+    if(Story.Mode==TEXT("hud") && Story.Line && Story.Line->HasField(TEXT("choices"))){
+        int Option=Key(EKeys::U)?0:Key(EKeys::I)?1:Key(EKeys::O)?2:-1;
+        if(Option>=0){ Story.Advance(Option); return; }
+    }
     int Choice=Key(EKeys::One)?0:Key(EKeys::Two)?1:Key(EKeys::Three)?2:Key(EKeys::Four)?3:-1;
     if(Story.Locked()){
         if(Story.Radio && Key(EKeys::Escape)) Story.Radio=false;
@@ -194,7 +212,9 @@ void AStationWalker::InputTick(float Dt)
             FKey Keys[]={EKeys::U,EKeys::I,EKeys::O};
             for(int I=0;I<3;I++) if(PC->IsInputKeyDown(Keys[I])) Story.Bands[I]=FMath::Clamp(Story.Bands[I]+(PC->IsInputKeyDown(EKeys::LeftShift)?-2:2)*Dt,-4.f,4.f);
         }
-        if(Key(EKeys::SpaceBar)||Key(EKeys::Enter)||Choice>=0){ Story.Advance(Choice); Sound(TEXT("click0"),Foot()); }
+        if((!Story.Radio || Story.Mode==TEXT("radio")) && (Key(EKeys::SpaceBar)||Key(EKeys::Enter)||Choice>=0||Key(EKeys::LeftMouseButton))){
+            Story.Advance(Choice); Sound(TEXT("click0"),Foot());
+        }
         return;
     }
     if(Key(EKeys::Escape)){if(Map) Map=false; else Paused=!Paused;}
@@ -204,7 +224,10 @@ void AStationWalker::InputTick(float Dt)
     if(Key(EKeys::H)) ShowSignal=!ShowSignal;
     if(Key(EKeys::L)) Torch->ToggleVisibility();
     if(Choice>=0){Tool=Choice+1;Phase=EThrow::Ready;}
-    if(Key(EKeys::E) && Story.Events.Contains(TEXT("yard_reached")) && FVector::Dist(Foot(),Vector(Scene->GetObjectField(TEXT("actors"))->Values[TEXT("operator")]))<330) Story.Start(TEXT("operator"));
+    if(Key(EKeys::E) && Story.Events.Contains(TEXT("yard_reached")) && FVector::Dist(Foot(),Vector(Scene->GetObjectField(TEXT("actors"))->Values[TEXT("operator")]))<330){
+        if(Story.Id==TEXT("hello")) Story.Advance();
+        Story.Start(TEXT("operator"));
+    }
 }
 void AStationWalker::Tick(float Dt)
 {
@@ -237,7 +260,7 @@ void AStationWalker::Tick(float Dt)
         auto Offset=Vector(Scene->GetObjectField(TEXT("actors"))->Values[TEXT("operator")])-Foot();
         SetActorRotation(FMath::RInterpTo(GetActorRotation(),Offset.GetSafeNormal2D().Rotation(),Dt,6));
     }
-    if((Step+=Speed*Dt)>88){ Step=0; Sound(FString::Printf(TEXT("%s%d"),Inside?TEXT("concrete"):TEXT("dirt"),FMath::RandHelper(5)),Foot()); }
+    Mix(Dt,Speed);
     HUDTick();
 #if !UE_BUILD_SHIPPING
     if(FParse::Param(FCommandLine::Get(),TEXT("StationRoute"))) RouteTest();
@@ -270,6 +293,46 @@ void AStationWalker::Tick(float Dt)
         }
         if(Frame>445 && Frame<505) AddMovementInput(FVector(1,0,0));
         if(Frame==540) FPlatformMisc::RequestExit(false);
+    }
+    if(FParse::Param(FCommandLine::Get(),TEXT("StationWidgets"))){
+        static int Frame=0;
+        if(GetWorld()->GetTimeSeconds()<4) return;
+        ++Frame;
+        if(Frame==1){
+            for(int I=0;I<60 && Story.Id==TEXT("van");I++)
+                Story.Advance(Story.Line->HasField(TEXT("choices"))?0:-1);
+            if(!Story.Puzzle) Story.Advance();
+            Story.Radio=true;
+        }
+        if(Frame==160){Story.Bands[0]=0;Story.Bands[1]=3;Story.Bands[2]=-2;Story.Advance();}
+        if(Frame==320){Story.Radio=false; Map=true;}
+        if(Frame%160==130) FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("Widget%d.png"),Frame/160),true,false);
+        if(Frame==480) FPlatformMisc::RequestExit(false);
+    }
+    if(FParse::Param(FCommandLine::Get(),TEXT("StationTour"))){
+        static int Frame=0;
+        if(GetWorld()->GetTimeSeconds()<5) return;
+        ++Frame;
+        if(Frame==1){
+            for(int I=0;I<70 && Story.Line;I++){
+                Story.Radio=Story.Mode==TEXT("radio");
+                Story.Bands[0]=0; Story.Bands[1]=3; Story.Bands[2]=-2;
+                Story.Advance(Story.Line->HasField(TEXT("choices"))?0:-1);
+            }
+            Immune=true;
+        }
+        if(Frame%240==1){
+            int Stop=Frame/240;
+            if(Stop==6){ FPlatformMisc::RequestExit(false); return; }
+            Stage=Stop==0?1:Stop==1?4:6;
+            Story.Id.Empty(); Story.Mode.Empty(); Story.Caption.Empty(); Story.Line.Reset();
+            if(Stop<5) SetActorLocation(Goals[Stop==0?0:Stop==1?3:Stop==2?5:6]+FVector(0,0,96));
+            if(Stop==4){Story.Events.Add(TEXT("yard_reached")); Story.Start(TEXT("operator"));}
+            if(Stop==5) SetActorLocation(Vector(Scene->GetObjectField(TEXT("markers"))->Values[TEXT("MARKER_PUMP_HALL")])+FVector(0,0,96));
+            CameraTick(0);
+        }
+        if(Frame%240==220)
+            FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("Tour%d.png"),Frame/240),true,false);
     }
 #endif
 }

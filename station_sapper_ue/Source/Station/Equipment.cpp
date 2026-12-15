@@ -147,6 +147,8 @@ void AStationWalker::Hit()
 {
     if(Immune||Failed) return;
     Failed=true;
+    if(PC && PC->PlayerCameraManager)
+        PC->PlayerCameraManager->StartCameraFade(.82f,0.f,.55f,FLinearColor(.51f,.35f,.2f),false,false);
     Phase=EThrow::Ready;
     Delay=Config->GetNumberField(TEXT("retry_delay"));
     Sound(TEXT("blast"),Foot());

@@ -31,7 +31,13 @@ switch($Task){
         & $Godot --path "$PSScriptRoot\.." --resolution 1920x1080 --script station_sapper_ue/Tools/export.gd
         Assert-StationExit
         Copy-Item "$PSScriptRoot\Saved\Scene\world.json","$PSScriptRoot\..\station_sapper\free.json","$PSScriptRoot\..\station_sapper\dialogue\station.json" "$PSScriptRoot\Content\Data"
-        foreach($script in 'import_assets','mesh_settings','create_map','ground','instances','patina','animation'){
+        & $Godot --headless --path "$PSScriptRoot\.." --script station_sapper_ue/Tools/staging.gd
+        Assert-StationExit
+        Get-ChildItem "$PSScriptRoot\..\station_sapper\audio\clips" -Filter *.ogg |ForEach-Object {
+            ffmpeg -loglevel error -y -i $_.FullName -c:a pcm_s16le "$PSScriptRoot\Saved\Scene\$($_.BaseName).wav"
+            Assert-StationExit
+        }
+        foreach($script in 'import_assets','mesh_settings','create_map','ground','instances','patina','animation','staging'){
             & $editor $project -run=pythonscript "-script=$PSScriptRoot\Tools\$script.py" -nullrhi -unattended -nop4 -NoSound -NoShaderCompile -corelimit=3
             Assert-StationExit
         }

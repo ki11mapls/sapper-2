@@ -4,6 +4,9 @@
 #include "Components/CanvasPanel.h"
 #include "Components/CanvasPanelSlot.h"
 #include "Components/Border.h"
+#include "Components/VerticalBox.h"
+#include "Components/SizeBox.h"
+#include "Blueprint/WidgetLayoutLibrary.h"
 #include "Rendering/DrawElements.h"
 #include "Styling/CoreStyle.h"
 
@@ -20,7 +23,22 @@ void UStationPanel::NativeOnInitialized()
         Text->SetFont(FCoreStyle::GetDefaultFontStyle(Bottom?"Regular":"Bold",Bottom?17:14));
         Text->SetColorAndOpacity(FSlateColor(Bottom?FLinearColor(.92f,.9f,.8f):FLinearColor(.66f,.82f,.75f)));
         Text->SetWrapTextAt(830);
-        Back->SetContent(Text);
+        if(Bottom){
+            auto* Body=WidgetTree->ConstructWidget<UVerticalBox>();
+            auto* Box=WidgetTree->ConstructWidget<USizeBox>();
+            Box->SetWidthOverride(848);
+            Box->SetContent(Body);
+            Back->SetContent(Box);
+            Speaker=WidgetTree->ConstructWidget<UTextBlock>();
+            Speaker->SetFont(FCoreStyle::GetDefaultFontStyle("Bold",15));
+            Speaker->SetColorAndOpacity(FSlateColor(FLinearColor(.9f,.61f,.28f)));
+            Body->AddChild(Speaker);
+            Body->AddChild(Text);
+            Prompt=WidgetTree->ConstructWidget<UTextBlock>();
+            Prompt->SetFont(FCoreStyle::GetDefaultFontStyle("Regular",13));
+            Prompt->SetColorAndOpacity(FSlateColor(FLinearColor(.48f,.65f,.61f)));
+            Body->AddChild(Prompt);
+        }else Back->SetContent(Text);
         auto* Place=Canvas->AddChildToCanvas(Back);
         Place->SetAutoSize(true);
         Place->SetAnchors(Bottom?FAnchors(.5f,1):FAnchors(0,0));
@@ -30,6 +48,32 @@ void UStationPanel::NativeOnInitialized()
     };
     Header=Block(false);
     Message=Block(true);
+    Transcript=WidgetTree->ConstructWidget<UBorder>();
+    Transcript->SetBrushColor(FLinearColor(.012f,.026f,.031f,.96f));
+    Transcript->SetPadding(FMargin(32,26));
+    Journal=WidgetTree->ConstructWidget<UTextBlock>();
+    Journal->SetWrapTextAt(780);
+    Journal->SetFont(FCoreStyle::GetDefaultFontStyle("Regular",16));
+    Journal->SetColorAndOpacity(FSlateColor(FLinearColor(.66f,.82f,.75f)));
+    Transcript->SetContent(Journal);
+    auto* Place=Canvas->AddChildToCanvas(Transcript);
+    Place->SetAnchors(FAnchors(.5f,.4f));
+    Place->SetAlignment(FVector2D(.5,.5));
+    Place->SetAutoSize(true);
+    Transcript->SetVisibility(ESlateVisibility::Collapsed);
+    for(int I=0;I<3;I++){
+        auto* Label=WidgetTree->ConstructWidget<UTextBlock>();
+        Label->SetText(FText::FromString(I==1?TEXT("ОСТОРОЖНО!\nМИНЫ"):TEXT("МИНЫ")));
+        Label->SetFont(FCoreStyle::GetDefaultFontStyle("Bold",I==1?11:14));
+        Label->SetJustification(ETextJustify::Center);
+        Label->SetColorAndOpacity(FSlateColor(FLinearColor(.94f,.82f,.53f)));
+        Label->SetShadowOffset(FVector2D(1,1));
+        Label->SetShadowColorAndOpacity(FLinearColor::Black);
+        auto* Anchor=Canvas->AddChildToCanvas(Label);
+        Anchor->SetAlignment(FVector2D(.5,.5));
+        Anchor->SetAutoSize(true);
+        Labels.Add(Label);
+    }
 }
 int32 UStationPanel::NativePaint(const FPaintArgs& Args,const FGeometry& G,const FSlateRect& Rect,FSlateWindowElementList& Out,int32 Layer,const FWidgetStyle& Style,bool Enabled) const
 {
@@ -96,12 +140,43 @@ void AStationWalker::HUDTick()
     else if(Story.Radio && S.IsEmpty()) S=TEXT("R    Закрыть рацию");
     else if(Story.Locked()) S+=TEXT("\nПробел    Далее");
     else if(S.IsEmpty()){
-        if(Story.Events.Contains(TEXT("yard_reached"))) S=TEXT("E    Поговорить с оператором насосной");
+        if(Story.Events.Contains(TEXT("yard_reached")) && FVector::Dist(Foot(),FVector(9593,14414,3057))<330) S=TEXT("E    Поговорить с оператором насосной");
         else if(Phase==EThrow::Charge) S=FString::Printf(TEXT("Дальность    %.1f м    /    %.1f м"),FVector::Dist2D(Foot(),Landing)/100,ThrowRange/100);
         else if(Phase==EThrow::Pull) S=FString::Printf(TEXT("ЛКМ или колесо вниз    %d / %d    ·    %.1f"),Pulls,PullCount,3.2-Clock);
         else if(Phase==EThrow::Flight) S=TEXT("Кошка в полёте");
         else if(Phase==EThrow::Return) S=TEXT("Возврат");
         else S=Tool==4?TEXT("Удерживайте ЛКМ для броска      •      ПКМ   Отмена      M   Схема"):TEXT("1–4   Снаряжение      X   Убрать флаг      M   Схема      H   Сигнал");
+    }
+    bool Talking=Story.Line && !Failed && !Map && !Settings && !Paused && !(Story.Mode==TEXT("radio")&&!Story.Radio) && !Story.Puzzle;
+    Panel->Speaker->SetVisibility(Talking?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);
+    Panel->Prompt->SetVisibility(Talking?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);
+    if(Talking){
+        FString SpeakerName,Body;
+        if(Story.Caption.Split(TEXT("    "),&SpeakerName,&Body)){
+            S=Body;
+            Panel->Speaker->SetText(FText::FromString(SpeakerName.ToUpper()));
+        }
+        bool Choice=Story.Line->HasField(TEXT("choices"));
+        FString Help=Choice?(Story.Mode==TEXT("hud")?TEXT("U   I   O     /     Ответить"):TEXT("1   2   3     /     Выбрать ответ")):
+            Story.Mode==TEXT("hud")||Story.Mode==TEXT("bark")?TEXT("R     /     Журнал связи"):TEXT("Пробел     /     Далее");
+        Panel->Prompt->SetText(FText::FromString(Help));
+    }
+    bool Open=Story.Radio && !Story.Puzzle;
+    Panel->Transcript->SetVisibility(Open?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);
+    if(Open){
+        FString Log=TEXT("РАДИОСВЯЗЬ                 •                 R   Закрыть\n");
+        for(int I=FMath::Max(0,Story.History.Num()-5);I<Story.History.Num();I++) Log+=TEXT("\n")+Story.History[I];
+        Panel->Journal->SetText(FText::FromString(Log));
+    }
+    if(Story.Radio && Story.Puzzle)
+        Info=FString::Printf(TEXT("РАДИОСВЯЗЬ      U   %+.1f      I   %+.1f      O   %+.1f"),Story.Bands[0],Story.Bands[1],Story.Bands[2]);
+    for(int I=0;I<Panel->Labels.Num();I++){
+        auto* Label=Panel->Labels[I];
+        FVector2D At=FVector2D::ZeroVector;
+        bool Visible=Signs.IsValidIndex(I) && Active() && FVector::Dist2D(Foot(),Signs[I])<880 &&
+            UWidgetLayoutLibrary::ProjectWorldLocationToWidgetPosition(PC,Signs[I]+FVector(0,0,124),At,true);
+        Label->SetVisibility(Visible?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);
+        if(Visible) CastChecked<UCanvasPanelSlot>(Label->Slot)->SetPosition(At);
     }
     Panel->Header->SetText(FText::FromString(Info));
     Panel->Message->SetText(FText::FromString(S));

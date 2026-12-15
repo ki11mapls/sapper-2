@@ -42,13 +42,18 @@ void FStationStory::Enter(int N)
     if(Id==TEXT("operator") && Events.Contains(TEXT("service")) && Str(Line,TEXT("animation"))==TEXT("road"))
         Body=Str(Line,TEXT("who"))==TEXT("hero")?TEXT("Тут, оказывается, дорога до самых ворот. А я через холм."):TEXT("Так ты же у дороги был! Я сюда на велосипеде езжу!");
     Caption=Str(Script->GetObjectField(TEXT("characters")),*Str(Line,TEXT("who")))+TEXT("    ")+Body;
+    if(Mode==TEXT("radio") || Mode==TEXT("hud")) History.Add(Caption);
     Time=FMath::Max(2.35f,.55f+Body.Len()/14.f);
     if(Line->HasField(TEXT("delay"))) Time+=Line->GetNumberField(TEXT("delay"));
     if(Line->HasField(TEXT("choices")))
     {
         int I=0;
         for(auto C:Line->GetArrayField(TEXT("choices")))
-            Caption+=FString::Printf(TEXT("\n%d    %s"),++I,*Str(C->AsObject(),TEXT("text")));
+        {
+            FString Label=Mode==TEXT("hud")?FString(TEXT("UIO")).Mid(I,1):FString::FromInt(I+1);
+            Caption+=FString::Printf(TEXT("\n%s    %s"),*Label,*Str(C->AsObject(),TEXT("text")));
+            I++;
+        }
     }
 }
 void FStationStory::Advance(int Choice)
@@ -65,6 +70,7 @@ void FStationStory::Advance(int Choice)
         auto& A=Line->GetArrayField(TEXT("choices"));
         if(!A.IsValidIndex(Choice)) return;
         Source=A[Choice]->AsObject();
+        if(Mode==TEXT("radio") || Mode==TEXT("hud")) History.Add(TEXT("Герой    ")+Str(Source,TEXT("text")));
         Events.Add(Str(Source,TEXT("event")));
     }
     else if(Choice>=0) return;
@@ -74,8 +80,15 @@ void FStationStory::Update(float Delta,FVector P,int Stage,bool AtYard,bool East
 {
     if(Line && !Radio && (Mode==TEXT("hud") || Mode==TEXT("bark")) && (Time-=Delta)<=0) Advance();
     if(!Events.Contains(TEXT("mission_received")) || Done()) return;
-    auto Near=[P](float X,float Y,float R){ return FVector2D(P.X-X*100,P.Y-Y*100).Size()<100*R; };
-    if(AtYard) Events.Add(TEXT("yard_reached"));
+    auto Near=[P](double X,double Y,double R){ return FVector2D(P.X-X*100,P.Y-Y*100).Size()<100*R; };
+    if(Mode==TEXT("hud") && Id!=TEXT("report")){
+        const int Limit=Id==TEXT("mine_warning")?2:Id==TEXT("tea")?3:Id.StartsWith(TEXT("east"))?4:Id==TEXT("middle_ascent_dialogue")?5:Id==TEXT("station_visible")?6:8;
+        if(Stage>=Limit){Id.Empty(); Mode.Empty(); Line.Reset(); Caption.Empty();}
+    }
+    if(AtYard && !Events.Contains(TEXT("yard_reached"))){
+        Events.Add(TEXT("yard_reached"));
+        if(Mode==TEXT("hud")){Id.Empty(); Mode.Empty(); Line.Reset(); Caption.Empty();}
+    }
     if(Events.Contains(TEXT("yard_reached")))
     {
         if(Near(95.93,144.14,6)) Start(TEXT("hello"));

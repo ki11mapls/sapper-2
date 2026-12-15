@@ -79,7 +79,7 @@ void AStationWalker::Populate()
     }
     for(auto& Pair:Scene->GetObjectField(TEXT("actors"))->Values)
     {
-        if(Pair.Key==TEXT("hero")) continue;
+        if(Pair.Key==TEXT("hero") || Pair.Key==TEXT("operator")) continue;
         auto* NPC=NewObject<USkeletalMeshComponent>(Base);
         NPC->SetupAttachment(Root);
         NPC->SetSkeletalMeshAsset(GetMesh()->GetSkeletalMeshAsset());
@@ -108,10 +108,5 @@ void AStationWalker::Light(int Index)
     }
     for(TActorIterator<ASkyLight> I(GetWorld());I;++I) I->GetLightComponent()->SetIntensity(Sky[Look]);
     for(TActorIterator<AExponentialHeightFog> I(GetWorld());I;++I) I->GetComponent()->SetFogDensity(Fog[Look]);
-}
-void AStationWalker::Sound(const FString& Key,FVector At)
-{
-    auto P=Path(TEXT("Audio/")+Key,TEXT("SoundWave"));
-    if(!P.IsEmpty()) UGameplayStatics::PlaySoundAtLocation(this,LoadObject<USoundWave>(nullptr,*P),At,.48f);
 }
 

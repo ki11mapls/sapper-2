@@ -5,6 +5,7 @@ struct FStationStory
 {
     StationData::Object Script, Line;
     TSet<FString> Events, Seen;
+    TArray<FString> History;
     FString Id, Mode, Caption;
     int Index=0;
     float Time=0;

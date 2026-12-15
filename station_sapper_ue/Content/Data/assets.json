@@ -1232,5 +1232,90 @@
     "Texture2D": [
       "/Game/Station/Ground/road_Albedo/road_Albedo.road_Albedo"
     ]
+  },
+  "OperatorSeat": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/OperatorSeat/OperatorSeat/Materials/OperatorSeat_material_0.OperatorSeat_material_0",
+      "/Game/Station/OperatorSeat/OperatorSeat/Materials/OperatorSeat_material_1.OperatorSeat_material_1",
+      "/Game/Station/OperatorSeat/OperatorSeat/Materials/OperatorSeat_material_10.OperatorSeat_material_10",
+      "/Game/Station/OperatorSeat/OperatorSeat/Materials/OperatorSeat_material_11.OperatorSeat_material_11",
+      "/Game/Station/OperatorSeat/OperatorSeat/Materials/OperatorSeat_material_12.OperatorSeat_material_12",
+      "/Game/Station/OperatorSeat/OperatorSeat/Materials/OperatorSeat_material_13.OperatorSeat_material_13",
+      "/Game/Station/OperatorSeat/OperatorSeat/Materials/OperatorSeat_material_2.OperatorSeat_material_2",
+      "/Game/Station/OperatorSeat/OperatorSeat/Materials/OperatorSeat_material_3.OperatorSeat_material_3",
+      "/Game/Station/OperatorSeat/OperatorSeat/Materials/OperatorSeat_material_4.OperatorSeat_material_4",
+      "/Game/Station/OperatorSeat/OperatorSeat/Materials/OperatorSeat_material_5.OperatorSeat_material_5",
+      "/Game/Station/OperatorSeat/OperatorSeat/Materials/OperatorSeat_material_6.OperatorSeat_material_6",
+      "/Game/Station/OperatorSeat/OperatorSeat/Materials/OperatorSeat_material_7.OperatorSeat_material_7",
+      "/Game/Station/OperatorSeat/OperatorSeat/Materials/OperatorSeat_material_8.OperatorSeat_material_8",
+      "/Game/Station/OperatorSeat/OperatorSeat/Materials/OperatorSeat_material_9.OperatorSeat_material_9"
+    ],
+    "StaticMesh": [
+      "/Game/Station/OperatorSeat/OperatorSeat/StaticMeshes/OperatorSeat.OperatorSeat"
+    ]
+  },
+  "Boards": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Boards/Boards/Materials/Boards_material_0.Boards_material_0",
+      "/Game/Station/Boards/Boards/Materials/Boards_material_1.Boards_material_1",
+      "/Game/Station/Boards/Boards/Materials/Boards_material_2.Boards_material_2",
+      "/Game/Station/Boards/Boards/Materials/Boards_material_3.Boards_material_3",
+      "/Game/Station/Boards/Boards/Materials/Boards_material_4.Boards_material_4"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Boards/Boards/StaticMeshes/Boards.Boards"
+    ],
+    "Texture2D": [
+      "/Game/Station/Boards/Boards/Textures/_albedo._albedo",
+      "/Game/Station/Boards/Boards/Textures/_albedo2._albedo2",
+      "/Game/Station/Boards/Boards/Textures/_albedo3._albedo3"
+    ]
+  },
+  "Roadster": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Roadster/Roadster/Materials/Roadster_material_0.Roadster_material_0",
+      "/Game/Station/Roadster/Roadster/Materials/Roadster_material_1.Roadster_material_1",
+      "/Game/Station/Roadster/Roadster/Materials/Roadster_material_2.Roadster_material_2",
+      "/Game/Station/Roadster/Roadster/Materials/Roadster_material_3.Roadster_material_3",
+      "/Game/Station/Roadster/Roadster/Materials/Roadster_material_4.Roadster_material_4"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Roadster/Roadster/StaticMeshes/Roadster.Roadster"
+    ]
+  },
+  "Audio/wind": {
+    "SoundWave": [
+      "/Game/Station/Audio/wind/wind.wind"
+    ]
+  },
+  "Audio/reeds": {
+    "SoundWave": [
+      "/Game/Station/Audio/reeds/reeds.reeds"
+    ]
+  },
+  "Audio/river": {
+    "SoundWave": [
+      "/Game/Station/Audio/river/river.river"
+    ]
+  },
+  "Audio/drone": {
+    "SoundWave": [
+      "/Game/Station/Audio/drone/drone.drone"
+    ]
+  },
+  "Audio/metal": {
+    "SoundWave": [
+      "/Game/Station/Audio/metal/metal.metal"
+    ]
+  },
+  "Audio/laughter": {
+    "SoundWave": [
+      "/Game/Station/Audio/laughter/laughter.laughter"
+    ]
+  },
+  "Audio/cough": {
+    "SoundWave": [
+      "/Game/Station/Audio/cough/cough.cough"
+    ]
   }
 }

@@ -37,11 +37,12 @@ def bring(file, key):
     (root/"Content/Data/assets.json").write_text(json.dumps(manifest, indent=2))
     u.SystemLibrary.collect_garbage()
 
-for key in dict.fromkeys(["Terrain","Sapper"] + data["groups"]):
-    bring(src/(key+".glb"), key)
-original = root.parent/"station_sapper"
-for wav in sorted((original/"audio/clips").glob("*.wav")):
-    bring(wav,"Audio/"+wav.stem)
-for name in ["grass_BaseColor.jpg","path_BaseColor.jpg","slate_BaseColor.jpg","floor_BaseColor.jpg","road_Albedo.png"]:
-    bring(original/"megascans"/name,"Ground/"+Path(name).stem)
-u.log("IMPORT_COMPLETE")
+if __name__=="__main__":
+    for key in dict.fromkeys(["Terrain","Sapper"] + data["groups"]):
+        bring(src/(key+".glb"), key)
+    original = root.parent/"station_sapper"
+    for wav in sorted((original/"audio/clips").glob("*.wav")):
+        bring(wav,"Audio/"+wav.stem)
+    for name in ["grass_BaseColor.jpg","path_BaseColor.jpg","slate_BaseColor.jpg","floor_BaseColor.jpg","road_Albedo.png"]:
+        bring(original/"megascans"/name,"Ground/"+Path(name).stem)
+    u.log("IMPORT_COMPLETE")

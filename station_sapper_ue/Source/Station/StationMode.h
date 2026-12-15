@@ -27,6 +27,11 @@ public:
     virtual void NativeOnInitialized() override;
     class UTextBlock* Header=nullptr;
     class UTextBlock* Message=nullptr;
+    class UTextBlock* Speaker=nullptr;
+    class UTextBlock* Prompt=nullptr;
+    class UTextBlock* Journal=nullptr;
+    class UBorder* Transcript=nullptr;
+    TArray<class UTextBlock*> Labels;
     virtual int32 NativePaint(const FPaintArgs&,const FGeometry&,const FSlateRect&,FSlateWindowElementList&,int32,const FWidgetStyle&,bool) const override;
 };
 
@@ -63,6 +68,7 @@ public:
     StationData::Object Scene,Config;
     FStationStory Story,SavedStory;
     TArray<FVector> Goals,Targets,MarkPos,SavedPos;
+    TArray<FVector> Signs;
     TArray<int> MarkTypes,SavedTypes;
     TSet<int> Cleared,SavedCleared;
     FVector Spawn,Pointer,Landing,CameraPos;
@@ -84,6 +90,17 @@ public:
     void Hit();
     void Mark(FVector Point,int Kind);
     void Sound(const FString& Key,FVector At);
+    void Mix(float Dt,float Speed);
+    UPROPERTY() TArray<TObjectPtr<class UAudioComponent>> Beds;
+    UPROPERTY() TMap<FString,TObjectPtr<class USoundWave>> Sounds;
+    TArray<uint8> Surfaces;
+    TMap<FString,int> LastVariant;
+    FString LastLine;
+    bool WasRadio=false;
+    float RadioNoise=0,Creak=5;
+    UPROPERTY() TObjectPtr<UStaticMeshComponent> OperatorBody;
+    UPROPERTY() TObjectPtr<UStaticMeshComponent> Bike;
+    UPROPERTY() TObjectPtr<UStaticMeshComponent> Boards;
     void Populate();
     void RouteTest();
     UStaticMeshComponent* Piece(const FString& Name);
