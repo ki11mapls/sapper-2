@@ -7,6 +7,7 @@ foreach($case in 'Primary','Alternate','Widgets'){
     $mode=if($case -eq 'Widgets'){'-windowed -ResX=1280 -ResY=720 -ForceRes -StationWidgets'}else{"-nullrhi -NoSound -benchmark -fps=30 -StationRoute -$case"}
     $p=Start-Process -FilePath $exe -ArgumentList "$mode -unattended `"-abslog=$log`"" -Wait -PassThru -WindowStyle Hidden
     Write-Output "$case exit $($p.ExitCode)"
+    if($p.ExitCode -ne 0){throw "$case exited $($p.ExitCode)"}
     if(Select-String -Path $log -Pattern 'Fatal error:|LogWindows: Error:' -Quiet){throw "$case runtime failure"}
     if($case -eq 'Widgets'){
         Copy-Item "$dir\Saved\Screenshots\Windows\Widget*.png" "$root\Reference"

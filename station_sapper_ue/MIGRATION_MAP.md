@@ -14,7 +14,8 @@
 | cat_tool.gd, cat_finds.gd, kit.gd, FieldKit.glb | Equipment.cpp, Kit* | Заряд, полёт, проверка препятствия, три ввода, возврат, видимые объекты, флаги, условный сигнал. Частично |
 | dialogue/manager.gd, station.gd, station.json, signal_puzzle.gd | Story.cpp, Data/station.json, StationPanel.cpp | 12 диалогов, 136 реплик, выбор, гармоники, доклад. Очередь и постановка упрощены |
 | free_hud.gd, dialogue/presenter.gd, case.gd | UStationPanel | UMG и отрисовка схемы и волн через Slate. Нет полного корпуса рации и истории сообщений |
-| audio/kit.gd, ground.gd, clips | Audio/* и Sound | 57 WAV. Часть событий и слоёв звука не подключена |
+| audio/kit.gd, ground.gd, clips | StationAudio.cpp, Audio/* и steps.bin | 57 WAV, 3 акцента из .res и 4 фоновых слоя OGG. Шаги по 6 типам поверхности с сеткой 0,5 м |
+| dialogue/staging.gd | OperatorSeat, Roadster, Boards, signs.json | Исходный сидящий оператор, велосипед и таблички. Мимика и жесты не перенесены |
 | verify_free.gd, verify_cat.gd, verify_view.gd | RouteTest.cpp, StationReview, Tools/verify.py | Регрессия двух путей, проверка ассетов и съёмка. Не заменяет ручное прохождение |
 
 В old_pumping_station/asset_handoff/README.md перечислены архивы Fab и road.zip. Архивы оставлены целыми. Для экспорта взяты рабочие материалы активной сцены, включая ресурсы из станционного megascans и созданные во время запуска объекты. При распространении проверить права на исходные ассеты. Ветки старых прототипов не подмешивались.

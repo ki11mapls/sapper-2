@@ -4,6 +4,8 @@ func _initialize():
     run.call_deferred()
 
 func run():
+    root.content_scale_aspect=Window.CONTENT_SCALE_ASPECT_EXPAND
+    root.size=Vector2i(1920,1080)
     var scene=load("res://station_sapper/game.tscn").instantiate()
     root.add_child(scene)
     for i in 45:await physics_frame
