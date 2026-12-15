@@ -118,7 +118,7 @@ void AStationWalker::HUDTick()
     else if(Story.Radio && S.IsEmpty()) S=TEXT("R    Закрыть рацию");
     else if(Story.Locked()) S+=TEXT("\nПробел    Далее");
     else if(S.IsEmpty()){
-        if(Story.Events.Contains(TEXT("yard_reached")) && FVector::Dist(Foot(),FVector(9593,14414,3057))<330) S=TEXT("E    Поговорить с оператором насосной");
+        if(Story.Events.Contains(TEXT("yard_reached")) && FVector::Dist(Foot(),Anchor(TEXT("operator"),FVector(9593,14414,3057)))<330) S=TEXT("E    Поговорить с оператором насосной");
         else if(Phase==EThrow::Charge) S=FString::Printf(TEXT("Дальность    %.1f м    /    %.1f м"),FVector::Dist2D(Foot(),Landing)/100,ThrowRange/100);
         else if(Phase==EThrow::Pull) S=FString::Printf(TEXT("ЛКМ или колесо вниз    %d / %d    ·    %.1f"),Pulls,PullCount,3.2-Clock);
         else if(Phase==EThrow::Flight) S=TEXT("Кошка в полёте");

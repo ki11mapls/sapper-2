@@ -10,3 +10,5 @@ DerivedDataCache/
 __pycache__/
 *.pdb
 Build/Windows/FileOpenOrder/
+
+/Content/ValleyChecks/

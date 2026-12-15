@@ -90,8 +90,8 @@ void AStationWalker::EquipmentTick(float Dt)
     }
     if(Scan && Reachable){
         TipPoint=Tip;
-        for(auto V:Scene->GetArrayField(TEXT("targets")))
-            Strength=FMath::Max(Strength,float(1-FVector::Dist(Tip,Vector(V->AsArray()[0]))/165));
+        for(auto Point:SurveyPoints)
+            Strength=FMath::Max(Strength,float(1-FVector::Dist(Tip,Point)/165));
         Beep-=Dt;
         if(Strength>.03f && Beep<=0){
             Sound(TEXT("detector"),Tip);

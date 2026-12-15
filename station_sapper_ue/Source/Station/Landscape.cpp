@@ -26,6 +26,13 @@ static FTransform ConvertTransform(Value V)
 void AStationWalker::Populate()
 {
     auto* World=GetWorld();
+    for(TActorIterator<AActor> It(World);It;++It){
+        if(It->ActorHasTag(TEXT("NativeValley"))) NativeValley=true;
+        if(It->ActorHasTag(TEXT("Pole"))) LinePosts.Add(*It);
+        if(It->ActorHasTag(TEXT("StationPoint")) && It->Tags.Num()>1) Anchors.Add(It->Tags[0],It->GetActorLocation());
+    }
+    UE_LOG(LogTemp,Display,TEXT("VALLEY native=%d posts=%d anchors=%d"),NativeValley,LinePosts.Num(),Anchors.Num());
+    if(!NativeValley){
     auto* Fill=World->SpawnActor<ADirectionalLight>();
     Fill->Tags.Add(TEXT("Fill"));
     auto* Bounce=Fill->GetLightComponent();
@@ -34,12 +41,13 @@ void AStationWalker::Populate()
     CastChecked<UDirectionalLightComponent>(Bounce)->SetForwardShadingPriority(-1);
     Bounce->SetLightColor(FLinearColor(.68f,.82f,1));
     Fill->SetActorRotation(FRotator(-38,-40,0));
+    }
     auto* Base=World->SpawnActor<AActor>();
     auto* Root=NewObject<USceneComponent>(Base);
     Base->SetRootComponent(Root);
     Root->SetMobility(EComponentMobility::Static);
     Root->RegisterComponent();
-    for(auto& Pair:Scene->GetObjectField(TEXT("instances"))->Values)
+    if(!NativeValley) for(auto& Pair:Scene->GetObjectField(TEXT("instances"))->Values)
     {
         auto* Model=LoadObject<UStaticMesh>(nullptr,*Path(FString(Pair.Key)));
         if(!Model) continue;
@@ -56,7 +64,7 @@ void AStationWalker::Populate()
             Transforms.Add(FTransform(FRotator(0,90,0))*ConvertTransform(V));
         Group->AddInstances(Transforms,false,true,false);
     }
-    for(auto& V:Scene->GetArrayField(TEXT("boxes")))
+    if(!NativeValley) for(auto& V:Scene->GetArrayField(TEXT("boxes")))
     {
         auto& A=V->AsArray();
         auto T=ConvertTransform(A[0]);
@@ -83,7 +91,7 @@ void AStationWalker::Populate()
         auto* NPC=NewObject<USkeletalMeshComponent>(Base);
         NPC->SetupAttachment(Root);
         NPC->SetSkeletalMeshAsset(GetMesh()->GetSkeletalMeshAsset());
-        NPC->SetRelativeLocation(Vector(Pair.Value));
+        NPC->SetRelativeLocation(Anchor(FName(*FString(Pair.Key)),Vector(Pair.Value)));
         NPC->SetRelativeRotation(FRotator(0,Pair.Key==TEXT("krest")?180:0,0));
         NPC->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         NPC->RegisterComponent();

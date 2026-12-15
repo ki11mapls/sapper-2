@@ -1,0 +1,15 @@
+import unreal as u
+level=u.get_editor_subsystem(u.LevelEditorSubsystem)
+editor=u.get_editor_subsystem(u.UnrealEditorSubsystem)
+assert level.load_level("/Game/Station/Valley")
+assert u.StationMode.finish_valley()
+actors=u.get_editor_subsystem(u.EditorActorSubsystem)
+sun=next(a for a in actors.get_all_level_actors() if a.get_actor_label()=="Cloudbreak")
+light=sun.get_component_by_class(u.DirectionalLightComponent)
+light.modify()
+light.set_editor_property("forward_shading_priority",2)
+
+assert u.StationMode.check_valley(False)
+editor.set_level_viewport_camera_info(u.Vector(7400,16800,5250),u.Rotator(yaw=-31,pitch=-35))
+assert level.save_current_level()
+u.log("VALLEY layout saved")

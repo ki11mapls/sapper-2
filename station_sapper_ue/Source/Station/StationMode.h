@@ -23,6 +23,14 @@ public:
     AStationMode();
 #if WITH_EDITOR
     UFUNCTION(BlueprintCallable,Category="Import")
+    static bool BuildValley();
+    UFUNCTION(BlueprintCallable,Category="Import")
+    static bool FinishValley();
+    UFUNCTION(BlueprintCallable,Category="Import")
+    static bool CheckValley(bool bExercise);
+    UFUNCTION(BlueprintCallable,Category="Import")
+    static int32 SnapSelection();
+    UFUNCTION(BlueprintCallable,Category="Import")
     static bool SetupLocomotion(class UAnimBlueprint* Blueprint);
 #endif
     virtual void InitGame(const FString& MapName,const FString& Options,FString& Error) override;
@@ -97,7 +105,7 @@ public:
     UPROPERTY() TObjectPtr<APlayerController> PC;
     StationData::Object Scene,Config;
     FStationStory Story,SavedStory;
-    TArray<FVector> Goals,Targets,MarkPos,SavedPos;
+    TArray<FVector> Goals,Targets,SurveyPoints,MarkPos,SavedPos;
     TArray<FVector> Signs;
     TArray<int> MarkTypes,SavedTypes;
     TSet<int> Cleared,SavedCleared;
@@ -135,6 +143,10 @@ public:
     int GestureLine=-1;
     UPROPERTY() TObjectPtr<UStaticMeshComponent> Bike;
     UPROPERTY() TObjectPtr<UStaticMeshComponent> Boards;
+    bool NativeValley=false;
+    UPROPERTY() TArray<TObjectPtr<AActor>> LinePosts;
+    TMap<FName,FVector> Anchors;
+    FVector Anchor(FName Key,FVector Default) const {const auto* P=Anchors.Find(Key); return P?*P:Default;}
     void Populate();
     void RouteTest();
     UStaticMeshComponent* Piece(const FString& Name);

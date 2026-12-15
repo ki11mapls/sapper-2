@@ -5,7 +5,7 @@
 // Original bench pivots converted from Godot (+Z towards the player) to UE (-X).
 void AStationWalker::DirectOperator(float Dt)
 {
-    const FVector Seat(9593,14414,3057.4);
+    const FVector Seat=Anchor(TEXT("operator"),FVector(9593,14414,3057.4));
     const FVector ToActor=Foot()-Seat;
     if(Dt>0 && ToActor.SizeSquared()>FMath::Square(2400.)) return;
     const bool InScene=Story.Id==TEXT("operator") && Story.Line.IsValid();

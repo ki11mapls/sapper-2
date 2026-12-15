@@ -99,15 +99,20 @@ void AStationWalker::BeginPlay()
     for(const TCHAR* Part:{TEXT("BenchLegs"),TEXT("BenchCoat"),TEXT("BenchHead"),TEXT("BenchSleeve"),TEXT("BenchArm")})
         Bench.Add(Piece(Part));
     DirectOperator(0);
-    for(auto* Item:{&Bike,&Boards}){
+    if(!NativeValley) for(auto* Item:{&Bike,&Boards}){
         *Item=Piece(Item==&Bike?TEXT("Roadster"):TEXT("Boards"));
         (*Item)->SetWorldRotation(FRotator(0,90,0));
     }
-    for(auto V:Scene->GetArrayField(TEXT("goals"))) Goals.Add(Vector(V));
-    for(auto V:Scene->GetArrayField(TEXT("targets"))) if(V->AsArray()[1]->AsNumber()>0) Targets.Add(Vector(V->AsArray()[0]));
+    for(auto V:Scene->GetArrayField(TEXT("goals"))) Goals.Add(Anchor(FName(*FString::Printf(TEXT("Goal_%02d"),Goals.Num())),Vector(V)));
+    int TargetIndex=0;
+    for(auto V:Scene->GetArrayField(TEXT("targets"))){
+        FVector Point=Anchor(FName(*FString::Printf(TEXT("Site_%02d"),TargetIndex++)),Vector(V->AsArray()[0]));
+        if(V->AsArray()[1]->AsNumber()>0) Targets.Add(Point);
+        SurveyPoints.Add(Point);
+    }
     for(auto V:Scene->GetArrayField(TEXT("props"))){
         auto* Prop=Piece(FString::Printf(TEXT("KitRelic%d"),Relics.Num()<3?0:Relics.Num()<6?1:2));
-        Prop->SetWorldLocation(Vector(V));
+        Prop->SetWorldLocation(Anchor(FName(*FString::Printf(TEXT("Object_%02d"),Relics.Num())),Vector(V)));
         Prop->SetWorldScale3D(FVector(.7));
         Relics.Add(Prop);
     }
@@ -147,12 +152,13 @@ void AStationWalker::CameraTick(float Dt)
     float Alpha=Dt<=0?1:1-FMath::Exp(-FollowRate*Dt);
     FVector Focus=GetActorLocation(), Forward=FRotator(-43,-21,0).Vector();
     float Range=Perspective?Distance*Frame/1500:5000;
+    for(auto Post:LinePosts) if(Post->IsHidden()!=(Story.Id==TEXT("van"))) Post->SetActorHiddenInGame(Story.Id==TEXT("van"));
     if(Poles) Poles->SetVisibility(Story.Id!=TEXT("van"));
     if(Story.Id==TEXT("van")){
         Focus=FVector(1765,2655,186); Forward=Focus-FVector(1450,2980,354);
         Frame=510*Zoom; Range=Perspective?450:1100;
     }else if(Story.Id==TEXT("operator")){
-        Focus=FMath::Lerp(FVector(9593,14414,3057),P,.4)+FVector(0,0,32);
+        Focus=FMath::Lerp(Anchor(TEXT("operator"),FVector(9593,14414,3057)),P,.4)+FVector(0,0,32);
         Forward=FVector(345,-250,-148); Frame=450*Zoom; Range=Perspective?500:960;
         if(Story.Line && Str(Story.Line,TEXT("animation"))==TEXT("road") && GestureTime<3.6f){
             Focus=FVector(12600,14100,2900); Forward=FVector(1100,-500,-900);
@@ -238,7 +244,7 @@ void AStationWalker::InputTick(float Dt)
     if(Key(EKeys::H)) ShowSignal=!ShowSignal;
     if(Key(EKeys::L)) Torch->ToggleVisibility();
     if(Choice>=0){Tool=Choice+1;Phase=EThrow::Ready;}
-    if(Key(EKeys::E) && Story.Events.Contains(TEXT("yard_reached")) && FVector::Dist(Foot(),Vector(Scene->GetObjectField(TEXT("actors"))->Values[TEXT("operator")]))<330){
+    if(Key(EKeys::E) && Story.Events.Contains(TEXT("yard_reached")) && FVector::Dist(Foot(),Anchor(TEXT("operator"),FVector(9593,14414,3057)))<330){
         if(Story.Id==TEXT("hello")) Story.Advance();
         Story.Start(TEXT("operator"));
     }
@@ -279,7 +285,7 @@ void AStationWalker::Tick(float Dt)
     else GetMesh()->SetPlayRate(Rate);
     if(Story.Id==TEXT("van")) SetActorRotation(FRotator(0,-135,0));
     if(Story.Id==TEXT("operator")){
-        auto Offset=Vector(Scene->GetObjectField(TEXT("actors"))->Values[TEXT("operator")])-Foot();
+        auto Offset=Anchor(TEXT("operator"),FVector(9593,14414,3057))-Foot();
         SetActorRotation(FMath::RInterpTo(GetActorRotation(),Offset.GetSafeNormal2D().Rotation(),Dt,6));
     }
     DirectOperator(Dt);

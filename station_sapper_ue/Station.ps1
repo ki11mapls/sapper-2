@@ -45,6 +45,11 @@ switch($Task){
             & $editor $project -run=pythonscript "-script=$PSScriptRoot\Tools\$script.py" -nullrhi -unattended -nop4 -NoSound -NoShaderCompile -corelimit=3
             Assert-StationExit
         }
+        # Landscape edit layers require a full editor with rendering enabled.
+        foreach($script in 'valley_map','valley_layout'){
+            & $editor $project "-ExecutePythonScript=$PSScriptRoot\Tools\$script.py" -unattended -NoLiveCoding -nop4 -NoSound -corelimit=4
+            Assert-StationExit
+        }
     }
     'Package' {
         & "$Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun "-project=$project" -nop4 -platform=Win64 -clientconfig=Development -build -cook -stage -pak -archive "-archivedirectory=$PSScriptRoot\Saved\Release" -unattended "-ubtargs=-NoHotReloadFromIDE -MaxParallelActions=2" "-additionalcookeroptions=-corelimit=4"

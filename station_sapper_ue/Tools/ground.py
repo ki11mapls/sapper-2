@@ -7,7 +7,9 @@ root = Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir()))
 files = json.loads((root/"Content/Data/assets.json").read_text())
 level=u.get_editor_subsystem(u.LevelEditorSubsystem)
 assert level.load_level("/Game/Station/Valley")
-for actor in u.get_editor_subsystem(u.EditorActorSubsystem).get_all_level_actors():
+actors=u.get_editor_subsystem(u.EditorActorSubsystem).get_all_level_actors()
+assert not any(isinstance(a,u.Landscape) for a in actors), "Preserving native Valley"
+for actor in actors:
     if isinstance(actor,u.StaticMeshActor) and actor.get_actor_label() in files and not actor.get_actor_label().startswith("Collision"):
         actor.modify()
         actor.set_actor_enable_collision(False)

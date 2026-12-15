@@ -3,6 +3,7 @@
 #include "Sound/SoundAttenuation.h"
 #include "Components/AudioComponent.h"
 #include "Sound/SoundWave.h"
+#include "PhysicalMaterials/PhysicalMaterial.h"
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Camera/CameraComponent.h"
@@ -80,6 +81,20 @@ void AStationWalker::Mix(float Dt,float Speed)
     Step=0;
     int Index=FMath::FloorToInt(Pos.X*2)*400+FMath::FloorToInt(Pos.Y*2);
     int Kind=Inside?2:Surfaces.IsValidIndex(Index)?Surfaces[Index]:1;
+    if(NativeValley && !Inside){
+        FHitResult HitResult;
+        FCollisionQueryParams Query(SCENE_QUERY_STAT(StationSteps),false,this);
+        Query.bReturnPhysicalMaterial=true;
+        if(GetWorld()->LineTraceSingleByChannel(HitResult,Foot()+FVector(0,0,30),Foot()-FVector(0,0,65),ECC_Visibility,Query) && HitResult.PhysMaterial.IsValid()){
+            const FName Surface=HitResult.PhysMaterial->GetFName();
+            if(Surface==TEXT("PM_Grass")||Surface==TEXT("PM_Moss")) Kind=0;
+            if(Surface==TEXT("PM_Dirt")) Kind=1;
+            if(Surface==TEXT("PM_Concrete")) Kind=2;
+            if(Surface==TEXT("PM_Gravel")) Kind=3;
+            if(Surface==TEXT("PM_Mud")) Kind=4;
+            if(Pos.Z<=-.52 && Pos.Y>=98 && Pos.X<=63) Kind=5;
+        }
+    }
     const TCHAR* Keys[]={TEXT("grass0"),TEXT("dirt0"),TEXT("concrete0"),TEXT("gravel0"),TEXT("mud0"),TEXT("water0")};
     Sound(Keys[FMath::Clamp(Kind,0,5)],Foot());
     if(Kind!=1 && Kind!=4) Sound(TEXT("gear0"),Foot()+FVector(0,0,100));

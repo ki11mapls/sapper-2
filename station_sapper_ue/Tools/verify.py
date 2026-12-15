@@ -30,6 +30,25 @@ for key,group in assets.items():
             assert file.is_file(),file
 for key in ["Valley.umap","BP_Walker.uasset","ABP_Sapper.uasset","Ground/M_Watershed.uasset","Ground/MI_Valley.uasset","Surfaces/M_Patina.uasset"]:
     assert (content/"Station"/key).is_file()
+environment=content/"Environment"
+assert (content/"Archive/Valley_Static.umap").is_file()
+for material in ("M_Landscape_Master","MI_Valley_Landscape"):
+    assert (environment/(material+".uasset")).is_file()
+assert len(list((environment/"Foliage").glob("FT_*.uasset")))>=18
+terrain=root/"TerrainSource"
+samples=883*1261
+assert (terrain/"Valley.r16").stat().st_size==samples*2
+weights=[]
+for name in "Grass Dirt Mud Gravel Moss Concrete".split():
+    assert (environment/"Layers"/("LI_"+name+".uasset")).is_file()
+    assert (environment/"Surfaces"/("PM_"+name+".uasset")).is_file()
+    data=(terrain/(name+".r8")).read_bytes()
+    assert len(data)==samples and max(data)>10
+    weights.append(data)
+assert all(sum(values)==255 for values in zip(*weights))
+roads=json.loads((terrain/"routes.json").read_text())
+assert len(roads)==7 and sum(len(r)-1 for r in roads.values())==215
+print("Verified landscape sources, materials, foliage and splines")
 for name,entry in story["dialogues"].items():
     lines=entry["lines"]
     def visit(i,seen):

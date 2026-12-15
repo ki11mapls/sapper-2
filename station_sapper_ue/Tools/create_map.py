@@ -12,7 +12,7 @@ assets = u.EditorAssetLibrary
 dest = "/Game/Station/Valley"
 if assets.does_asset_exist(dest):
     assert level.load_level(dest)
-    if any(a.get_actor_label()=="Terrain" for a in actors.get_all_level_actors()):
+    if any(a.get_actor_label()=="Terrain" or isinstance(a,u.Landscape) for a in actors.get_all_level_actors()):
         raise RuntimeError("Valley exists. Preserve manual edits before regenerating.")
 else:
     assert level.new_level(dest)

@@ -1,7 +1,9 @@
-param([string]$Build='Saved\Release\Windows')
+param([string]$Build='Saved\Release\Windows',[string]$Output='Reference')
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 $dir=Join-Path $root $Build
+$destination=Join-Path $root $Output
+New-Item -ItemType Directory -Force -Path $destination | Out-Null
 $exe=Join-Path $dir 'Station.exe'
 $images=Join-Path $dir 'Station\Saved\Screenshots\Windows'
 foreach($case in 'Controls','Widgets'){
@@ -30,7 +32,7 @@ foreach($case in 'Controls','Widgets'){
     foreach($n in $frames){
         $file=Get-Item (Join-Path $images "$prefix$n.png")
         if($file.LastWriteTime -lt $start){throw "Stale image $file"}
-        Copy-Item -LiteralPath $file.FullName -Destination "$root\Reference"
+        Copy-Item -LiteralPath $file.FullName -Destination $destination
     }
     foreach($match in $expected){if(!($report -match $match)){throw "$case missing $match"}}
 }
