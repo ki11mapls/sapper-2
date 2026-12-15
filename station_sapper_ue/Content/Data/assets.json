@@ -1317,5 +1317,78 @@
     "SoundWave": [
       "/Game/Station/Audio/cough/cough.cough"
     ]
+  },
+  "Orion": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Orion/Orion/Materials/Edge_trim.Edge_trim",
+      "/Game/Station/Orion/Orion/Materials/Graphite_ABS.Graphite_ABS",
+      "/Game/Station/Orion/Orion/Materials/LCD.LCD",
+      "/Game/Station/Orion/Orion/Materials/Nickel.Nickel",
+      "/Game/Station/Orion/Orion/Materials/Pilot.Pilot",
+      "/Game/Station/Orion/Orion/Materials/Powder_coat.Powder_coat",
+      "/Game/Station/Orion/Orion/Materials/PTT.PTT",
+      "/Game/Station/Orion/Orion/Materials/Recess.Recess",
+      "/Game/Station/Orion/Orion/Materials/Rubber.Rubber",
+      "/Game/Station/Orion/Orion/Materials/Silk.Silk"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Orion/Orion/StaticMeshes/Orion.Orion"
+    ]
+  },
+  "BenchLegs": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/BenchLegs/BenchLegs/Materials/BenchLegs_material_0.BenchLegs_material_0",
+      "/Game/Station/BenchLegs/BenchLegs/Materials/BenchLegs_material_1.BenchLegs_material_1",
+      "/Game/Station/BenchLegs/BenchLegs/Materials/BenchLegs_material_2.BenchLegs_material_2"
+    ],
+    "StaticMesh": [
+      "/Game/Station/BenchLegs/BenchLegs/StaticMeshes/BenchLegs.BenchLegs"
+    ]
+  },
+  "BenchCoat": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/BenchCoat/BenchCoat/Materials/BenchCoat_material_0.BenchCoat_material_0",
+      "/Game/Station/BenchCoat/BenchCoat/Materials/BenchCoat_material_1.BenchCoat_material_1",
+      "/Game/Station/BenchCoat/BenchCoat/Materials/BenchCoat_material_2.BenchCoat_material_2",
+      "/Game/Station/BenchCoat/BenchCoat/Materials/BenchCoat_material_3.BenchCoat_material_3",
+      "/Game/Station/BenchCoat/BenchCoat/Materials/BenchCoat_material_4.BenchCoat_material_4"
+    ],
+    "StaticMesh": [
+      "/Game/Station/BenchCoat/BenchCoat/StaticMeshes/BenchCoat.BenchCoat"
+    ]
+  },
+  "BenchHead": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/BenchHead/BenchHead/Materials/BenchHead_material_0.BenchHead_material_0",
+      "/Game/Station/BenchHead/BenchHead/Materials/BenchHead_material_1.BenchHead_material_1",
+      "/Game/Station/BenchHead/BenchHead/Materials/BenchHead_material_2.BenchHead_material_2",
+      "/Game/Station/BenchHead/BenchHead/Materials/BenchHead_material_3.BenchHead_material_3",
+      "/Game/Station/BenchHead/BenchHead/Materials/BenchHead_material_4.BenchHead_material_4",
+      "/Game/Station/BenchHead/BenchHead/Materials/BenchHead_material_5.BenchHead_material_5",
+      "/Game/Station/BenchHead/BenchHead/Materials/BenchHead_material_6.BenchHead_material_6"
+    ],
+    "StaticMesh": [
+      "/Game/Station/BenchHead/BenchHead/StaticMeshes/BenchHead.BenchHead"
+    ]
+  },
+  "BenchSleeve": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/BenchSleeve/BenchSleeve/Materials/BenchSleeve_material_0.BenchSleeve_material_0"
+    ],
+    "StaticMesh": [
+      "/Game/Station/BenchSleeve/BenchSleeve/StaticMeshes/BenchSleeve.BenchSleeve"
+    ]
+  },
+  "BenchArm": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/BenchArm/BenchArm/Materials/BenchArm_material_0.BenchArm_material_0",
+      "/Game/Station/BenchArm/BenchArm/Materials/BenchArm_material_1.BenchArm_material_1",
+      "/Game/Station/BenchArm/BenchArm/Materials/BenchArm_material_2.BenchArm_material_2",
+      "/Game/Station/BenchArm/BenchArm/Materials/BenchArm_material_3.BenchArm_material_3",
+      "/Game/Station/BenchArm/BenchArm/Materials/BenchArm_material_4.BenchArm_material_4"
+    ],
+    "StaticMesh": [
+      "/Game/Station/BenchArm/BenchArm/StaticMeshes/BenchArm.BenchArm"
+    ]
   }
 }

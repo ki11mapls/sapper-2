@@ -48,19 +48,6 @@ void UStationPanel::NativeOnInitialized()
     };
     Header=Block(false);
     Message=Block(true);
-    Transcript=WidgetTree->ConstructWidget<UBorder>();
-    Transcript->SetBrushColor(FLinearColor(.012f,.026f,.031f,.96f));
-    Transcript->SetPadding(FMargin(32,26));
-    Journal=WidgetTree->ConstructWidget<UTextBlock>();
-    Journal->SetWrapTextAt(780);
-    Journal->SetFont(FCoreStyle::GetDefaultFontStyle("Regular",16));
-    Journal->SetColorAndOpacity(FSlateColor(FLinearColor(.66f,.82f,.75f)));
-    Transcript->SetContent(Journal);
-    auto* Place=Canvas->AddChildToCanvas(Transcript);
-    Place->SetAnchors(FAnchors(.5f,.4f));
-    Place->SetAlignment(FVector2D(.5,.5));
-    Place->SetAutoSize(true);
-    Transcript->SetVisibility(ESlateVisibility::Collapsed);
     for(int I=0;I<3;I++){
         auto* Label=WidgetTree->ConstructWidget<UTextBlock>();
         Label->SetText(FText::FromString(I==1?TEXT("ОСТОРОЖНО!\nМИНЫ"):TEXT("МИНЫ")));
@@ -79,7 +66,9 @@ int32 UStationPanel::NativePaint(const FPaintArgs& Args,const FGeometry& G,const
 {
     Layer=Super::NativePaint(Args,G,Rect,Out,Layer,Style,Enabled);
     auto* P=Cast<AStationWalker>(GetOwningPlayerPawn());
-    if(!P || !(P->Map || (P->Story.Radio && P->Story.Puzzle))) return Layer;
+    if(!P) return Layer;
+    if(P->Story.Radio) return P->PaintRadio(G,Out,Layer);
+    if(!P->Map) return Layer;
     FVector2D Size=G.GetLocalSize(),Mid=Size*.5;
     float W=FMath::Min(Size.X*.66,Size.Y*.77);
     FVector2D Extent(W,W*.7);
@@ -108,17 +97,6 @@ int32 UStationPanel::NativePaint(const FPaintArgs& Args,const FGeometry& G,const
         for(auto B:P->Config->GetArrayField(TEXT("branches"))) if(B->AsObject()->GetNumberField(TEXT("unlock"))<=P->Stage) Path(B->AsObject()->TryGetField(TEXT("points")));
         for(int I=0;I<P->MarkPos.Num();I++) Dot(P->MarkPos[I],P->MarkTypes[I]==3?FLinearColor::Red:FLinearColor::White);
         Dot(P->Foot(),FLinearColor::Yellow);
-    }else{
-        TArray<FVector2D> Target,Result;
-        for(int I=0;I<=320;I++){
-            float T=I/320.f,A=T*2*PI;
-            float V=0;
-            for(int J=0;J<3;J++) V+=P->Story.Bands[J]*FMath::Sin(A*(J+1));
-            Target.Add(Mid+FVector2D((T-.5)*W,(3*FMath::Sin(A*2)-2*FMath::Sin(A*3))*W/36));
-            Result.Add(Mid+FVector2D((T-.5)*W,V*W/36));
-        }
-        Line(Target,FLinearColor::White,2);
-        Line(Result,FLinearColor(.29f,.83f,.65f),3);
     }
     return Layer+1;
 }
@@ -161,15 +139,6 @@ void AStationWalker::HUDTick()
             Story.Mode==TEXT("hud")||Story.Mode==TEXT("bark")?TEXT("R     /     Журнал связи"):TEXT("Пробел     /     Далее");
         Panel->Prompt->SetText(FText::FromString(Help));
     }
-    bool Open=Story.Radio && !Story.Puzzle;
-    Panel->Transcript->SetVisibility(Open?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);
-    if(Open){
-        FString Log=TEXT("РАДИОСВЯЗЬ                 •                 R   Закрыть\n");
-        for(int I=FMath::Max(0,Story.History.Num()-5);I<Story.History.Num();I++) Log+=TEXT("\n")+Story.History[I];
-        Panel->Journal->SetText(FText::FromString(Log));
-    }
-    if(Story.Radio && Story.Puzzle)
-        Info=FString::Printf(TEXT("РАДИОСВЯЗЬ      U   %+.1f      I   %+.1f      O   %+.1f"),Story.Bands[0],Story.Bands[1],Story.Bands[2]);
     for(int I=0;I<Panel->Labels.Num();I++){
         auto* Label=Panel->Labels[I];
         FVector2D At=FVector2D::ZeroVector;

@@ -23,47 +23,73 @@ void AStationWalker::Mark(FVector Point,int Kind)
     MarkPos.Add(Point);
     MarkTypes.Add(Kind);
 }
-static void Segment(UStaticMeshComponent* C,FVector A,FVector B,bool Rod=false)
+void AStationWalker::ReadCursor()
 {
-    C->SetWorldLocation((A+B)*.5);
-    C->SetWorldRotation(Rod?(B-A).Rotation():FRotationMatrix::MakeFromZ(B-A).Rotator());
-    double Length=(B-A).Size()/100;
-    C->SetWorldScale3D(Rod?FVector(Length,1,1):FVector(.032,.032,Length));
+    FVector O,D;
+    bool Projected=false;
+#if !UE_BUILD_SHIPPING
+    if(TestFrame){
+        int X,Y; PC->GetViewportSize(X,Y);
+        Projected=PC->DeprojectScreenPositionToWorld(X*(TestFrame<60?.25:.75),Y*.5,O,D);
+    }else
+#endif
+    Projected=PC->DeprojectMousePositionToWorld(O,D);
+    if(!Projected || D.Z>=-.001) return;
+    const FVector P=Foot();
+    if(!Perspective) O+=D*((P.Z+400-O.Z)/D.Z);
+    const double Reach=FMath::Clamp((P.Z-O.Z)/D.Z,0.,4000.);
+    FHitResult H;
+    Pointer=GetWorld()->LineTraceSingleByChannel(H,O,O+D*FMath::Max(2000.,Reach+500),ECC_Visibility,
+        FCollisionQueryParams(SCENE_QUERY_STAT(StationCursor),false,this)) ? H.ImpactPoint : O+D*Reach;
+    HasPointer=true;
 }
 void AStationWalker::EquipmentTick(float Dt)
 {
     auto Key=[this](FKey K){return (TestInput==1 && K==EKeys::LeftMouseButton)||PC->WasInputKeyJustPressed(K);};
     auto Held=[this](FKey K){return PC->IsInputKeyDown(K);};
-    bool Scan=Active() && (Tool==1||Held(EKeys::SpaceBar)||Held(EKeys::RightMouseButton));
-    Probe->SetVisibility(Scan);
-    Stem->SetVisibility(Scan);
-    Hook->SetVisibility(Tool==4 && !Scan);
+    const bool PreviousScan=Scan;
+    const bool Stow=(Held(EKeys::LeftShift)||Held(EKeys::RightShift)) && GetVelocity().Size2D()>1;
+    Scan=Active() && !Stow && (Tool==1||Held(EKeys::SpaceBar)||Held(EKeys::RightMouseButton));
+
+    Hook->SetVisibility(Active() && Tool==4 && !Scan);
     Cable->SetVisibility(false);
     FVector P=Foot(),Hand=P+FVector(0,0,105)+GetActorForwardVector()*31+GetActorRightVector()*26;
     const FVector Palm=GetMesh()->GetSocketLocation(TEXT("mixamorig_RightHand"));
     if(Palm.Z>P.Z+45 && Palm.Z<P.Z+165 && FVector::Dist2D(P,Palm)<110)
-        Hand=Palm+GetActorForwardVector()*10.5;
+        Hand=Palm-FVector(0,0,6.5);
     Hook->SetWorldLocation(Hand);
     if(!Active()) return;
-    FHitResult HitResult;
+
     FCollisionQueryParams Params(SCENE_QUERY_STAT(StationCursor),false,this);
-    FVector Origin,Ray;
-    if(!TestInput && PC->DeprojectMousePositionToWorld(Origin,Ray) && GetWorld()->LineTraceSingleByChannel(HitResult,Origin,Origin+Ray*30000,ECC_Visibility,Params))
-        Pointer=HitResult.ImpactPoint;
     FVector Aim=(Pointer-P).GetSafeNormal2D();
-    if((Scan||Phase==EThrow::Charge) && !Aim.IsNearlyZero() && GetVelocity().Size2D()<5)
-        SetActorRotation(FMath::RInterpTo(GetActorRotation(),Aim.Rotation(),Dt,10));
+    if((!HasPointer && !TestInput) || FVector::Dist2D(Pointer,P)<10) Aim=GetActorForwardVector();
+    if(Scan){
+        float Radius=FMath::Clamp(float(FVector::Dist2D(Pointer,P)),118.f,167.f);
+        SweepDistance=PreviousScan?FMath::FInterpConstantTo(SweepDistance,Radius,Dt,165):Radius;
+        Sweep=PreviousScan?FMath::RInterpConstantTo(Sweep.Rotation(),Aim.Rotation(),Dt,298).Vector():Aim;
+        Aim=Sweep.RotateAngleAxis(4.87*FMath::Sin(GetWorld()->TimeSeconds*2.35),FVector::UpVector);
+
+    }
+    if(!TestInput && (Phase==EThrow::Ready || Phase==EThrow::Charge)){
+        FVector LookAt=HasPointer?Aim:GetVelocity().GetSafeNormal2D();
+        if(!LookAt.IsNearlyZero()) SetActorRotation(FMath::RInterpTo(GetActorRotation(),LookAt.Rotation(),Dt,12));
+    }
     auto Ground=[&](FVector Point)->FVector{
         FHitResult H;
         if(GetWorld()->LineTraceSingleByChannel(H,Point+FVector(0,0,190),Point-FVector(0,0,350),ECC_Visibility,Params)) return H.ImpactPoint;
         return Point;
     };
-    FVector Tip=Ground(P+Aim*FMath::Clamp(FVector::Dist2D(Pointer,P),65.,138.));
+    FVector Tip=Ground(P+Aim*(Scan?SweepDistance:FMath::Clamp(FVector::Dist2D(Pointer,P),65.,138.)));
+    const bool Reachable=FMath::Abs(Tip.Z-P.Z)<65 &&
+        !GetWorld()->LineTraceTestByChannel(P+FVector(0,0,65),Tip+FVector(0,0,18),ECC_Visibility,Params);
     Strength=0;
-    if(Scan){
-        FVector B=Tip+FVector(0,0,17);
-        Probe->SetWorldLocation(B);
-        Segment(Stem,Hand,B,true);
+    if(Scan && !Reachable){
+        // Keep the tool carried in front of the body instead of targeting the top of a wall.
+        TipPoint=P+Aim*118;
+        SweepDistance=118;
+    }
+    if(Scan && Reachable){
+        TipPoint=Tip;
         for(auto V:Scene->GetArrayField(TEXT("targets")))
             Strength=FMath::Max(Strength,float(1-FVector::Dist(Tip,Vector(V->AsArray()[0]))/165));
         Beep-=Dt;
@@ -74,13 +100,19 @@ void AStationWalker::EquipmentTick(float Dt)
     }
     if(Key(EKeys::X)){
         for(int I=Flags.Num()-1;I>=0;--I) if(FVector::Dist(MarkPos[I],Tip)<100){
+            if(I==Flags.Num()-1) PlaceTime=1;
             Flags[I]->DestroyComponent();
             Flags.RemoveAt(I); MarkPos.RemoveAt(I); MarkTypes.RemoveAt(I); break;
         }
     }
-    if((Tool==2||Tool==3) && (Key(EKeys::LeftMouseButton)||Key(EKeys::F))){
+    if(Reachable && (Tool==2||Tool==3) && (Key(EKeys::LeftMouseButton)||Key(EKeys::F))){
         if(!GetWorld()->LineTraceTestByChannel(Hand,Tip+FVector(0,0,15),ECC_Visibility,Params)){
+            if(!Flags.IsEmpty() && PlaceTime<1){
+                Flags.Last()->SetVisibility(true);
+                Flags.Last()->SetWorldLocation(MarkPos.Last());
+            }
             Mark(Tip,Tool);
+            PlaceTime=0;
             Sound(TEXT("flag0"),Tip);
         }
     }
@@ -120,7 +152,7 @@ void AStationWalker::EquipmentTick(float Dt)
         if(T>=1){ Next(Locked>=0?EThrow::Pull:EThrow::Return); Sound(TEXT("land0"),End); }
     }else if(Phase==EThrow::Pull){
         End=Landing;
-        if(Key(EKeys::LeftMouseButton)||Key(EKeys::MouseScrollDown)){ Pulls++; Sound(TEXT("tug0"),End); }
+        if(Key(EKeys::LeftMouseButton)||Key(EKeys::MouseScrollDown)){ Pulls++; Effort=1; Sound(TEXT("tug0"),End); }
         if(Pulls>=PullCount || Clock>=3.2f){Next(EThrow::Return);Sound(TEXT("rope0"),End);}
     }else if(Phase==EThrow::Return){
         End=FMath::Lerp(Landing,Hand,FMath::SmoothStep(0.f,.55f,Clock));
@@ -134,7 +166,7 @@ void AStationWalker::EquipmentTick(float Dt)
         }
     }
     Hook->SetWorldLocation(End);
-    if(FVector::Dist(Hand,End)>2){ Cable->SetVisibility(true); Segment(Cable,Hand,End); }
+    if(FVector::Dist(Hand,End)>2){ Cable->SetVisibility(true); Cable->SetWorldLocation((Hand+End)*.5); Cable->SetWorldRotation(FRotationMatrix::MakeFromZ(End-Hand).Rotator()); Cable->SetWorldScale3D(FVector(.032,.032,FVector::Dist(Hand,End)/100)); }
 }
 void AStationWalker::Checkpoint()
 {
@@ -161,6 +193,7 @@ void AStationWalker::Retry()
     for(auto C:Flags) C->DestroyComponent();
     Flags.Reset(); MarkPos.Reset(); MarkTypes.Reset();
     for(int I=0;I<SavedPos.Num();I++) Mark(SavedPos[I],SavedTypes[I]);
+    PlaceTime=1; Scan=false; ScanWeight=0;
     Failed=false; Tool=4; Phase=EThrow::Ready;
     SetActorLocation(Spawn);
     CameraTick(0);

@@ -37,7 +37,11 @@ switch($Task){
             ffmpeg -loglevel error -y -i $_.FullName -c:a pcm_s16le "$PSScriptRoot\Saved\Scene\$($_.BaseName).wav"
             Assert-StationExit
         }
-        foreach($script in 'import_assets','mesh_settings','create_map','ground','instances','patina','animation','staging'){
+        & $Godot --headless --path "$PSScriptRoot\.." --script station_sapper_ue/Tools/orion.gd
+        Assert-StationExit
+        & $Godot --headless --path "$PSScriptRoot\.." --script station_sapper_ue/Tools/bench.gd
+        Assert-StationExit
+        foreach($script in 'import_assets','mesh_settings','create_map','ground','instances','patina','animation','staging','orion','bench'){
             & $editor $project -run=pythonscript "-script=$PSScriptRoot\Tools\$script.py" -nullrhi -unattended -nop4 -NoSound -NoShaderCompile -corelimit=3
             Assert-StationExit
         }

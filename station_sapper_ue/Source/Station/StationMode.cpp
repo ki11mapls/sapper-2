@@ -19,6 +19,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "EngineUtils.h"
 #include "UnrealClient.h"
+#include "InputKeyEventArgs.h"
 
 using namespace StationData;
 AStationMode::AStationMode(){ DefaultPawnClass=AStationWalker::StaticClass(); }
@@ -27,12 +28,13 @@ void AStationMode::InitGame(const FString& MapName,const FString& Options,FStrin
     Super::InitGame(MapName,Options,Error);
     if(auto* BP=LoadClass<AStationWalker>(nullptr,TEXT("/Game/Station/BP_Walker.BP_Walker_C"))) DefaultPawnClass=BP;
 }
-AStationWalker::AStationWalker()
+AStationWalker::AStationWalker(const FObjectInitializer& Init)
+    : Super(Init.SetDefaultSubobjectClass<UStationBody>(ACharacter::MeshComponentName))
 {
     PrimaryActorTick.bCanEverTick=true;
     GetCapsuleComponent()->InitCapsuleSize(32,90);
     bUseControllerRotationYaw=false;
-    GetCharacterMovement()->bOrientRotationToMovement=true;
+    GetCharacterMovement()->bOrientRotationToMovement=false;
     GetCharacterMovement()->RotationRate=FRotator(0,600,0);
     GetCharacterMovement()->MaxStepHeight=46;
     GetMesh()->SetRelativeLocation(FVector(0,0,-90));
@@ -94,8 +96,11 @@ void AStationWalker::BeginPlay()
     UE_LOG(LogTemp,Display,TEXT("Sapper bounds %s"),*GetMesh()->Bounds.BoxExtent.ToString());
     Populate();
     FFileHelper::LoadFileToArray(Surfaces,*(FPaths::ProjectContentDir()/TEXT("Data/steps.bin")));
-    for(auto* Item:{&OperatorBody,&Bike,&Boards}){
-        *Item=Piece(Item==&OperatorBody?TEXT("OperatorSeat"):Item==&Bike?TEXT("Roadster"):TEXT("Boards"));
+    for(const TCHAR* Part:{TEXT("BenchLegs"),TEXT("BenchCoat"),TEXT("BenchHead"),TEXT("BenchSleeve"),TEXT("BenchArm")})
+        Bench.Add(Piece(Part));
+    DirectOperator(0);
+    for(auto* Item:{&Bike,&Boards}){
+        *Item=Piece(Item==&Bike?TEXT("Roadster"):TEXT("Boards"));
         (*Item)->SetWorldRotation(FRotator(0,90,0));
     }
     for(auto V:Scene->GetArrayField(TEXT("goals"))) Goals.Add(Vector(V));
@@ -110,6 +115,17 @@ void AStationWalker::BeginPlay()
     Cable=Piece(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
     Probe=Piece(TEXT("KitCoil"));
     Stem=Piece(TEXT("KitStem"));
+    Grip=Piece(TEXT("KitGrip"));
+    Crossbar=Piece(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+    Support=Piece(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+    for(auto* Handle:{Crossbar.Get(),Support.Get()}){
+        Handle->SetMaterial(0,Grip->GetMaterial(0));
+        Handle->SetVisibility(false);
+    }
+    GetCharacterMovement()->bOrientRotationToMovement=false;
+    GetCharacterMovement()->MaxWalkSpeed=WalkSpeed;
+    GetMesh()->VisibilityBasedAnimTickOption=EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+    GetMesh()->AddTickPrerequisiteActor(this);
     Spawn=GetActorLocation();
     Checkpoint();
     CameraTick(0);
@@ -138,7 +154,7 @@ void AStationWalker::CameraTick(float Dt)
     }else if(Story.Id==TEXT("operator")){
         Focus=FMath::Lerp(FVector(9593,14414,3057),P,.4)+FVector(0,0,32);
         Forward=FVector(345,-250,-148); Frame=450*Zoom; Range=Perspective?500:960;
-        if(Story.Line && Str(Story.Line,TEXT("animation"))==TEXT("road")){
+        if(Story.Line && Str(Story.Line,TEXT("animation"))==TEXT("road") && GestureTime<3.6f){
             Focus=FVector(12600,14100,2900); Forward=FVector(1100,-500,-900);
             Frame=1200*Zoom; Range=Perspective?684:2400;
         }
@@ -201,18 +217,16 @@ void AStationWalker::InputTick(float Dt)
         Story.Radio=!Story.Radio;
         if(Story.Radio && Story.Id==TEXT("call") && Story.Index==0) Story.Advance();
     }
+    bool InRadio=Story.Radio;
+    RadioInput(Dt);
+    if(InRadio){ OpenLast=Story.Radio; return; }
     if(Story.Mode==TEXT("hud") && Story.Line && Story.Line->HasField(TEXT("choices"))){
         int Option=Key(EKeys::U)?0:Key(EKeys::I)?1:Key(EKeys::O)?2:-1;
         if(Option>=0){ Story.Advance(Option); return; }
     }
     int Choice=Key(EKeys::One)?0:Key(EKeys::Two)?1:Key(EKeys::Three)?2:Key(EKeys::Four)?3:-1;
     if(Story.Locked()){
-        if(Story.Radio && Key(EKeys::Escape)) Story.Radio=false;
-        if(Story.Puzzle && Story.Radio){
-            FKey Keys[]={EKeys::U,EKeys::I,EKeys::O};
-            for(int I=0;I<3;I++) if(PC->IsInputKeyDown(Keys[I])) Story.Bands[I]=FMath::Clamp(Story.Bands[I]+(PC->IsInputKeyDown(EKeys::LeftShift)?-2:2)*Dt,-4.f,4.f);
-        }
-        if((!Story.Radio || Story.Mode==TEXT("radio")) && (Key(EKeys::SpaceBar)||Key(EKeys::Enter)||Choice>=0||Key(EKeys::LeftMouseButton))){
+        if(Story.Mode!=TEXT("radio") && (Key(EKeys::SpaceBar)||Key(EKeys::Enter)||Choice>=0||Key(EKeys::LeftMouseButton))){
             Story.Advance(Choice); Sound(TEXT("click0"),Foot());
         }
         return;
@@ -235,19 +249,27 @@ void AStationWalker::Tick(float Dt)
     if(!PC || !Panel) return;
     InputTick(Dt);
     CameraTick(Dt);
+    if(Active()) ReadCursor();
+    else Scan=false;
     if(!Paused && !Settings && !Map && !Failed){
         EquipmentTick(Dt);
         MissionTick(Dt);
     }
     float Speed=GetVelocity().Size2D();
-    RunTime=Active() && Tool!=1 && Speed>1 && PC->IsInputKeyDown(EKeys::LeftShift)?RunTime+Dt:0;
-    GetCharacterMovement()->MaxWalkSpeed=RunTime>0?FMath::Lerp(314.6f,SprintSpeed,FMath::SmoothStep(.45f,.9f,RunTime)):WalkSpeed;
+    const bool Shift=PC->IsInputKeyDown(EKeys::LeftShift)||PC->IsInputKeyDown(EKeys::RightShift);
+    Sprinting=Active() && Shift && Phase==EThrow::Ready && !Scan;
+    RunTime=Sprinting && Speed>1?RunTime+Dt:0;
+    GetCharacterMovement()->MaxWalkSpeed=Sprinting?FMath::Lerp(314.6f,SprintSpeed,FMath::SmoothStep(.45f,.9f,RunTime)):WalkSpeed;
     int Next=Speed<12?0:Speed<250?2:1;
-    float Rate=Next==0?1:Next==2?Speed/140:Speed*.7f/263.4f;
+    float Rate=FMath::Clamp(Next==0?1.f:Next==2?Speed/140:Speed*.7f/263.4f,.08f,1.8f);
+    UpdatePose(Dt,Speed);
     auto* Anim=GetMesh()->GetAnimInstance();
-    if(Next!=Clip){
+    if(Next!=Clip || (UseGraph && Anim && Motion && !Anim->Montage_IsActive(Motion))){
+        float Cycle=0;
+        if(Clip>0 && Next>0 && Anim && Motion)
+            Cycle=FMath::Fmod(Anim->Montage_GetPosition(Motion)/Clips[Clip]->GetPlayLength(),1.f);
         if(UseGraph && Anim){
-            Motion=Anim->PlaySlotAnimationAsDynamicMontage(Clips[Next],TEXT("DefaultSlot"),Clip<0?0.f:.16f,.16f,Rate,10000);
+            Motion=Anim->PlaySlotAnimationAsDynamicMontage(Clips[Next],TEXT("DefaultSlot"),Clip<0?0.f:.16f,.16f,Rate,10000,-1.f,Cycle*Clips[Next]->GetPlayLength());
             if(!Motion) UseGraph=false;
         }
         if(!UseGraph) GetMesh()->PlayAnimation(Clips[Next],true);
@@ -260,9 +282,11 @@ void AStationWalker::Tick(float Dt)
         auto Offset=Vector(Scene->GetObjectField(TEXT("actors"))->Values[TEXT("operator")])-Foot();
         SetActorRotation(FMath::RInterpTo(GetActorRotation(),Offset.GetSafeNormal2D().Rotation(),Dt,6));
     }
+    DirectOperator(Dt);
     Mix(Dt,Speed);
     HUDTick();
 #if !UE_BUILD_SHIPPING
+    if(FParse::Param(FCommandLine::Get(),TEXT("StationControls"))) ControlTest();
     if(FParse::Param(FCommandLine::Get(),TEXT("StationRoute"))) RouteTest();
     if(FParse::Param(FCommandLine::Get(),TEXT("StationReview")))
     {
@@ -304,7 +328,18 @@ void AStationWalker::Tick(float Dt)
             if(!Story.Puzzle) Story.Advance();
             Story.Radio=true;
         }
-        if(Frame==160){Story.Bands[0]=0;Story.Bands[1]=3;Story.Bands[2]=-2;Story.Advance();}
+        if(Frame>=140 && Frame<=145){
+            TestFrame=Frame;
+            PC->InputKey(FInputKeyEventArgs(nullptr,INPUTDEVICEID_NONE,EKeys::LeftMouseButton,
+                Frame%2?IE_Released:IE_Pressed,FPlatformTime::Cycles64()));
+        }
+        if(Frame==152){
+            UE_LOG(LogTemp,Display,TEXT("RADIO fit=%.2f"),Story.Score());
+            TestFrame=0;
+        }
+        if(Frame==160 || Frame==161) PC->InputKey(FInputKeyEventArgs(nullptr,INPUTDEVICEID_NONE,EKeys::Enter,
+            Frame==160?IE_Pressed:IE_Released,FPlatformTime::Cycles64()));
+        if(Frame==180) UE_LOG(LogTemp,Display,TEXT("RADIO accepted=%d"),Story.Events.Contains(TEXT("signal_restored")));
         if(Frame==320){Story.Radio=false; Map=true;}
         if(Frame%160==130) FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("Widget%d.png"),Frame/160),true,false);
         if(Frame==480) FPlatformMisc::RequestExit(false);
@@ -331,6 +366,14 @@ void AStationWalker::Tick(float Dt)
             if(Stop==5) SetActorLocation(Vector(Scene->GetObjectField(TEXT("markers"))->Values[TEXT("MARKER_PUMP_HALL")])+FVector(0,0,96));
             CameraTick(0);
         }
+        if(Frame/240==4 && Frame%240==85){
+            for(int I=0;I<40 && Story.Id==TEXT("operator") && Story.Line;I++){
+                if(Str(Story.Line,TEXT("animation"))==TEXT("surprise")) break;
+                Story.Advance(Story.Line->HasField(TEXT("choices"))?0:-1);
+            }
+        }
+        if(Frame/240==4 && Frame%240==112)
+            FScreenshotRequest::RequestScreenshot(TEXT("Reaction.png"),true,false);
         if(Frame%240==220)
             FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("Tour%d.png"),Frame/240),true,false);
     }
