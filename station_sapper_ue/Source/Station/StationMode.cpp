@@ -1,0 +1,249 @@
+#include "StationMode.h"
+#include "Camera/CameraComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "Components/SpotLightComponent.h"
+#include "Components/HierarchicalInstancedStaticMeshComponent.h"
+#include "Misc/ConfigCacheIni.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Animation/AnimSequence.h"
+#include "Engine/SkeletalMesh.h"
+#include "Engine/LocalPlayer.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/GameUserSettings.h"
+#include "EnhancedInputComponent.h"
+#include "EnhancedInputSubsystems.h"
+#include "InputMappingContext.h"
+#include "InputAction.h"
+#include "Kismet/GameplayStatics.h"
+#include "EngineUtils.h"
+#include "UnrealClient.h"
+
+using namespace StationData;
+AStationMode::AStationMode(){ DefaultPawnClass=AStationWalker::StaticClass(); }
+void AStationMode::InitGame(const FString& MapName,const FString& Options,FString& Error)
+{
+    Super::InitGame(MapName,Options,Error);
+    if(auto* BP=LoadClass<AStationWalker>(nullptr,TEXT("/Game/Station/BP_Walker.BP_Walker_C"))) DefaultPawnClass=BP;
+}
+AStationWalker::AStationWalker()
+{
+    PrimaryActorTick.bCanEverTick=true;
+    GetCapsuleComponent()->InitCapsuleSize(32,90);
+    bUseControllerRotationYaw=false;
+    GetCharacterMovement()->bOrientRotationToMovement=true;
+    GetCharacterMovement()->RotationRate=FRotator(0,600,0);
+    GetCharacterMovement()->MaxStepHeight=46;
+    GetMesh()->SetRelativeLocation(FVector(0,0,-90));
+    View=CreateDefaultSubobject<UCameraComponent>(TEXT("StationCamera"));
+    View->SetupAttachment(RootComponent);
+    View->SetAbsolute(true,true,true);
+    View->SetRelativeRotation(FRotator(-43,-21,0));
+    View->bConstrainAspectRatio=false;
+    Torch=CreateDefaultSubobject<USpotLightComponent>(TEXT("Torch"));
+    Torch->SetupAttachment(RootComponent);
+    Torch->SetRelativeLocation(FVector(38,20,32));
+    Torch->SetRelativeRotation(FRotator(-16,0,0));
+    Torch->SetIntensity(6000);
+    Torch->SetVisibility(false);
+}
+void AStationWalker::SetupPlayerInputComponent(UInputComponent* Input)
+{
+    Super::SetupPlayerInputComponent(Input);
+    PC=CastChecked<APlayerController>(Controller);
+    PC->SetShowMouseCursor(true);
+    PC->SetInputMode(FInputModeGameAndUI().SetHideCursorDuringCapture(false));
+    Mapping=NewObject<UInputMappingContext>(this);
+    auto Bind=[&](FKey Key,FVector Direction){
+        UInputAction* Action=NewObject<UInputAction>(Mapping);
+        Mapping->MapKey(Action,Key);
+        CastChecked<UEnhancedInputComponent>(Input)->BindAction(Action,ETriggerEvent::Triggered,this,&AStationWalker::Move,Direction);
+    };
+    FVector F=FRotator(0,-21,0).Vector(),R=FRotator(0,69,0).Vector();
+    Bind(EKeys::W,F); Bind(EKeys::S,-F); Bind(EKeys::A,-R); Bind(EKeys::D,R);
+    ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PC->GetLocalPlayer())->AddMappingContext(Mapping,0);
+}
+void AStationWalker::Move(const FInputActionValue&,FVector Direction)
+{
+    if(Active() && Phase==EThrow::Ready) AddMovementInput(Direction);
+}
+void AStationWalker::BeginPlay()
+{
+    Super::BeginPlay();
+    Scene=Read(TEXT("world.json"));
+    GConfig->GetBool(TEXT("StationCamera"),TEXT("Perspective"),Perspective,GGameUserSettingsIni);
+    GConfig->GetFloat(TEXT("StationCamera"),TEXT("Distance"),Distance,GGameUserSettingsIni);
+    GConfig->GetFloat(TEXT("StationCamera"),TEXT("Zoom"),Zoom,GGameUserSettingsIni);
+    Config=Read(TEXT("free.json"));
+    Story.Script=Read(TEXT("station.json"));
+    Story.Start(TEXT("van"));
+    GetMesh()->SetSkeletalMeshAsset(LoadObject<USkeletalMesh>(nullptr,*Path(TEXT("Sapper"),TEXT("SkeletalMesh"))));
+    for(int I=0;I<3;I++) Clips.Add(LoadObject<UAnimSequence>(nullptr,*Path(TEXT("Sapper"),TEXT("AnimSequence"),I)));
+    UE_LOG(LogTemp,Display,TEXT("Sapper bounds %s"),*GetMesh()->Bounds.BoxExtent.ToString());
+    Populate();
+    for(auto V:Scene->GetArrayField(TEXT("goals"))) Goals.Add(Vector(V));
+    for(auto V:Scene->GetArrayField(TEXT("targets"))) if(V->AsArray()[1]->AsNumber()>0) Targets.Add(Vector(V->AsArray()[0]));
+    for(auto V:Scene->GetArrayField(TEXT("props"))){
+        auto* Prop=Piece(FString::Printf(TEXT("KitRelic%d"),Relics.Num()<3?0:Relics.Num()<6?1:2));
+        Prop->SetWorldLocation(Vector(V));
+        Prop->SetWorldScale3D(FVector(.7));
+        Relics.Add(Prop);
+    }
+    Hook=Piece(TEXT("KitGrapple"));
+    Cable=Piece(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+    Probe=Piece(TEXT("KitCoil"));
+    Stem=Piece(TEXT("KitStem"));
+    Spawn=GetActorLocation();
+    Checkpoint();
+    CameraTick(0);
+    Panel=CreateWidget<UStationPanel>(GetWorld(),UStationPanel::StaticClass());
+    Panel->AddToViewport();
+    Panel->SetVisibility(ESlateVisibility::HitTestInvisible);
+    Light(0);
+    UE_LOG(LogTemp,Display,TEXT("STATION_READY %s"),*Spawn.ToString());
+}
+void AStationWalker::CameraTick(float Dt)
+{
+    FVector P=Foot();
+    bool Indoor=P.Y>14685 && P.Y<15915 && P.X>10240 && P.X<11210;
+    if(Indoor!=Inside){
+        Inside=Indoor;
+        for(TActorIterator<AActor> I(GetWorld());I;++I) if(I->ActorHasTag(TEXT("Cutaway"))) I->SetActorHiddenInGame(Inside);
+    }
+    float Frame=(Indoor?900.f:1500.f)-(Story.Mode==TEXT("talk")?180:0);
+    float Alpha=Dt<=0?1:1-FMath::Exp(-FollowRate*Dt);
+    FVector Focus=GetActorLocation(), Forward=FRotator(-43,-21,0).Vector();
+    float Range=Perspective?Distance*Frame/1500:5000;
+    if(Poles) Poles->SetVisibility(Story.Id!=TEXT("van"));
+    if(Story.Id==TEXT("van")){
+        Focus=FVector(1765,2655,186); Forward=Focus-FVector(1450,2980,354);
+        Frame=510*Zoom; Range=Perspective?450:1700;
+    }else if(Story.Id==TEXT("operator")){
+        Focus=FMath::Lerp(FVector(9593,14414,3057),P,.4)+FVector(0,0,32);
+        Forward=FVector(345,-250,-148); Frame=450*Zoom; Range=Perspective?500:900;
+    }else if(Story.Done()){
+        Focus=FVector(10500,15300,3200); Forward=Focus-FVector(9300,14500,3500);
+        Frame=1000*Zoom; Range=2400;
+    }
+    View->SetWorldRotation(FMath::Lerp(View->GetComponentRotation(),Forward.Rotation(),Alpha));
+    FVector Target=Focus-Forward.GetSafeNormal()*Range;
+    CameraPos=FMath::Lerp(CameraPos,Target,Alpha);
+    View->SetWorldLocation(CameraPos);
+    View->SetAutoCalculateOrthoPlanes(false);
+    View->SetUpdateOrthoPlanes(false);
+    View->SetOrthoNearClipPlane(2);
+    View->SetOrthoFarClipPlane(18000);
+    View->SetProjectionMode(Perspective?ECameraProjectionMode::Perspective:ECameraProjectionMode::Orthographic);
+    int W=1920,H=1080;
+    if(PC) PC->GetViewportSize(W,H);
+    float Aspect=H>0?float(W)/H:16.f/9;
+    View->SetOrthoWidth(FMath::Lerp(View->OrthoWidth,Frame/Zoom*Aspect,Alpha));
+    View->SetFieldOfView(2*FMath::RadiansToDegrees(FMath::Atan(Aspect)));
+}
+void AStationWalker::InputTick(float Dt)
+{
+    auto Key=[this](FKey K){return PC->WasInputKeyJustPressed(K);};
+    if(Key(EKeys::V)) Light(Look+1);
+    if(Key(EKeys::F10)) Debug=!Debug;
+    if(Debug){
+        if(Key(EKeys::F1)) Immune=!Immune;
+        if(Key(EKeys::F2)) Shapes=!Shapes;
+        if(Key(EKeys::F3)) Retry();
+        if(Key(EKeys::F4)) UGameplayStatics::OpenLevel(this,TEXT("Valley"));
+    }
+    if(Key(EKeys::F6)||Key(EKeys::F7)||Key(EKeys::F8)){
+        auto* G=UGameUserSettings::GetGameUserSettings();
+        G->SetOverallScalabilityLevel(Key(EKeys::F6)?0:Key(EKeys::F7)?1:2);
+        G->ApplyNonResolutionSettings();
+    }
+    if(Story.Done()){ if(Key(EKeys::Enter)) UGameplayStatics::OpenLevel(this,TEXT("Valley")); return; }
+    if(Failed){ Delay-=Dt; if(Delay<=0 && (Key(EKeys::R)||Key(EKeys::Enter))) Retry(); return; }
+    if(Settings){
+        if(Key(EKeys::K)||Key(EKeys::Enter)){
+            Settings=false;
+            GConfig->SetBool(TEXT("StationCamera"),TEXT("Perspective"),Perspective,GGameUserSettingsIni);
+            GConfig->SetFloat(TEXT("StationCamera"),TEXT("Distance"),Distance,GGameUserSettingsIni);
+            GConfig->SetFloat(TEXT("StationCamera"),TEXT("Zoom"),Zoom,GGameUserSettingsIni);
+            GConfig->Flush(false,GGameUserSettingsIni);
+        }
+        if(Key(EKeys::Escape)){
+            Settings=false; Perspective=false; Distance=500; Zoom=1.5;
+            GConfig->GetBool(TEXT("StationCamera"),TEXT("Perspective"),Perspective,GGameUserSettingsIni);
+            GConfig->GetFloat(TEXT("StationCamera"),TEXT("Distance"),Distance,GGameUserSettingsIni);
+            GConfig->GetFloat(TEXT("StationCamera"),TEXT("Zoom"),Zoom,GGameUserSettingsIni);
+        }
+        if(Key(EKeys::One)){Perspective=false;Zoom=1.5;}
+        if(Key(EKeys::Two)){Perspective=true;Distance=500;}
+        float Wheel=PC->GetInputAnalogKeyState(EKeys::MouseWheelAxis);
+        if(Perspective) Distance=FMath::Clamp(Distance-Wheel*40,220.f,1600.f);
+        else Zoom=FMath::Clamp(Zoom+Wheel*.1f,.5f,3.f);
+        return;
+    }
+    if(Key(EKeys::R) && !Paused && !Map && Story.Mode!=TEXT("talk")) Story.Radio=!Story.Radio;
+    int Choice=Key(EKeys::One)?0:Key(EKeys::Two)?1:Key(EKeys::Three)?2:Key(EKeys::Four)?3:-1;
+    if(Story.Locked()){
+        if(Story.Radio && Key(EKeys::Escape)) Story.Radio=false;
+        if(Story.Puzzle && Story.Radio){
+            FKey Keys[]={EKeys::U,EKeys::I,EKeys::O};
+            for(int I=0;I<3;I++) if(PC->IsInputKeyDown(Keys[I])) Story.Bands[I]=FMath::Clamp(Story.Bands[I]+(PC->IsInputKeyDown(EKeys::LeftShift)?-2:2)*Dt,-4.f,4.f);
+        }
+        if(Key(EKeys::SpaceBar)||Key(EKeys::Enter)||Choice>=0){ Story.Advance(Choice); Sound(TEXT("click0"),Foot()); }
+        return;
+    }
+    if(Key(EKeys::Escape)){if(Map) Map=false; else Paused=!Paused;}
+    if(Key(EKeys::K)) Settings=true;
+    if(!Paused && (Key(EKeys::M)||Key(EKeys::Tab))) Map=!Map;
+    if(!Active()){ Phase=EThrow::Ready; return; }
+    if(Key(EKeys::H)) ShowSignal=!ShowSignal;
+    if(Key(EKeys::L)) Torch->ToggleVisibility();
+    if(Choice>=0){Tool=Choice+1;Phase=EThrow::Ready;}
+    if(Key(EKeys::E) && Story.Events.Contains(TEXT("yard_reached")) && FVector::Dist(Foot(),Vector(Scene->GetObjectField(TEXT("actors"))->Values[TEXT("operator")]))<330) Story.Start(TEXT("operator"));
+}
+void AStationWalker::Tick(float Dt)
+{
+    Super::Tick(Dt);
+    if(!PC || !Panel) return;
+    InputTick(Dt);
+    CameraTick(Dt);
+    if(!Paused && !Settings && !Map && !Failed){
+        EquipmentTick(Dt);
+        MissionTick(Dt);
+    }
+    float Speed=GetVelocity().Size2D();
+    RunTime=Active() && Tool!=1 && Speed>1 && PC->IsInputKeyDown(EKeys::LeftShift)?RunTime+Dt:0;
+    GetCharacterMovement()->MaxWalkSpeed=RunTime>0?FMath::Lerp(314.6f,SprintSpeed,FMath::SmoothStep(.45f,.9f,RunTime)):WalkSpeed;
+    int Next=Speed<12?0:Speed<250?2:1;
+    if(Next!=Clip){ Clip=Next; GetMesh()->PlayAnimation(Clips[Clip],true); }
+    GetMesh()->SetPlayRate(Clip==0?1:Clip==2?Speed/140:Speed*.7f/263.4f);
+    if((Step+=Speed*Dt)>88){ Step=0; Sound(FString::Printf(TEXT("%s%d"),Inside?TEXT("concrete"):TEXT("dirt"),FMath::RandHelper(5)),Foot()); }
+    HUDTick();
+#if !UE_BUILD_SHIPPING
+    if(FParse::Param(FCommandLine::Get(),TEXT("StationRoute"))) RouteTest();
+    if(FParse::Param(FCommandLine::Get(),TEXT("StationReview")))
+    {
+        static int Frame=0;
+        static double Start=0;
+        if(GetWorld()->GetTimeSeconds()<18) return;
+        ++Frame;
+        if(Frame==90) Start=FPlatformTime::Seconds();
+        if(Frame==150 || Frame==270 || Frame==390 || Frame==510)
+        {
+            UE_LOG(LogTemp,Display,TEXT("REVIEW frame=%d position=%s look=%d"),Frame,*Foot().ToString(),Look);
+            FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("View%d.png"),Frame),true,false);
+        }
+        if(Frame==175) Light(1);
+        if(Frame==295) Light(2);
+        if(Frame==420){
+            UE_LOG(LogTemp,Display,TEXT("REVIEW FPS %.2f"),330/(FPlatformTime::Seconds()-Start));
+            Light(0);
+            for(int I=0;I<70 && Story.Line;I++){
+                Story.Radio=Story.Mode==TEXT("radio");
+                Story.Bands[0]=0; Story.Bands[1]=3; Story.Bands[2]=-2;
+                Story.Advance(Story.Line->HasField(TEXT("choices"))?0:-1);
+            }
+            UE_LOG(LogTemp,Display,TEXT("REVIEW mission=%d"),Story.Events.Contains(TEXT("mission_received")));
+        }
+        if(Frame>445 && Frame<505) AddMovementInput(FVector(1,0,0));
+        if(Frame==540) FPlatformMisc::RequestExit(false);
+    }
+#endif
+}
