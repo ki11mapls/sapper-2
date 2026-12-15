@@ -1,5 +1,7 @@
 # Проверка сборки Station Win64 Development
 
+Последующий перевод уровня на нативный Landscape проверен отдельно. См. [отчёт по Valley](LANDSCAPE_REPORT.md).
+
 Исходный контрольный прогон 15 декабря 2026 года. Игровой код fd4e2d2. Замеры и размер ZIP ниже относятся к первой сборке. [Проверки обновлённой версии](INPUT_REPORT.md). UE 5.9.0 CL 61469031, Windows build 26300, Core i7-12650H, 16 ГБ RAM, GeForce RTX 4060 Laptop 8188 МиБ, драйвер 596.49. Для сборки установлены Visual Studio Build Tools 2022, MSVC 14.44, SDK Windows 10.0.26100 и .NET Framework Developer Pack 4.8.1. Использовались UBT, Python Editor Script, командлеты, UnrealEditor в режиме -game и UAT. При запуске MCP порт 8000 был занят. Рабочий процесс не требует подключения MCP.
 
 ## Воспроизведение

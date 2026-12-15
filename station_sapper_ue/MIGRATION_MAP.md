@@ -6,7 +6,7 @@
 |---|---|---|
 | game.tscn, level.tscn, generated/*.glb, StationArt.glb | Valley.umap, Tools/export.gd, create_map.py | 2 676 исходных узлов в манифесте. Объединение по веткам и материалам, иерархия не редактируется пообъектно |
 | level.gd, physics.gd, markers.tscn | Landscape.cpp, CollisionWatershed, CollisionOutcrops, CollisionMains | 14 маркеров, 245 простых форм и три поверхности. Цилиндры приближены капсулами |
-| megascans.gd, ground.gdshader, patina.gdshader, understory.gdshader | M_Watershed, MI_Valley, Surfaces, instances.py | 19 групп HISM, 14 127 экземпляров. Отделка и вода упрощены |
+| megascans.gd, ground.gdshader, patina.gdshader, understory.gdshader | Environment/M_Landscape_Master, MI_Valley_Landscape, Surfaces, Foliage | 14 257 экземпляров, 18 типов Foliage. Вода отдельным мешем |
 | evening.gd, WorldEnvironment | Light, SkyAtmosphere, ExponentialHeightFog, PostProcessVolume | Три варианта для сравнения. Старые A/B/C не воспроизведены буквально |
 | sapper/player.gd, core/player.gd, motion.res, stride.res | BP_Walker, AStationWalker, Enhanced Input, Sapper | Капсула 64 × 180 см, idle, walk, run. StationPose.cpp добавляет дыхание, взгляд, поворот ног, IK рук, работу с инструментами и флагом |
 | level.follow, view_menu.gd, dialogue/staging.gd | CameraTick и InputTick | Ортографическая и перспективная камеры, приближение, сохранение, скрытие крыши, вступление и оператор. Частично |

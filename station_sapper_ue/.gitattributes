@@ -1,0 +1,5 @@
+# Native Unreal packages and raw Landscape samples must round-trip byte for byte.
+*.umap binary
+*.uasset binary
+*.r8 binary
+*.r16 binary
