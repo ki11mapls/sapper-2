@@ -31,13 +31,13 @@ switch($Task){
         & $Godot --path "$PSScriptRoot\.." --resolution 1920x1080 --script station_sapper_ue/Tools/export.gd
         Assert-StationExit
         Copy-Item "$PSScriptRoot\Saved\Scene\world.json","$PSScriptRoot\..\station_sapper\free.json","$PSScriptRoot\..\station_sapper\dialogue\station.json" "$PSScriptRoot\Content\Data"
-        foreach($script in 'import_assets','mesh_settings','create_map','ground','instances'){
+        foreach($script in 'import_assets','mesh_settings','create_map','ground','instances','patina','animation'){
             & $editor $project -run=pythonscript "-script=$PSScriptRoot\Tools\$script.py" -nullrhi -unattended -nop4 -NoSound -NoShaderCompile -corelimit=3
             Assert-StationExit
         }
     }
     'Package' {
-        & "$Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun "-project=$project" -nop4 -platform=Win64 -clientconfig=Development -build -cook -stage -pak -archive "-archivedirectory=$PSScriptRoot\Saved\Distribution" -unattended
+        & "$Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun "-project=$project" -nop4 -platform=Win64 -clientconfig=Development -build -cook -stage -pak -archive "-archivedirectory=$PSScriptRoot\Saved\Release" -unattended "-ubtargs=-NoHotReloadFromIDE -MaxParallelActions=2" "-additionalcookeroptions=-corelimit=4"
         Assert-StationExit
     }
 }

@@ -28,7 +28,7 @@ for key,group in assets.items():
         for path in paths:
             file=content/(path.removeprefix("/Game/").split(".")[0]+".uasset")
             assert file.is_file(),file
-for key in ["Valley.umap","BP_Walker.uasset","Ground/M_Watershed.uasset","Ground/MI_Valley.uasset"]:
+for key in ["Valley.umap","BP_Walker.uasset","ABP_Sapper.uasset","Ground/M_Watershed.uasset","Ground/MI_Valley.uasset","Surfaces/M_Patina.uasset"]:
     assert (content/"Station"/key).is_file()
 for name,entry in story["dialogues"].items():
     lines=entry["lines"]

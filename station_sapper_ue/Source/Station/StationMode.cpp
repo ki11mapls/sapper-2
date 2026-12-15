@@ -6,6 +6,8 @@
 #include "Misc/ConfigCacheIni.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Animation/AnimSequence.h"
+#include "Animation/AnimInstance.h"
+#include "Animation/AnimMontage.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/LocalPlayer.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -76,7 +78,13 @@ void AStationWalker::BeginPlay()
     Config=Read(TEXT("free.json"));
     Story.Script=Read(TEXT("station.json"));
     Story.Start(TEXT("van"));
+    // Interchange preserves the authored glTF forward axis (-Y in mesh space).
+    GetMesh()->SetRelativeRotation(FRotator(0,90,0));
     GetMesh()->SetSkeletalMeshAsset(LoadObject<USkeletalMesh>(nullptr,*Path(TEXT("Sapper"),TEXT("SkeletalMesh"))));
+    if(auto* Graph=LoadClass<UAnimInstance>(nullptr,TEXT("/Game/Station/ABP_Sapper.ABP_Sapper_C"))){
+        GetMesh()->SetAnimInstanceClass(Graph);
+        UseGraph=true;
+    }
     for(int I=0;I<3;I++) Clips.Add(LoadObject<UAnimSequence>(nullptr,*Path(TEXT("Sapper"),TEXT("AnimSequence"),I)));
     UE_LOG(LogTemp,Display,TEXT("Sapper bounds %s"),*GetMesh()->Bounds.BoxExtent.ToString());
     Populate();
@@ -212,8 +220,23 @@ void AStationWalker::Tick(float Dt)
     RunTime=Active() && Tool!=1 && Speed>1 && PC->IsInputKeyDown(EKeys::LeftShift)?RunTime+Dt:0;
     GetCharacterMovement()->MaxWalkSpeed=RunTime>0?FMath::Lerp(314.6f,SprintSpeed,FMath::SmoothStep(.45f,.9f,RunTime)):WalkSpeed;
     int Next=Speed<12?0:Speed<250?2:1;
-    if(Next!=Clip){ Clip=Next; GetMesh()->PlayAnimation(Clips[Clip],true); }
-    GetMesh()->SetPlayRate(Clip==0?1:Clip==2?Speed/140:Speed*.7f/263.4f);
+    float Rate=Next==0?1:Next==2?Speed/140:Speed*.7f/263.4f;
+    auto* Anim=GetMesh()->GetAnimInstance();
+    if(Next!=Clip){
+        if(UseGraph && Anim){
+            Motion=Anim->PlaySlotAnimationAsDynamicMontage(Clips[Next],TEXT("DefaultSlot"),Clip<0?0.f:.16f,.16f,Rate,10000);
+            if(!Motion) UseGraph=false;
+        }
+        if(!UseGraph) GetMesh()->PlayAnimation(Clips[Next],true);
+        Clip=Next;
+    }
+    if(UseGraph && Anim && Motion) Anim->Montage_SetPlayRate(Motion,Rate);
+    else GetMesh()->SetPlayRate(Rate);
+    if(Story.Id==TEXT("van")) SetActorRotation(FRotator(0,-135,0));
+    if(Story.Id==TEXT("operator")){
+        auto Offset=Vector(Scene->GetObjectField(TEXT("actors"))->Values[TEXT("operator")])-Foot();
+        SetActorRotation(FMath::RInterpTo(GetActorRotation(),Offset.GetSafeNormal2D().Rotation(),Dt,6));
+    }
     if((Step+=Speed*Dt)>88){ Step=0; Sound(FString::Printf(TEXT("%s%d"),Inside?TEXT("concrete"):TEXT("dirt"),FMath::RandHelper(5)),Foot()); }
     HUDTick();
 #if !UE_BUILD_SHIPPING
@@ -228,6 +251,9 @@ void AStationWalker::Tick(float Dt)
         if(Frame==150 || Frame==270 || Frame==390 || Frame==510)
         {
             UE_LOG(LogTemp,Display,TEXT("REVIEW frame=%d position=%s look=%d"),Frame,*Foot().ToString(),Look);
+            UE_LOG(LogTemp,Display,TEXT("REVIEW graph=%d clip=%d toe=%s hand=%s"),UseGraph,Clip,
+                *(GetMesh()->GetSocketLocation(TEXT("mixamorig_LeftToeBase"))-Foot()).ToString(),
+                *(GetMesh()->GetSocketLocation(TEXT("mixamorig_RightHand"))-Foot()).ToString());
             FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("View%d.png"),Frame),true,false);
         }
         if(Frame==175) Light(1);

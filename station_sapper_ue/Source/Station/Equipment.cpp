@@ -1,5 +1,6 @@
 #include "StationMode.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "DrawDebugHelpers.h"
@@ -39,6 +40,9 @@ void AStationWalker::EquipmentTick(float Dt)
     Hook->SetVisibility(Tool==4 && !Scan);
     Cable->SetVisibility(false);
     FVector P=Foot(),Hand=P+FVector(0,0,105)+GetActorForwardVector()*31+GetActorRightVector()*26;
+    const FVector Palm=GetMesh()->GetSocketLocation(TEXT("mixamorig_RightHand"));
+    if(Palm.Z>P.Z+45 && Palm.Z<P.Z+165 && FVector::Dist2D(P,Palm)<110)
+        Hand=Palm+GetActorForwardVector()*10.5;
     Hook->SetWorldLocation(Hand);
     if(!Active()) return;
     FHitResult HitResult;
@@ -47,6 +51,8 @@ void AStationWalker::EquipmentTick(float Dt)
     if(!TestInput && PC->DeprojectMousePositionToWorld(Origin,Ray) && GetWorld()->LineTraceSingleByChannel(HitResult,Origin,Origin+Ray*30000,ECC_Visibility,Params))
         Pointer=HitResult.ImpactPoint;
     FVector Aim=(Pointer-P).GetSafeNormal2D();
+    if((Scan||Phase==EThrow::Charge) && !Aim.IsNearlyZero() && GetVelocity().Size2D()<5)
+        SetActorRotation(FMath::RInterpTo(GetActorRotation(),Aim.Rotation(),Dt,10));
     auto Ground=[&](FVector Point)->FVector{
         FHitResult H;
         if(GetWorld()->LineTraceSingleByChannel(H,Point+FVector(0,0,190),Point-FVector(0,0,350),ECC_Visibility,Params)) return H.ImpactPoint;

@@ -12,6 +12,10 @@ class AStationMode : public AGameModeBase
     GENERATED_BODY()
 public:
     AStationMode();
+#if WITH_EDITOR
+    UFUNCTION(BlueprintCallable,Category="Import")
+    static bool SetupLocomotion(class UAnimBlueprint* Blueprint);
+#endif
     virtual void InitGame(const FString& MapName,const FString& Options,FString& Error) override;
 };
 
@@ -46,6 +50,8 @@ public:
     UPROPERTY() TObjectPtr<UStationPanel> Panel;
     UPROPERTY() TObjectPtr<class UInputMappingContext> Mapping;
     UPROPERTY() TArray<TObjectPtr<class UAnimSequence>> Clips;
+    UPROPERTY() TObjectPtr<class UAnimMontage> Motion;
+    bool UseGraph=false;
     UPROPERTY() TArray<TObjectPtr<class UStaticMeshComponent>> Relics;
     UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Flags;
     UPROPERTY() TObjectPtr<UStaticMeshComponent> Hook;

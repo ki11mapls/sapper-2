@@ -84,7 +84,7 @@ void AStationWalker::Populate()
         NPC->SetupAttachment(Root);
         NPC->SetSkeletalMeshAsset(GetMesh()->GetSkeletalMeshAsset());
         NPC->SetRelativeLocation(Vector(Pair.Value));
-        NPC->SetRelativeRotation(FRotator(0,Pair.Key==TEXT("krest")?90:-90,0));
+        NPC->SetRelativeRotation(FRotator(0,Pair.Key==TEXT("krest")?180:0,0));
         NPC->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         NPC->RegisterComponent();
         NPC->PlayAnimation(Clips[0],true);
@@ -102,6 +102,8 @@ void AStationWalker::Light(int Index)
         I->SetActorRotation(FRotator(Pitch[Look],125,0));
         CastChecked<UDirectionalLightComponent>(I->GetLightComponent())->SetForwardShadingPriority(2);
         I->GetLightComponent()->SetIntensity(Sun[Look]);
+        I->GetLightComponent()->SetShadowBias(.14f);
+        I->GetLightComponent()->SetShadowSlopeBias(.24f);
         I->GetLightComponent()->SetLightColor(Look==2?FLinearColor(1,.71f,.46f):FLinearColor(.91f,.96f,1));
     }
     for(TActorIterator<ASkyLight> I(GetWorld());I;++I) I->GetLightComponent()->SetIntensity(Sky[Look]);
