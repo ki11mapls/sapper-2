@@ -22,6 +22,10 @@
       "Enabled": true
     },
     {
+      "Name": "ModelContextProtocol",
+      "Enabled": false
+    },
+    {
       "Name": "AndroidFileServer",
       "Enabled": false
     }

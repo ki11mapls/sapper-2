@@ -48,6 +48,8 @@ func material_for(mat):
     return m
 
 func collect(node,label,frame=Transform3D.IDENTITY):
+    var vertices=0
+    var chunk=0
     for item in node.find_children("*","MeshInstance3D",true,false):
         if not item.mesh:continue
         var group=label
@@ -65,6 +67,12 @@ func collect(node,label,frame=Transform3D.IDENTITY):
             scene_data.instances[group].append(transform(item.global_transform))
             scene_data.nodes[str(level.get_path_to(item))]=[group,transform(item.global_transform)]
             continue
+        if label in ["Vegetation","Background"]:
+            if vertices>170000:
+                vertices=0
+                chunk+=1
+            group+=str(chunk)
+            for s in item.mesh.get_surface_count():vertices+=item.mesh.surface_get_array_len(s)
         if label=="Station" and (item in level.cutaway or level.station.get_node("Roof").is_ancestor_of(item)):group="Cutaway"
         scene_data.nodes[str(level.get_path_to(item))]=[group,transform(item.global_transform)]
         if not batches.has(group):batches[group]={}
@@ -76,6 +84,10 @@ func collect(node,label,frame=Transform3D.IDENTITY):
 
 var level
 func run():
+    if DisplayServer.get_name()=="headless":
+        push_error("MultiMesh requires a rendering backend. Run Godot without --headless.")
+        quit(1)
+        return
     DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
     level=load("res://station_sapper/game.tscn").instantiate()
     root.add_child(level)

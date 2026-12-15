@@ -1,0 +1,1236 @@
+{
+  "Terrain": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Terrain/Terrain/Materials/Watershed.Watershed"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Terrain/Terrain/StaticMeshes/Terrain.Terrain"
+    ]
+  },
+  "Sapper": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Sapper/Sapper/Materials/Sapper_material_0.Sapper_material_0"
+    ],
+    "SkeletalMesh": [
+      "/Game/Station/Sapper/Sapper/SkeletalMeshes/Sapper.Sapper"
+    ],
+    "PhysicsAsset": [
+      "/Game/Station/Sapper/Sapper/SkeletalMeshes/Sapper_PhysicsAsset.Sapper_PhysicsAsset"
+    ],
+    "Skeleton": [
+      "/Game/Station/Sapper/Sapper/SkeletalMeshes/Sapper_Skeleton.Sapper_Skeleton"
+    ],
+    "AnimSequence": [
+      "/Game/Station/Sapper/Sapper/SkeletalMeshes/Sapperidle.Sapperidle",
+      "/Game/Station/Sapper/Sapper/SkeletalMeshes/Sapperrun.Sapperrun",
+      "/Game/Station/Sapper/Sapper/SkeletalMeshes/Sapperwalk.Sapperwalk"
+    ],
+    "Texture2D": [
+      "/Game/Station/Sapper/Sapper/Textures/_orm._orm",
+      "/Game/Station/Sapper/Sapper/Textures/albedo.albedo",
+      "/Game/Station/Sapper/Sapper/Textures/normal.normal"
+    ]
+  },
+  "CollisionWatershed": {
+    "StaticMesh": [
+      "/Game/Station/CollisionWatershed/CollisionWatershed/StaticMeshes/CollisionWatershed.CollisionWatershed"
+    ]
+  },
+  "CollisionOutcrops": {
+    "StaticMesh": [
+      "/Game/Station/CollisionOutcrops/CollisionOutcrops/StaticMeshes/CollisionOutcrops.CollisionOutcrops"
+    ]
+  },
+  "CollisionMains": {
+    "StaticMesh": [
+      "/Game/Station/CollisionMains/CollisionMains/StaticMeshes/CollisionMains.CollisionMains"
+    ]
+  },
+  "Batch0": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Batch0/Batch0/Materials/Batch0_material_0.Batch0_material_0"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Batch0/Batch0/StaticMeshes/Batch0.Batch0"
+    ],
+    "Texture2D": [
+      "/Game/Station/Batch0/Batch0/Textures/cliff2_BaseColor.cliff2_BaseColor",
+      "/Game/Station/Batch0/Batch0/Textures/cliff2_Normal.cliff2_Normal",
+      "/Game/Station/Batch0/Batch0/Textures/cliff2_Roughness.cliff2_Roughness"
+    ]
+  },
+  "Batch1": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Batch1/Batch1/Materials/Batch1_material_0.Batch1_material_0"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Batch1/Batch1/StaticMeshes/Batch1.Batch1"
+    ],
+    "Texture2D": [
+      "/Game/Station/Batch1/Batch1/Textures/cliff1_BaseColor.cliff1_BaseColor",
+      "/Game/Station/Batch1/Batch1/Textures/cliff1_Normal.cliff1_Normal",
+      "/Game/Station/Batch1/Batch1/Textures/cliff1_Roughness.cliff1_Roughness"
+    ]
+  },
+  "Batch2": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Batch2/Batch2/Materials/Batch2_material_0.Batch2_material_0"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Batch2/Batch2/StaticMeshes/Batch2.Batch2"
+    ],
+    "Texture2D": [
+      "/Game/Station/Batch2/Batch2/Textures/moss2_BaseColor.moss2_BaseColor",
+      "/Game/Station/Batch2/Batch2/Textures/moss2_Normal.moss2_Normal",
+      "/Game/Station/Batch2/Batch2/Textures/moss2_Roughness.moss2_Roughness"
+    ]
+  },
+  "Batch3": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Batch3/Batch3/Materials/Batch3_material_0.Batch3_material_0"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Batch3/Batch3/StaticMeshes/Batch3.Batch3"
+    ],
+    "Texture2D": [
+      "/Game/Station/Batch3/Batch3/Textures/moss1_BaseColor.moss1_BaseColor",
+      "/Game/Station/Batch3/Batch3/Textures/moss1_Normal.moss1_Normal",
+      "/Game/Station/Batch3/Batch3/Textures/moss1_Roughness.moss1_Roughness"
+    ]
+  },
+  "Batch4": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Batch4/Batch4/Materials/Batch4_material_0.Batch4_material_0"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Batch4/Batch4/StaticMeshes/Batch4.Batch4"
+    ],
+    "Texture2D": [
+      "/Game/Station/Batch4/Batch4/Textures/stone_BaseColor.stone_BaseColor",
+      "/Game/Station/Batch4/Batch4/Textures/stone_Normal.stone_Normal",
+      "/Game/Station/Batch4/Batch4/Textures/stone_Roughness.stone_Roughness"
+    ]
+  },
+  "Batch5": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Batch5/Batch5/Materials/Batch5_material_0.Batch5_material_0"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Batch5/Batch5/StaticMeshes/Batch5.Batch5"
+    ],
+    "Texture2D": [
+      "/Game/Station/Batch5/Batch5/Textures/stump_BaseColor.stump_BaseColor",
+      "/Game/Station/Batch5/Batch5/Textures/stump_Normal.stump_Normal",
+      "/Game/Station/Batch5/Batch5/Textures/stump_Roughness.stump_Roughness"
+    ]
+  },
+  "Batch6": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Batch6/Batch6/Materials/Batch6_material_0.Batch6_material_0"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Batch6/Batch6/StaticMeshes/Batch6.Batch6"
+    ],
+    "Texture2D": [
+      "/Game/Station/Batch6/Batch6/Textures/_albedo._albedo"
+    ]
+  },
+  "Batch7": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Batch7/Batch7/Materials/Batch7_material_0.Batch7_material_0"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Batch7/Batch7/StaticMeshes/Batch7.Batch7"
+    ],
+    "Texture2D": [
+      "/Game/Station/Batch7/Batch7/Textures/_albedo._albedo"
+    ]
+  },
+  "Batch8": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Batch8/Batch8/Materials/Batch8_material_0.Batch8_material_0"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Batch8/Batch8/StaticMeshes/Batch8.Batch8"
+    ],
+    "Texture2D": [
+      "/Game/Station/Batch8/Batch8/Textures/_albedo._albedo"
+    ]
+  },
+  "Batch9": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Batch9/Batch9/Materials/Batch9_material_0.Batch9_material_0"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Batch9/Batch9/StaticMeshes/Batch9.Batch9"
+    ],
+    "Texture2D": [
+      "/Game/Station/Batch9/Batch9/Textures/_albedo._albedo"
+    ]
+  },
+  "Batch10": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Batch10/Batch10/Materials/Batch10_material_0.Batch10_material_0"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Batch10/Batch10/StaticMeshes/Batch10.Batch10"
+    ],
+    "Texture2D": [
+      "/Game/Station/Batch10/Batch10/Textures/_albedo._albedo"
+    ]
+  },
+  "Batch11": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Batch11/Batch11/Materials/Batch11_material_0.Batch11_material_0"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Batch11/Batch11/StaticMeshes/Batch11.Batch11"
+    ],
+    "Texture2D": [
+      "/Game/Station/Batch11/Batch11/Textures/_albedo._albedo"
+    ]
+  },
+  "Batch12": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Batch12/Batch12/Materials/Batch12_material_0.Batch12_material_0"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Batch12/Batch12/StaticMeshes/Batch12.Batch12"
+    ],
+    "Texture2D": [
+      "/Game/Station/Batch12/Batch12/Textures/_albedo._albedo"
+    ]
+  },
+  "Batch13": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Batch13/Batch13/Materials/Batch13_material_0.Batch13_material_0"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Batch13/Batch13/StaticMeshes/Batch13.Batch13"
+    ],
+    "Texture2D": [
+      "/Game/Station/Batch13/Batch13/Textures/_albedo._albedo"
+    ]
+  },
+  "Batch14": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Batch14/Batch14/Materials/Batch14_material_0.Batch14_material_0"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Batch14/Batch14/StaticMeshes/Batch14.Batch14"
+    ],
+    "Texture2D": [
+      "/Game/Station/Batch14/Batch14/Textures/log_BaseColor.log_BaseColor",
+      "/Game/Station/Batch14/Batch14/Textures/log_Normal.log_Normal",
+      "/Game/Station/Batch14/Batch14/Textures/log_Roughness.log_Roughness"
+    ]
+  },
+  "Batch15": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Batch15/Batch15/Materials/Batch15_material_0.Batch15_material_0"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Batch15/Batch15/StaticMeshes/Batch15.Batch15"
+    ],
+    "Texture2D": [
+      "/Game/Station/Batch15/Batch15/Textures/branches_BaseColor.branches_BaseColor",
+      "/Game/Station/Batch15/Batch15/Textures/branches_Normal.branches_Normal",
+      "/Game/Station/Batch15/Batch15/Textures/branches_Roughness.branches_Roughness"
+    ]
+  },
+  "Batch16": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Batch16/Batch16/Materials/pine.pine",
+      "/Game/Station/Batch16/Batch16/Materials/tip.tip",
+      "/Game/Station/Batch16/Batch16/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Batch16/Batch16/StaticMeshes/Batch16.Batch16"
+    ]
+  },
+  "Batch17": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Batch17/Batch17/Materials/olive.olive",
+      "/Game/Station/Batch17/Batch17/Materials/reed.reed"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Batch17/Batch17/StaticMeshes/Batch17.Batch17"
+    ]
+  },
+  "Batch18": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Batch18/Batch18/Materials/cap.cap",
+      "/Game/Station/Batch18/Batch18/Materials/cement.cement",
+      "/Game/Station/Batch18/Batch18/Materials/iron.iron",
+      "/Game/Station/Batch18/Batch18/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Batch18/Batch18/StaticMeshes/Batch18.Batch18"
+    ]
+  },
+  "River": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/River/River/Materials/water.water"
+    ],
+    "StaticMesh": [
+      "/Game/Station/River/River/StaticMeshes/River.River"
+    ],
+    "Texture2D": [
+      "/Game/Station/River/River/Textures/slate_Normal.slate_Normal"
+    ]
+  },
+  "Terraces": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Terraces/Terraces/Materials/Terraces_material_0.Terraces_material_0",
+      "/Game/Station/Terraces/Terraces/Materials/Terraces_material_1.Terraces_material_1",
+      "/Game/Station/Terraces/Terraces/Materials/Terraces_material_2.Terraces_material_2"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Terraces/Terraces/StaticMeshes/Terraces.Terraces"
+    ]
+  },
+  "Vegetation0": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation0/Vegetation0/Materials/leaf.leaf",
+      "/Game/Station/Vegetation0/Vegetation0/Materials/pine.pine",
+      "/Game/Station/Vegetation0/Vegetation0/Materials/pine2.pine2",
+      "/Game/Station/Vegetation0/Vegetation0/Materials/tip.tip",
+      "/Game/Station/Vegetation0/Vegetation0/Materials/wood.wood",
+      "/Game/Station/Vegetation0/Vegetation0/Materials/wood2.wood2"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation0/Vegetation0/StaticMeshes/Vegetation0.Vegetation0"
+    ]
+  },
+  "Vegetation1": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation1/Vegetation1/Materials/pine.pine",
+      "/Game/Station/Vegetation1/Vegetation1/Materials/tip.tip",
+      "/Game/Station/Vegetation1/Vegetation1/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation1/Vegetation1/StaticMeshes/Vegetation1.Vegetation1"
+    ]
+  },
+  "Vegetation2": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation2/Vegetation2/Materials/pine.pine",
+      "/Game/Station/Vegetation2/Vegetation2/Materials/tip.tip",
+      "/Game/Station/Vegetation2/Vegetation2/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation2/Vegetation2/StaticMeshes/Vegetation2.Vegetation2"
+    ]
+  },
+  "Vegetation3": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation3/Vegetation3/Materials/pine.pine",
+      "/Game/Station/Vegetation3/Vegetation3/Materials/tip.tip",
+      "/Game/Station/Vegetation3/Vegetation3/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation3/Vegetation3/StaticMeshes/Vegetation3.Vegetation3"
+    ]
+  },
+  "Vegetation4": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation4/Vegetation4/Materials/pine.pine",
+      "/Game/Station/Vegetation4/Vegetation4/Materials/tip.tip",
+      "/Game/Station/Vegetation4/Vegetation4/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation4/Vegetation4/StaticMeshes/Vegetation4.Vegetation4"
+    ]
+  },
+  "Vegetation5": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation5/Vegetation5/Materials/pine.pine",
+      "/Game/Station/Vegetation5/Vegetation5/Materials/tip.tip",
+      "/Game/Station/Vegetation5/Vegetation5/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation5/Vegetation5/StaticMeshes/Vegetation5.Vegetation5"
+    ]
+  },
+  "Vegetation6": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation6/Vegetation6/Materials/pine.pine",
+      "/Game/Station/Vegetation6/Vegetation6/Materials/tip.tip",
+      "/Game/Station/Vegetation6/Vegetation6/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation6/Vegetation6/StaticMeshes/Vegetation6.Vegetation6"
+    ]
+  },
+  "Vegetation7": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation7/Vegetation7/Materials/pine.pine",
+      "/Game/Station/Vegetation7/Vegetation7/Materials/tip.tip",
+      "/Game/Station/Vegetation7/Vegetation7/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation7/Vegetation7/StaticMeshes/Vegetation7.Vegetation7"
+    ]
+  },
+  "Vegetation8": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation8/Vegetation8/Materials/pine.pine",
+      "/Game/Station/Vegetation8/Vegetation8/Materials/tip.tip",
+      "/Game/Station/Vegetation8/Vegetation8/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation8/Vegetation8/StaticMeshes/Vegetation8.Vegetation8"
+    ]
+  },
+  "Vegetation9": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation9/Vegetation9/Materials/pine.pine",
+      "/Game/Station/Vegetation9/Vegetation9/Materials/tip.tip",
+      "/Game/Station/Vegetation9/Vegetation9/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation9/Vegetation9/StaticMeshes/Vegetation9.Vegetation9"
+    ]
+  },
+  "Vegetation10": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation10/Vegetation10/Materials/pine.pine",
+      "/Game/Station/Vegetation10/Vegetation10/Materials/tip.tip",
+      "/Game/Station/Vegetation10/Vegetation10/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation10/Vegetation10/StaticMeshes/Vegetation10.Vegetation10"
+    ]
+  },
+  "Vegetation11": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation11/Vegetation11/Materials/pine.pine",
+      "/Game/Station/Vegetation11/Vegetation11/Materials/tip.tip",
+      "/Game/Station/Vegetation11/Vegetation11/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation11/Vegetation11/StaticMeshes/Vegetation11.Vegetation11"
+    ]
+  },
+  "Vegetation12": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation12/Vegetation12/Materials/pine.pine",
+      "/Game/Station/Vegetation12/Vegetation12/Materials/tip.tip",
+      "/Game/Station/Vegetation12/Vegetation12/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation12/Vegetation12/StaticMeshes/Vegetation12.Vegetation12"
+    ]
+  },
+  "Vegetation13": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation13/Vegetation13/Materials/pine.pine",
+      "/Game/Station/Vegetation13/Vegetation13/Materials/tip.tip",
+      "/Game/Station/Vegetation13/Vegetation13/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation13/Vegetation13/StaticMeshes/Vegetation13.Vegetation13"
+    ]
+  },
+  "Vegetation14": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation14/Vegetation14/Materials/pine.pine",
+      "/Game/Station/Vegetation14/Vegetation14/Materials/tip.tip",
+      "/Game/Station/Vegetation14/Vegetation14/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation14/Vegetation14/StaticMeshes/Vegetation14.Vegetation14"
+    ]
+  },
+  "Vegetation15": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation15/Vegetation15/Materials/pine.pine",
+      "/Game/Station/Vegetation15/Vegetation15/Materials/tip.tip",
+      "/Game/Station/Vegetation15/Vegetation15/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation15/Vegetation15/StaticMeshes/Vegetation15.Vegetation15"
+    ]
+  },
+  "Vegetation16": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation16/Vegetation16/Materials/pine.pine",
+      "/Game/Station/Vegetation16/Vegetation16/Materials/tip.tip",
+      "/Game/Station/Vegetation16/Vegetation16/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation16/Vegetation16/StaticMeshes/Vegetation16.Vegetation16"
+    ]
+  },
+  "Vegetation17": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation17/Vegetation17/Materials/pine.pine",
+      "/Game/Station/Vegetation17/Vegetation17/Materials/tip.tip",
+      "/Game/Station/Vegetation17/Vegetation17/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation17/Vegetation17/StaticMeshes/Vegetation17.Vegetation17"
+    ]
+  },
+  "Vegetation18": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation18/Vegetation18/Materials/pine.pine",
+      "/Game/Station/Vegetation18/Vegetation18/Materials/tip.tip",
+      "/Game/Station/Vegetation18/Vegetation18/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation18/Vegetation18/StaticMeshes/Vegetation18.Vegetation18"
+    ]
+  },
+  "Vegetation19": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation19/Vegetation19/Materials/pine.pine",
+      "/Game/Station/Vegetation19/Vegetation19/Materials/tip.tip",
+      "/Game/Station/Vegetation19/Vegetation19/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation19/Vegetation19/StaticMeshes/Vegetation19.Vegetation19"
+    ]
+  },
+  "Vegetation20": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation20/Vegetation20/Materials/pine.pine",
+      "/Game/Station/Vegetation20/Vegetation20/Materials/tip.tip",
+      "/Game/Station/Vegetation20/Vegetation20/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation20/Vegetation20/StaticMeshes/Vegetation20.Vegetation20"
+    ]
+  },
+  "Vegetation21": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation21/Vegetation21/Materials/pine.pine",
+      "/Game/Station/Vegetation21/Vegetation21/Materials/tip.tip",
+      "/Game/Station/Vegetation21/Vegetation21/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation21/Vegetation21/StaticMeshes/Vegetation21.Vegetation21"
+    ]
+  },
+  "Vegetation22": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation22/Vegetation22/Materials/pine.pine",
+      "/Game/Station/Vegetation22/Vegetation22/Materials/tip.tip",
+      "/Game/Station/Vegetation22/Vegetation22/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation22/Vegetation22/StaticMeshes/Vegetation22.Vegetation22"
+    ]
+  },
+  "Vegetation23": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vegetation23/Vegetation23/Materials/pine.pine",
+      "/Game/Station/Vegetation23/Vegetation23/Materials/tip.tip",
+      "/Game/Station/Vegetation23/Vegetation23/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vegetation23/Vegetation23/StaticMeshes/Vegetation23.Vegetation23"
+    ]
+  },
+  "Ruins": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Ruins/Ruins/Materials/Ruins_material_0.Ruins_material_0",
+      "/Game/Station/Ruins/Ruins/Materials/Ruins_material_2.Ruins_material_2",
+      "/Game/Station/Ruins/Ruins/Materials/Ruins_material_3.Ruins_material_3",
+      "/Game/Station/Ruins/Ruins/Materials/slab.slab"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Ruins/Ruins/StaticMeshes/Ruins.Ruins"
+    ]
+  },
+  "Vehicles": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Vehicles/Vehicles/Materials/glass.glass",
+      "/Game/Station/Vehicles/Vehicles/Materials/iron.iron",
+      "/Game/Station/Vehicles/Vehicles/Materials/slab.slab",
+      "/Game/Station/Vehicles/Vehicles/Materials/van.van",
+      "/Game/Station/Vehicles/Vehicles/Materials/Vehicles_material_2.Vehicles_material_2",
+      "/Game/Station/Vehicles/Vehicles/Materials/Vehicles_material_3.Vehicles_material_3",
+      "/Game/Station/Vehicles/Vehicles/Materials/Vehicles_material_4.Vehicles_material_4"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Vehicles/Vehicles/StaticMeshes/Vehicles.Vehicles"
+    ]
+  },
+  "Background0": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Background0/Background0/Materials/Background0_material_0.Background0_material_0",
+      "/Game/Station/Background0/Background0/Materials/fir.fir",
+      "/Game/Station/Background0/Background0/Materials/larch.larch",
+      "/Game/Station/Background0/Background0/Materials/lichen.lichen",
+      "/Game/Station/Background0/Background0/Materials/pine.pine",
+      "/Game/Station/Background0/Background0/Materials/shadefir.shadefir",
+      "/Game/Station/Background0/Background0/Materials/spruce.spruce",
+      "/Game/Station/Background0/Background0/Materials/water.water",
+      "/Game/Station/Background0/Background0/Materials/water2.water2",
+      "/Game/Station/Background0/Background0/Materials/Watershed.Watershed",
+      "/Game/Station/Background0/Background0/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Background0/Background0/StaticMeshes/Background0.Background0"
+    ],
+    "Texture2D": [
+      "/Game/Station/Background0/Background0/Textures/slate_Normal.slate_Normal",
+      "/Game/Station/Background0/Background0/Textures/slate_Normal2.slate_Normal2"
+    ]
+  },
+  "Background1": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Background1/Background1/Materials/ash.ash",
+      "/Game/Station/Background1/Background1/Materials/dark.dark",
+      "/Game/Station/Background1/Background1/Materials/fir.fir",
+      "/Game/Station/Background1/Background1/Materials/larch.larch",
+      "/Game/Station/Background1/Background1/Materials/lichen.lichen",
+      "/Game/Station/Background1/Background1/Materials/lichen2.lichen2",
+      "/Game/Station/Background1/Background1/Materials/pine.pine",
+      "/Game/Station/Background1/Background1/Materials/shadefir.shadefir",
+      "/Game/Station/Background1/Background1/Materials/spruce.spruce",
+      "/Game/Station/Background1/Background1/Materials/stone.stone",
+      "/Game/Station/Background1/Background1/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Background1/Background1/StaticMeshes/Background1.Background1"
+    ]
+  },
+  "Background2": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Background2/Background2/Materials/fir.fir",
+      "/Game/Station/Background2/Background2/Materials/larch.larch",
+      "/Game/Station/Background2/Background2/Materials/pine.pine",
+      "/Game/Station/Background2/Background2/Materials/shadefir.shadefir",
+      "/Game/Station/Background2/Background2/Materials/spruce.spruce",
+      "/Game/Station/Background2/Background2/Materials/water.water",
+      "/Game/Station/Background2/Background2/Materials/water2.water2",
+      "/Game/Station/Background2/Background2/Materials/Watershed.Watershed"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Background2/Background2/StaticMeshes/Background2.Background2"
+    ],
+    "Texture2D": [
+      "/Game/Station/Background2/Background2/Textures/slate_Normal.slate_Normal",
+      "/Game/Station/Background2/Background2/Textures/slate_Normal2.slate_Normal2"
+    ]
+  },
+  "Background3": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Background3/Background3/Materials/fir.fir",
+      "/Game/Station/Background3/Background3/Materials/larch.larch",
+      "/Game/Station/Background3/Background3/Materials/pine.pine",
+      "/Game/Station/Background3/Background3/Materials/shadefir.shadefir",
+      "/Game/Station/Background3/Background3/Materials/spruce.spruce"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Background3/Background3/StaticMeshes/Background3.Background3"
+    ]
+  },
+  "Background4": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Background4/Background4/Materials/fir.fir",
+      "/Game/Station/Background4/Background4/Materials/larch.larch",
+      "/Game/Station/Background4/Background4/Materials/pine.pine",
+      "/Game/Station/Background4/Background4/Materials/shadefir.shadefir",
+      "/Game/Station/Background4/Background4/Materials/spruce.spruce"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Background4/Background4/StaticMeshes/Background4.Background4"
+    ]
+  },
+  "Background5": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Background5/Background5/Materials/fir.fir",
+      "/Game/Station/Background5/Background5/Materials/larch.larch",
+      "/Game/Station/Background5/Background5/Materials/pine.pine",
+      "/Game/Station/Background5/Background5/Materials/shadefir.shadefir",
+      "/Game/Station/Background5/Background5/Materials/spruce.spruce"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Background5/Background5/StaticMeshes/Background5.Background5"
+    ]
+  },
+  "Background6": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Background6/Background6/Materials/fir.fir",
+      "/Game/Station/Background6/Background6/Materials/larch.larch",
+      "/Game/Station/Background6/Background6/Materials/pine.pine",
+      "/Game/Station/Background6/Background6/Materials/shadefir.shadefir",
+      "/Game/Station/Background6/Background6/Materials/spruce.spruce"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Background6/Background6/StaticMeshes/Background6.Background6"
+    ]
+  },
+  "Background7": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Background7/Background7/Materials/fir.fir",
+      "/Game/Station/Background7/Background7/Materials/larch.larch",
+      "/Game/Station/Background7/Background7/Materials/pine.pine",
+      "/Game/Station/Background7/Background7/Materials/shadefir.shadefir",
+      "/Game/Station/Background7/Background7/Materials/spruce.spruce"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Background7/Background7/StaticMeshes/Background7.Background7"
+    ]
+  },
+  "Cutaway": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Cutaway/Cutaway/Materials/Cutaway_material_0.Cutaway_material_0",
+      "/Game/Station/Cutaway/Cutaway/Materials/Cutaway_material_1.Cutaway_material_1",
+      "/Game/Station/Cutaway/Cutaway/Materials/Cutaway_material_10.Cutaway_material_10",
+      "/Game/Station/Cutaway/Cutaway/Materials/Cutaway_material_11.Cutaway_material_11",
+      "/Game/Station/Cutaway/Cutaway/Materials/Cutaway_material_12.Cutaway_material_12",
+      "/Game/Station/Cutaway/Cutaway/Materials/Cutaway_material_15.Cutaway_material_15",
+      "/Game/Station/Cutaway/Cutaway/Materials/Cutaway_material_16.Cutaway_material_16",
+      "/Game/Station/Cutaway/Cutaway/Materials/Cutaway_material_17.Cutaway_material_17",
+      "/Game/Station/Cutaway/Cutaway/Materials/Cutaway_material_2.Cutaway_material_2",
+      "/Game/Station/Cutaway/Cutaway/Materials/Cutaway_material_3.Cutaway_material_3",
+      "/Game/Station/Cutaway/Cutaway/Materials/Cutaway_material_4.Cutaway_material_4",
+      "/Game/Station/Cutaway/Cutaway/Materials/Cutaway_material_5.Cutaway_material_5",
+      "/Game/Station/Cutaway/Cutaway/Materials/Cutaway_material_6.Cutaway_material_6",
+      "/Game/Station/Cutaway/Cutaway/Materials/Cutaway_material_7.Cutaway_material_7",
+      "/Game/Station/Cutaway/Cutaway/Materials/Cutaway_material_9.Cutaway_material_9",
+      "/Game/Station/Cutaway/Cutaway/Materials/glass.glass",
+      "/Game/Station/Cutaway/Cutaway/Materials/paper.paper",
+      "/Game/Station/Cutaway/Cutaway/Materials/paper2.paper2"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Cutaway/Cutaway/StaticMeshes/Cutaway.Cutaway"
+    ]
+  },
+  "Station": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Station/Station/Materials/glass.glass",
+      "/Game/Station/Station/Station/Materials/paper.paper",
+      "/Game/Station/Station/Station/Materials/paper2.paper2",
+      "/Game/Station/Station/Station/Materials/paper3.paper3",
+      "/Game/Station/Station/Station/Materials/paper4.paper4",
+      "/Game/Station/Station/Station/Materials/paper5.paper5",
+      "/Game/Station/Station/Station/Materials/paper6.paper6",
+      "/Game/Station/Station/Station/Materials/signal.signal",
+      "/Game/Station/Station/Station/Materials/signal2.signal2",
+      "/Game/Station/Station/Station/Materials/signal3.signal3",
+      "/Game/Station/Station/Station/Materials/signal4.signal4",
+      "/Game/Station/Station/Station/Materials/Station_material_0.Station_material_0",
+      "/Game/Station/Station/Station/Materials/Station_material_1.Station_material_1",
+      "/Game/Station/Station/Station/Materials/Station_material_11.Station_material_11",
+      "/Game/Station/Station/Station/Materials/Station_material_12.Station_material_12",
+      "/Game/Station/Station/Station/Materials/Station_material_13.Station_material_13",
+      "/Game/Station/Station/Station/Materials/Station_material_14.Station_material_14",
+      "/Game/Station/Station/Station/Materials/Station_material_15.Station_material_15",
+      "/Game/Station/Station/Station/Materials/Station_material_16.Station_material_16",
+      "/Game/Station/Station/Station/Materials/Station_material_17.Station_material_17",
+      "/Game/Station/Station/Station/Materials/Station_material_2.Station_material_2",
+      "/Game/Station/Station/Station/Materials/Station_material_20.Station_material_20",
+      "/Game/Station/Station/Station/Materials/Station_material_23.Station_material_23",
+      "/Game/Station/Station/Station/Materials/Station_material_24.Station_material_24",
+      "/Game/Station/Station/Station/Materials/Station_material_25.Station_material_25",
+      "/Game/Station/Station/Station/Materials/Station_material_26.Station_material_26",
+      "/Game/Station/Station/Station/Materials/Station_material_27.Station_material_27",
+      "/Game/Station/Station/Station/Materials/Station_material_28.Station_material_28",
+      "/Game/Station/Station/Station/Materials/Station_material_29.Station_material_29",
+      "/Game/Station/Station/Station/Materials/Station_material_3.Station_material_3",
+      "/Game/Station/Station/Station/Materials/Station_material_30.Station_material_30",
+      "/Game/Station/Station/Station/Materials/Station_material_31.Station_material_31",
+      "/Game/Station/Station/Station/Materials/Station_material_32.Station_material_32",
+      "/Game/Station/Station/Station/Materials/Station_material_33.Station_material_33",
+      "/Game/Station/Station/Station/Materials/Station_material_34.Station_material_34",
+      "/Game/Station/Station/Station/Materials/Station_material_35.Station_material_35",
+      "/Game/Station/Station/Station/Materials/Station_material_36.Station_material_36",
+      "/Game/Station/Station/Station/Materials/Station_material_37.Station_material_37",
+      "/Game/Station/Station/Station/Materials/Station_material_39.Station_material_39",
+      "/Game/Station/Station/Station/Materials/Station_material_40.Station_material_40",
+      "/Game/Station/Station/Station/Materials/Station_material_43.Station_material_43",
+      "/Game/Station/Station/Station/Materials/Station_material_44.Station_material_44",
+      "/Game/Station/Station/Station/Materials/Station_material_5.Station_material_5",
+      "/Game/Station/Station/Station/Materials/Station_material_6.Station_material_6",
+      "/Game/Station/Station/Station/Materials/Station_material_7.Station_material_7",
+      "/Game/Station/Station/Station/Materials/Station_material_8.Station_material_8",
+      "/Game/Station/Station/Station/Materials/Station_material_9.Station_material_9"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Station/Station/StaticMeshes/Station.Station"
+    ]
+  },
+  "StationArt": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/StationArt/StationArt/Materials/amber.amber",
+      "/Game/Station/StationArt/StationArt/Materials/cap.cap",
+      "/Game/Station/StationArt/StationArt/Materials/cement.cement",
+      "/Game/Station/StationArt/StationArt/Materials/iron.iron",
+      "/Game/Station/StationArt/StationArt/Materials/lamp.lamp",
+      "/Game/Station/StationArt/StationArt/Materials/olive.olive",
+      "/Game/Station/StationArt/StationArt/Materials/pane.pane",
+      "/Game/Station/StationArt/StationArt/Materials/pine.pine",
+      "/Game/Station/StationArt/StationArt/Materials/reed.reed",
+      "/Game/Station/StationArt/StationArt/Materials/rubber.rubber",
+      "/Game/Station/StationArt/StationArt/Materials/StationArt_material_0.StationArt_material_0",
+      "/Game/Station/StationArt/StationArt/Materials/StationArt_material_1.StationArt_material_1",
+      "/Game/Station/StationArt/StationArt/Materials/StationArt_material_15.StationArt_material_15",
+      "/Game/Station/StationArt/StationArt/Materials/StationArt_material_16.StationArt_material_16",
+      "/Game/Station/StationArt/StationArt/Materials/StationArt_material_2.StationArt_material_2",
+      "/Game/Station/StationArt/StationArt/Materials/StationArt_material_3.StationArt_material_3",
+      "/Game/Station/StationArt/StationArt/Materials/StationArt_material_5.StationArt_material_5",
+      "/Game/Station/StationArt/StationArt/Materials/StationArt_material_6.StationArt_material_6",
+      "/Game/Station/StationArt/StationArt/Materials/StationArt_material_7.StationArt_material_7",
+      "/Game/Station/StationArt/StationArt/Materials/tip.tip",
+      "/Game/Station/StationArt/StationArt/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/StationArt/StationArt/StaticMeshes/StationArt.StationArt"
+    ]
+  },
+  "Kitcloth0": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Kitcloth0/Kitcloth0/Materials/cloth.cloth",
+      "/Game/Station/Kitcloth0/Kitcloth0/Materials/steel.steel",
+      "/Game/Station/Kitcloth0/Kitcloth0/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Kitcloth0/Kitcloth0/StaticMeshes/Kitcloth0.Kitcloth0"
+    ],
+    "Texture2D": [
+      "/Game/Station/Kitcloth0/Kitcloth0/Textures/floor_Normal.floor_Normal"
+    ]
+  },
+  "Kitcloth1": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Kitcloth1/Kitcloth1/Materials/cloth.cloth",
+      "/Game/Station/Kitcloth1/Kitcloth1/Materials/steel.steel",
+      "/Game/Station/Kitcloth1/Kitcloth1/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Kitcloth1/Kitcloth1/StaticMeshes/Kitcloth1.Kitcloth1"
+    ],
+    "Texture2D": [
+      "/Game/Station/Kitcloth1/Kitcloth1/Textures/floor_Normal.floor_Normal"
+    ]
+  },
+  "KitCoil": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/KitCoil/KitCoil/Materials/paint.paint",
+      "/Game/Station/KitCoil/KitCoil/Materials/resin.resin",
+      "/Game/Station/KitCoil/KitCoil/Materials/steel.steel"
+    ],
+    "StaticMesh": [
+      "/Game/Station/KitCoil/KitCoil/StaticMeshes/KitCoil.KitCoil"
+    ]
+  },
+  "KitGrapple": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/KitGrapple/KitGrapple/Materials/iron.iron",
+      "/Game/Station/KitGrapple/KitGrapple/Materials/paint.paint",
+      "/Game/Station/KitGrapple/KitGrapple/Materials/steel.steel"
+    ],
+    "StaticMesh": [
+      "/Game/Station/KitGrapple/KitGrapple/StaticMeshes/KitGrapple.KitGrapple"
+    ]
+  },
+  "KitGrip": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/KitGrip/KitGrip/Materials/enamel.enamel",
+      "/Game/Station/KitGrip/KitGrip/Materials/paint.paint",
+      "/Game/Station/KitGrip/KitGrip/Materials/pane.pane",
+      "/Game/Station/KitGrip/KitGrip/Materials/resin.resin",
+      "/Game/Station/KitGrip/KitGrip/Materials/rubber.rubber",
+      "/Game/Station/KitGrip/KitGrip/Materials/steel.steel"
+    ],
+    "StaticMesh": [
+      "/Game/Station/KitGrip/KitGrip/StaticMeshes/KitGrip.KitGrip"
+    ]
+  },
+  "Kitred0": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Kitred0/Kitred0/Materials/red.red",
+      "/Game/Station/Kitred0/Kitred0/Materials/steel.steel",
+      "/Game/Station/Kitred0/Kitred0/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Kitred0/Kitred0/StaticMeshes/Kitred0.Kitred0"
+    ],
+    "Texture2D": [
+      "/Game/Station/Kitred0/Kitred0/Textures/floor_Normal.floor_Normal"
+    ]
+  },
+  "Kitred1": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/Kitred1/Kitred1/Materials/red.red",
+      "/Game/Station/Kitred1/Kitred1/Materials/steel.steel",
+      "/Game/Station/Kitred1/Kitred1/Materials/wood.wood"
+    ],
+    "StaticMesh": [
+      "/Game/Station/Kitred1/Kitred1/StaticMeshes/Kitred1.Kitred1"
+    ],
+    "Texture2D": [
+      "/Game/Station/Kitred1/Kitred1/Textures/floor_Normal.floor_Normal"
+    ]
+  },
+  "KitRelic0": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/KitRelic0/KitRelic0/Materials/enamel.enamel",
+      "/Game/Station/KitRelic0/KitRelic0/Materials/iron.iron",
+      "/Game/Station/KitRelic0/KitRelic0/Materials/rim.rim",
+      "/Game/Station/KitRelic0/KitRelic0/Materials/steel.steel"
+    ],
+    "StaticMesh": [
+      "/Game/Station/KitRelic0/KitRelic0/StaticMeshes/KitRelic0.KitRelic0"
+    ]
+  },
+  "KitRelic1": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/KitRelic1/KitRelic1/Materials/blue.blue",
+      "/Game/Station/KitRelic1/KitRelic1/Materials/iron.iron",
+      "/Game/Station/KitRelic1/KitRelic1/Materials/rim.rim",
+      "/Game/Station/KitRelic1/KitRelic1/Materials/steel.steel"
+    ],
+    "StaticMesh": [
+      "/Game/Station/KitRelic1/KitRelic1/StaticMeshes/KitRelic1.KitRelic1"
+    ]
+  },
+  "KitRelic2": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/KitRelic2/KitRelic2/Materials/iron.iron",
+      "/Game/Station/KitRelic2/KitRelic2/Materials/oxide.oxide",
+      "/Game/Station/KitRelic2/KitRelic2/Materials/rim.rim",
+      "/Game/Station/KitRelic2/KitRelic2/Materials/steel.steel"
+    ],
+    "StaticMesh": [
+      "/Game/Station/KitRelic2/KitRelic2/StaticMeshes/KitRelic2.KitRelic2"
+    ]
+  },
+  "KitStem": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/KitStem/KitStem/Materials/paint.paint",
+      "/Game/Station/KitStem/KitStem/Materials/resin.resin",
+      "/Game/Station/KitStem/KitStem/Materials/rubber.rubber",
+      "/Game/Station/KitStem/KitStem/Materials/steel.steel"
+    ],
+    "StaticMesh": [
+      "/Game/Station/KitStem/KitStem/StaticMeshes/KitStem.KitStem"
+    ]
+  },
+  "KitTorch": {
+    "MaterialInstanceConstant": [
+      "/Game/Station/KitTorch/KitTorch/Materials/light.light",
+      "/Game/Station/KitTorch/KitTorch/Materials/paint.paint",
+      "/Game/Station/KitTorch/KitTorch/Materials/resin.resin",
+      "/Game/Station/KitTorch/KitTorch/Materials/rubber.rubber"
+    ],
+    "StaticMesh": [
+      "/Game/Station/KitTorch/KitTorch/StaticMeshes/KitTorch.KitTorch"
+    ]
+  },
+  "Audio/blast": {
+    "SoundWave": [
+      "/Game/Station/Audio/blast/blast.blast"
+    ]
+  },
+  "Audio/bubble0": {
+    "SoundWave": [
+      "/Game/Station/Audio/bubble0/bubble0.bubble0"
+    ]
+  },
+  "Audio/bubble1": {
+    "SoundWave": [
+      "/Game/Station/Audio/bubble1/bubble1.bubble1"
+    ]
+  },
+  "Audio/click0": {
+    "SoundWave": [
+      "/Game/Station/Audio/click0/click0.click0"
+    ]
+  },
+  "Audio/click1": {
+    "SoundWave": [
+      "/Game/Station/Audio/click1/click1.click1"
+    ]
+  },
+  "Audio/concrete0": {
+    "SoundWave": [
+      "/Game/Station/Audio/concrete0/concrete0.concrete0"
+    ]
+  },
+  "Audio/concrete1": {
+    "SoundWave": [
+      "/Game/Station/Audio/concrete1/concrete1.concrete1"
+    ]
+  },
+  "Audio/concrete2": {
+    "SoundWave": [
+      "/Game/Station/Audio/concrete2/concrete2.concrete2"
+    ]
+  },
+  "Audio/concrete3": {
+    "SoundWave": [
+      "/Game/Station/Audio/concrete3/concrete3.concrete3"
+    ]
+  },
+  "Audio/concrete4": {
+    "SoundWave": [
+      "/Game/Station/Audio/concrete4/concrete4.concrete4"
+    ]
+  },
+  "Audio/creak0": {
+    "SoundWave": [
+      "/Game/Station/Audio/creak0/creak0.creak0"
+    ]
+  },
+  "Audio/creak1": {
+    "SoundWave": [
+      "/Game/Station/Audio/creak1/creak1.creak1"
+    ]
+  },
+  "Audio/detector": {
+    "SoundWave": [
+      "/Game/Station/Audio/detector/detector.detector"
+    ]
+  },
+  "Audio/dirt0": {
+    "SoundWave": [
+      "/Game/Station/Audio/dirt0/dirt0.dirt0"
+    ]
+  },
+  "Audio/dirt1": {
+    "SoundWave": [
+      "/Game/Station/Audio/dirt1/dirt1.dirt1"
+    ]
+  },
+  "Audio/dirt2": {
+    "SoundWave": [
+      "/Game/Station/Audio/dirt2/dirt2.dirt2"
+    ]
+  },
+  "Audio/dirt3": {
+    "SoundWave": [
+      "/Game/Station/Audio/dirt3/dirt3.dirt3"
+    ]
+  },
+  "Audio/dirt4": {
+    "SoundWave": [
+      "/Game/Station/Audio/dirt4/dirt4.dirt4"
+    ]
+  },
+  "Audio/flag0": {
+    "SoundWave": [
+      "/Game/Station/Audio/flag0/flag0.flag0"
+    ]
+  },
+  "Audio/flag1": {
+    "SoundWave": [
+      "/Game/Station/Audio/flag1/flag1.flag1"
+    ]
+  },
+  "Audio/flag2": {
+    "SoundWave": [
+      "/Game/Station/Audio/flag2/flag2.flag2"
+    ]
+  },
+  "Audio/gear0": {
+    "SoundWave": [
+      "/Game/Station/Audio/gear0/gear0.gear0"
+    ]
+  },
+  "Audio/gear1": {
+    "SoundWave": [
+      "/Game/Station/Audio/gear1/gear1.gear1"
+    ]
+  },
+  "Audio/gear2": {
+    "SoundWave": [
+      "/Game/Station/Audio/gear2/gear2.gear2"
+    ]
+  },
+  "Audio/grass0": {
+    "SoundWave": [
+      "/Game/Station/Audio/grass0/grass0.grass0"
+    ]
+  },
+  "Audio/grass1": {
+    "SoundWave": [
+      "/Game/Station/Audio/grass1/grass1.grass1"
+    ]
+  },
+  "Audio/grass2": {
+    "SoundWave": [
+      "/Game/Station/Audio/grass2/grass2.grass2"
+    ]
+  },
+  "Audio/grass3": {
+    "SoundWave": [
+      "/Game/Station/Audio/grass3/grass3.grass3"
+    ]
+  },
+  "Audio/grass4": {
+    "SoundWave": [
+      "/Game/Station/Audio/grass4/grass4.grass4"
+    ]
+  },
+  "Audio/gravel0": {
+    "SoundWave": [
+      "/Game/Station/Audio/gravel0/gravel0.gravel0"
+    ]
+  },
+  "Audio/gravel1": {
+    "SoundWave": [
+      "/Game/Station/Audio/gravel1/gravel1.gravel1"
+    ]
+  },
+  "Audio/gravel2": {
+    "SoundWave": [
+      "/Game/Station/Audio/gravel2/gravel2.gravel2"
+    ]
+  },
+  "Audio/gravel3": {
+    "SoundWave": [
+      "/Game/Station/Audio/gravel3/gravel3.gravel3"
+    ]
+  },
+  "Audio/gravel4": {
+    "SoundWave": [
+      "/Game/Station/Audio/gravel4/gravel4.gravel4"
+    ]
+  },
+  "Audio/hook_blast": {
+    "SoundWave": [
+      "/Game/Station/Audio/hook_blast/hook_blast.hook_blast"
+    ]
+  },
+  "Audio/land0": {
+    "SoundWave": [
+      "/Game/Station/Audio/land0/land0.land0"
+    ]
+  },
+  "Audio/land1": {
+    "SoundWave": [
+      "/Game/Station/Audio/land1/land1.land1"
+    ]
+  },
+  "Audio/mud0": {
+    "SoundWave": [
+      "/Game/Station/Audio/mud0/mud0.mud0"
+    ]
+  },
+  "Audio/mud1": {
+    "SoundWave": [
+      "/Game/Station/Audio/mud1/mud1.mud1"
+    ]
+  },
+  "Audio/mud2": {
+    "SoundWave": [
+      "/Game/Station/Audio/mud2/mud2.mud2"
+    ]
+  },
+  "Audio/mud3": {
+    "SoundWave": [
+      "/Game/Station/Audio/mud3/mud3.mud3"
+    ]
+  },
+  "Audio/mud4": {
+    "SoundWave": [
+      "/Game/Station/Audio/mud4/mud4.mud4"
+    ]
+  },
+  "Audio/rope0": {
+    "SoundWave": [
+      "/Game/Station/Audio/rope0/rope0.rope0"
+    ]
+  },
+  "Audio/rope1": {
+    "SoundWave": [
+      "/Game/Station/Audio/rope1/rope1.rope1"
+    ]
+  },
+  "Audio/static0": {
+    "SoundWave": [
+      "/Game/Station/Audio/static0/static0.static0"
+    ]
+  },
+  "Audio/static1": {
+    "SoundWave": [
+      "/Game/Station/Audio/static1/static1.static1"
+    ]
+  },
+  "Audio/swing0": {
+    "SoundWave": [
+      "/Game/Station/Audio/swing0/swing0.swing0"
+    ]
+  },
+  "Audio/swing1": {
+    "SoundWave": [
+      "/Game/Station/Audio/swing1/swing1.swing1"
+    ]
+  },
+  "Audio/throw0": {
+    "SoundWave": [
+      "/Game/Station/Audio/throw0/throw0.throw0"
+    ]
+  },
+  "Audio/throw1": {
+    "SoundWave": [
+      "/Game/Station/Audio/throw1/throw1.throw1"
+    ]
+  },
+  "Audio/tug0": {
+    "SoundWave": [
+      "/Game/Station/Audio/tug0/tug0.tug0"
+    ]
+  },
+  "Audio/tug1": {
+    "SoundWave": [
+      "/Game/Station/Audio/tug1/tug1.tug1"
+    ]
+  },
+  "Audio/water0": {
+    "SoundWave": [
+      "/Game/Station/Audio/water0/water0.water0"
+    ]
+  },
+  "Audio/water1": {
+    "SoundWave": [
+      "/Game/Station/Audio/water1/water1.water1"
+    ]
+  },
+  "Audio/water2": {
+    "SoundWave": [
+      "/Game/Station/Audio/water2/water2.water2"
+    ]
+  },
+  "Audio/water3": {
+    "SoundWave": [
+      "/Game/Station/Audio/water3/water3.water3"
+    ]
+  },
+  "Audio/water4": {
+    "SoundWave": [
+      "/Game/Station/Audio/water4/water4.water4"
+    ]
+  },
+  "Ground/grass_BaseColor": {
+    "Texture2D": [
+      "/Game/Station/Ground/grass_BaseColor/grass_BaseColor.grass_BaseColor"
+    ]
+  },
+  "Ground/path_BaseColor": {
+    "Texture2D": [
+      "/Game/Station/Ground/path_BaseColor/path_BaseColor.path_BaseColor"
+    ]
+  },
+  "Ground/slate_BaseColor": {
+    "Texture2D": [
+      "/Game/Station/Ground/slate_BaseColor/slate_BaseColor.slate_BaseColor"
+    ]
+  },
+  "Ground/floor_BaseColor": {
+    "Texture2D": [
+      "/Game/Station/Ground/floor_BaseColor/floor_BaseColor.floor_BaseColor"
+    ]
+  },
+  "Ground/road_Albedo": {
+    "Texture2D": [
+      "/Game/Station/Ground/road_Albedo/road_Albedo.road_Albedo"
+    ]
+  }
+}
