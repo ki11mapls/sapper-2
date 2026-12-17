@@ -1,0 +1,14 @@
+48 ПАРАЛЛЕЛЬ
+Материалы и шрифты
+
+Power Pole — Octooooo, CC BY 4.0
+https://www.fab.com/listings/6dc42f5b-ba6f-4ad4-b6a2-3bad5b248f35
+https://creativecommons.org/licenses/by/4.0/
+Модель включена в окружение с дополнительными опорами и проводами. Геометрия источника сохранена.
+
+Oswald Bold — Copyright 2016 The Oswald Project Authors.
+https://github.com/googlefonts/OswaldFont
+Статическое начертание из вариативного шрифта, ось wght 700.
+SIL Open Font License 1.1 — Fonts/Oswald-OFL.txt
+
+Roboto — Copyright Google. Apache License 2.0 — Fonts/ROBOTO_License.txt

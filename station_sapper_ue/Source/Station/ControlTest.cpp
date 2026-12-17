@@ -34,10 +34,10 @@ void AStationWalker::ControlTest()
     if(N==200) Key(EKeys::Two,false);
     if(N==205) Key(EKeys::F,true);
     if(N==207) Key(EKeys::F,false);
-    if(N==240) Key(EKeys::Four,true);
-    if(N==242) Key(EKeys::Four,false);
+    if(N==240) Key(EKeys::Three,true);
+    if(N==242) Key(EKeys::Three,false);
     if(N==250) Key(EKeys::LeftMouseButton,true);
-    if(N==280) Key(EKeys::LeftMouseButton,false);
+    if(N==252) Key(EKeys::LeftMouseButton,false);
     if(N==330) Key(EKeys::R,true);
     if(N==332) Key(EKeys::R,false);
     if(N==350) Key(EKeys::Tab,true);
@@ -47,9 +47,9 @@ void AStationWalker::ControlTest()
     if(N==400) FPlatformMisc::RequestExit(false);
     for(int I:{48,82,113,130,180,193,218,272,286,345,365,388}) if(N==I){
         auto* Instance=GetMesh()->GetAnimInstance();
-        UE_LOG(LogTemp,Display,TEXT("CONTROL frame=%d speed=%.1f yaw=%.1f aim=%.1f clip=%d position=%.3f tool=%d scan=%.2f flags=%d phase=%d body=%s palm=%s stem=%s page=%d"),
+        UE_LOG(LogTemp,Display,TEXT("CONTROL frame=%d speed=%.1f yaw=%.1f aim=%.1f clip=%d position=%.3f tool=%d scan=%.2f flags=%d body=%s palm=%s stem=%s page=%d"),
             N,GetVelocity().Size2D(),GetActorRotation().Yaw,(Pointer-Foot()).Rotation().Yaw,Clip,
-            Instance && Motion?Instance->Montage_GetPosition(Motion):0,Tool,ScanWeight,Flags.Num(),int(Phase),*GetMesh()->GetClass()->GetName(),
+            Instance && Motion?Instance->Montage_GetPosition(Motion):0,Tool,ScanWeight,Flags.Num(),*GetMesh()->GetClass()->GetName(),
             *(GetMesh()->GetSocketLocation(TEXT("mixamorig_RightHand"))-Foot()).ToString(),*(Stem->GetComponentLocation()-Foot()).ToString(),Page);
         FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("Control%d.png"),N),true,false);
     }

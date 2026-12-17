@@ -1,6 +1,10 @@
 .godot/
 *.tmp
 build/
+/YandexDisk/
+__pycache__/
+/art/production/**/runtime/**/shader_cache/
+/art/production/**/runtime/Local/Godot/editor_doc_cache-*.res
 
 # Local captures and Godot import metadata. Keep source art and references.
 /dialogue_report/*.png

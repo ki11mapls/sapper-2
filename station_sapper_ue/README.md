@@ -1,8 +1,10 @@
-# Старая насосная • Unreal Engine 5.9
+# 48 параллель • Unreal Engine 5.9
 
 ## Запуск
 
-В готовой локальной сборке откройте [Station.exe](Saved/Release/Windows/Station.exe). Сохраните всю папку Windows вместе с исполняемым файлом. Это Development для Win64. Сборка не включена в Git.
+Для запуска готовой игры распакуйте `Release/48-Parallel.zip` с Яндекс Диска и откройте `Windows/Station.exe`. Сохраните всю папку Windows вместе с исполняемым файлом. Это Development для Win64.
+
+После клонирования [восстановите карту Valley и ресурсы](../ASSETS.md) из папки `Assets` до запуска редактора. Для сборки из исходников архив готовой игры не требуется.
 
 Для работы из исходников откройте PowerShell в каталоге station_sapper_ue. Нужны UE 5.9, Visual Studio Build Tools с MSVC, Windows SDK и .NET Framework SDK. На этом компьютере они уже установлены.
 
@@ -39,5 +41,5 @@
 - `.\Station.ps1 Route` запускает два прохода в NullRHI. `.\Station.ps1 Review` создаёт снимки в Saved/Screenshots/WindowsEditor.
 - `.\Station.ps1 Package` собирает Windows Development. `.\Tools\Profile.ps1 High` запускает профилирование упакованной версии.
 - Для проверки поворота, бега, поз и ползунков запустите `.\Tools\CheckControls.ps1`. Для проверки маршрутов и производительности запустите `.\Tools\TestBuild.ps1`. Скрипт обновляет кадры и performance.csv в Reference. Для запуска из ZIP распакуйте архив целиком и откройте Windows/Station.exe.
-- Карта и ассеты уже включены в проект. `.\Station.ps1 Import` предназначен для повторного импорта в чистом дереве без готовой Valley. Перед ним нужны FFmpeg и импортированные данные Godot в корне исходного проекта. Для MultiMesh нужен графический запуск Godot.
+- `.\Station.ps1 Import` предназначен для повторного импорта в чистом дереве без готовой Valley. Перед ним нужны FFmpeg и импортированные данные Godot в корне исходного проекта. Для MultiMesh нужен графический запуск Godot.
 - Архитектура и ограничения описаны в [ARCHITECTURE.md](ARCHITECTURE.md), [MIGRATION_MAP.md](MIGRATION_MAP.md) и [KNOWN_ISSUES.md](KNOWN_ISSUES.md). Результаты приведены в [TEST_REPORT.md](TEST_REPORT.md).

@@ -5,11 +5,11 @@ from statistics import mean,quantiles
 root=Path(__file__).resolve().parents[1]
 csv.field_size_limit(16*1024*1024)
 columns=["FrameTime","GameThreadTime","RenderThreadTime","GPUTime"]
-with (root/"Reference/performance.csv").open("w",encoding="utf-8",newline="") as out:
+with (root/"Saved/Parallel48/performance.csv").open("w",encoding="utf-8",newline="") as out:
     table=csv.writer(out)
     table.writerow(["Preset","Frame"]+columns)
     for name in ("Low","Medium","High"):
-        directory=root/"Saved"/("Profile_"+name)
+        directory=root/"Saved/Parallel48"/("Profile_"+name)
         with (directory/"frames.csv").open(encoding="utf-8-sig",errors="replace") as data:
             rows=list(csv.DictReader(data))[120:720]
         assert len(rows)==600

@@ -12,7 +12,60 @@ assets=read("assets.json")
 story=read("station.json")
 config=read("free.json")
 assert config==json.loads((src/"free.json").read_text(encoding="utf8"))
-assert story==json.loads((src/"dialogue/station.json").read_text(encoding="utf8"))
+# Keep parity for the original branches, except the four revised lines leading into the hall.
+baseline=json.loads((src/"dialogue/station.json").read_text(encoding="utf8"))
+for key,originals in {
+    "operator":{"Да хрен его знает. Вчера всё закрыл, сегодня прихожу — дверь открыта.", "И давно дверь открыта?"},
+    "report":{"Дозор, я на месте. С оператором поговорил. Кто-то открывал станцию. Он внутрь не заходил.",
+              "Принял. Жди дальнейших указаний."}
+}.items():
+    for i,line in enumerate(baseline["dialogues"][key]["lines"]):
+        if line.get("text") in originals:
+            text=story["dialogues"][key]["lines"][i]["text"]
+            assert text and text!=line["text"]
+            line["text"]=text
+hall=story["dialogues"]["hall_report"]
+assert hall["event"]=="hall_reported" and hall["lines"]
+baseline["dialogues"]["hall_report"]=hall
+assert story==baseline
+finale=read("finale_assets.json")
+for key,path in finale.items():
+    assert (content/(path.removeprefix("/Game/").split(".")[0]+".uasset")).is_file(),key
+assert set("Leaf Surround InnerPull LooseFibre Mirror Silver Padlock HallShell SewingKit SnipL SnipR Yarn Marker Rushes Handset HallSigns Impressions Puff Flake Snip Inhale Resonance After".split()) == set(finale)
+views=read("inspections.json")["views"]
+ids={v["id"] for v in views}
+assert len(ids)==len(views) and {"Door","Lock","Mirror","Open","Kit","Hands","Face"}<=ids
+points=[s["id"] for v in views for s in v.get("spots",[])]
+assert len(points)==len(set(points))
+for view in views:
+    assert len(view["eye"])==len(view["aim"])==3 and 0<view["fov"]<150 and view["seconds"]>0
+    assert set(view.get("required",[])) <= set(points)
+    if view.get("interior"):
+        assert view["reach"]>0 and view["required"] and len(view["center"])==3
+print("Verified",len(finale),"finale assets and",len(views),"inspection views")
+slice_assets=read("slice_assets.json")
+import wave
+from array import array
+assert {"GateL","GateR","Patch","Token","ChipA","ChipB","ChipC","ShiftLog","Glove","Brickworks",
+        "WoodWest","WoodEast","WoodFar","TankBase","RainLine","Pallet","WireSpans"}<=slice_assets.keys()
+assert {"FX_Carrier","FX_Hinge","FX_Soil","FX_Grain","FX_Match","FX_Leaf"}|{"FX_Note"+str(i) for i in range(8)}<=slice_assets.keys()
+for name,path in slice_assets.items():
+    assert path.startswith("/Game/Environment/ValleyArt/")
+    assert (content/(path.removeprefix("/Game/").split(".")[0]+".uasset")).is_file(),name
+    src48=root/"Art/Parallel48"
+    if name.startswith("FX_"):
+        with wave.open(str(src48/"Sound"/(name+".wav"))) as clip:
+            assert (clip.getnchannels(),clip.getsampwidth(),clip.getframerate())==(1,2,48000)
+            samples=array("h",clip.readframes(clip.getnframes()))
+            assert 0<max(map(abs,samples))<32767,name
+    else:
+        with (src48/"Props"/(name+".glb")).open("rb") as model:
+            assert model.read(4)==b"glTF",name
+for pack in ["Finishes/M_ClearView","Finishes/M_Weathered","Finishes/M_Breeze","Ground/MI_ValleyNovember","Ground/T_RoadChannels","Ground/M_November"]:
+    assert (content/"Environment/ValleyArt"/(pack+".uasset")).is_file(),pack
+assert all((content/"Environment/ValleyArt/Foliage"/("FT_P48_"+k+".uasset")).is_file()
+           for k in ("Alder","Birch","Brush","Weeds","Grass","Litter","Snag"))
+print("Verified",len(slice_assets),"slice assets including source GLBs, sound levels, foliage and the November material")
 assert len(scene["markers"])==14 and len(scene["nodes"])==2676
 assert len(scene["boxes"])+len([s for s in scene["groups"] if s.startswith("Collision")])==248
 assert len(scene["props"])==7 and len(scene["targets"])==36

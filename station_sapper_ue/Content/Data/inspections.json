@@ -1,0 +1,30 @@
+{
+  "views": [
+    {"id":"Kit","title":"Ремкомплект","mode":"craft","eye":[-153,0,110],"aim":[-85,0,108],"fov":49,"seconds":0.92},
+    {"id":"Door","title":"Вход в насосную","mode":"scene","eye":[-332,3,118],"aim":[0,0,115],"fov":75,"seconds":1.28,
+     "required":["Lock","Handle","Frame"],
+     "spots":[
+        {"id":"Lock","pos":[-13,37,103],"r":11,"label":"Навесной замок","line":"Дужка сломана."},
+        {"id":"Handle","pos":[-12,13,116],"r":19,"label":"Ручка и полотно","line":"Ручка затёртая, а краску недавно содрали."},
+        {"id":"Frame","pos":[-7,-85,134],"r":19,"label":"Дверная коробка","line":"Коробка помята. Ржавчина старая."}]},
+    {"id":"Lock","title":"Навесной замок","mode":"object","eye":[-100,34,106],"aim":[-47,34,104],"fov":34,"seconds":1.05,"zoom":[28,66],"angles":[360,68],
+     "required":["Stamp"],"spots":[{"id":"Stamp","label":"Клеймо","line":"Клеймо ещё читается."}]},
+    {"id":"Mirror","title":"Зеркальце","mode":"tool","eye":[-55,-22,17],"aim":[-23,-16,11],"fov":57,"seconds":1.58,"angles":[23,22],
+     "required":["Find"],"spots":[{"id":"Find","label":"Нить","line":"Ага, растяжка..."}]},
+    {"id":"Hands","title":"Связь с Дозором","mode":"script","eye":[-73,71,156],"aim":[-69,-2,131],"fov":57,"seconds":1.14},
+    {"id":"Face","title":"Связь с Дозором","mode":"script","eye":[-12,-86,177],"aim":[-88,-10,147],"fov":54,"seconds":1.2},
+    {"id":"Open","title":"Машинный зал","mode":"opening","eye":[-305,128,172],"aim":[22,-16,119],"fov":67,"seconds":1.15},
+    {"id":"Pump","title":"Первый насос","mode":"scene","interior":true,"center":[226,65,0],"reach":155,
+     "eye":[84,165,146],"aim":[299,65,102],"fov":61,"seconds":1.05,
+     "required":["Motor"],"spots":[{"id":"Motor","pos":[240,65,101],"r":48,"label":"Двигатель","line":"Вал стоит. По корпусу давно не шла вибрация."}]},
+    {"id":"Tracks","title":"Следы на плитке","mode":"scene","interior":true,"center":[142,226,0],"reach":126,
+     "eye":[29,132,126],"aim":[102,186,0],"fov":61,"seconds":0.92,
+     "required":["Print"],"spots":[{"id":"Print","pos":[110,195,1],"r":44,"label":"След подошвы","line":"Глина ещё влажная. Следы ведут ко второму насосу."}]},
+    {"id":"Desk","title":"Рабочее место","mode":"scene","interior":true,"center":[151,-418,0],"reach":156,
+     "eye":[188,-387,163],"aim":[109,-432,87],"fov":62,"seconds":0.95,
+     "required":["Log"],"spots":[{"id":"Log","pos":[109,-435,90],"r":28,"label":"Сменный журнал","line":"Последняя запись в шесть утра. Подписи сменщика нет."}]},
+    {"id":"Panel","title":"Щитовая","mode":"scene","interior":true,"center":[622,-416,0],"reach":154,
+     "eye":[480,-387,153],"aim":[648,-417,158],"fov":68,"seconds":0.95,
+     "required":["Meters"],"spots":[{"id":"Meters","pos":[644,-417,193],"r":43,"label":"Приборы","line":"На всех трёх щитах одинаковые показания."}]}
+  ]
+}

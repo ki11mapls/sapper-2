@@ -103,9 +103,14 @@ void Decor(UWorld* W,const Object& Scene){
     for(auto& Pair:Scene->GetObjectField(TEXT("instances"))->Values){
         FString Key=FString(Pair.Key);
         int N=FCString::Atoi(*Key.Mid(5));
+        if(N>=0 && N<4) continue; // Retired tall shale, including the vertical spires.
         auto* Mesh=LoadObject<UStaticMesh>(nullptr,*Path(Key));
         TArray<FTransform> Instances;
-        for(auto& V:Pair.Value->AsArray()) Instances.Add(FTransform(FRotator(0,90,0))*Transform(V));
+        for(auto& V:Pair.Value->AsArray()){
+            const FTransform T=FTransform(FRotator(0,90,0))*Transform(V);
+            if(N==4 && T.GetScale3D().GetAbsMax()>1.5) continue;
+            Instances.Add(T);
+        }
         if(N==14 || N==15 || N==18){
             int J=0;
             for(auto& T:Instances){
@@ -123,7 +128,7 @@ void Decor(UWorld* W,const Object& Scene){
                 if(FString(KV.Key).StartsWith(TEXT("Environment/Vegetation/Fir")))
                     Instances.Add(FTransform(FRotator(0,90,0))*Transform(KV.Value->AsArray()[1]));
         }
-        const TCHAR* Kind=N==16?TEXT("Fir"):N==17?TEXT("Meadow"):N==4?TEXT("Pebble"):N<4?TEXT("Rock"):N==5?TEXT("Stump"):TEXT("Scrub");
+        const TCHAR* Kind=N==16?TEXT("Fir"):N==17?TEXT("Meadow"):N==4?TEXT("Pebble"):N==5?TEXT("Stump"):TEXT("Scrub");
         auto Make=[&](FString Id,float Density,float Size){
             return Asset<UFoliageType_InstancedStaticMesh>(TEXT("Foliage/FT_")+Id,[&](auto* Type){
                 Type->SetStaticMesh(Mesh);
@@ -242,6 +247,46 @@ bool AStationMode::BuildValley(){
     Land->MarkPackageDirty();
     return true;
 }
+int32 AStationMode::RetireValleyRocks(bool bApply){
+    UWorld* World=GEditor->GetEditorWorldContext().World();
+    if(!World || World->GetOutermost()->GetName()!=TEXT("/Game/Station/Valley") || GEditor->PlayWorld) return -1;
+    auto* IFA=AInstancedFoliageActor::GetInstancedFoliageActorForLevel(World->PersistentLevel,false);
+    if(!IFA) return -1;
+    TArray<UFoliageType*> Types;
+    int32 Count=0;
+    for(auto& KV:IFA->GetFoliageInfos()){
+        UFoliageType* Type=KV.Key;
+        if(!Type) continue;
+        for(int I=0;I<4;I++){
+            if(Type->GetPathName()!=FString::Printf(TEXT("/Game/Environment/Foliage/FT_Rock_%d.FT_Rock_%d"),I,I)) continue;
+            Types.Add(Type);
+            Count+=KV.Value.Get().Instances.Num();
+        }
+    }
+    UE_LOG(LogTemp,Display,TEXT("P48 shale types=%d instances=%d apply=%d"),Types.Num(),Count,int(bApply));
+    if(bApply && Types.Num()){
+        if(Types.Num()!=4 || Count!=679) return -1;
+        IFA->Modify();
+        IFA->RemoveFoliageType(Types.GetData(),Types.Num());
+        IFA->MarkPackageDirty();
+    }
+    // The old pebble type also contains greatly stretched instances, up to 13x on Z.
+    for(auto& KV:IFA->GetFoliageInfos()){
+        if(!KV.Key || KV.Key->GetPathName()!=TEXT("/Game/Environment/Foliage/FT_Pebble_4.FT_Pebble_4"))continue;
+        auto& Info=KV.Value.Get();
+        TArray<int32> Elongated;
+        for(int32 I=0;I<Info.Instances.Num();I++)
+            if(Info.Instances[I].DrawScale3D.GetAbsMax()>1.5f)Elongated.Add(I);
+        UE_LOG(LogTemp,Display,TEXT("P48 elongated=%d of %d"),Elongated.Num(),Info.Instances.Num());
+        if(bApply && Elongated.Num()){
+            IFA->Modify();
+            IFA->FindInfo(KV.Key)->RemoveInstances(Elongated,true);
+            IFA->MarkPackageDirty();
+        }
+    }
+    return Count;
+}
+
 bool AStationMode::CheckValley(bool bExercise){
     auto* W=GEditor->GetEditorWorldContext().World();
     for(TActorIterator<ALandscape> It(W);It;++It){

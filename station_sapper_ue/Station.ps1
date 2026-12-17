@@ -2,6 +2,7 @@ param(
     [ValidateSet('Build','Play','Editor','Review','Route','Package','Import')]
     [string]$Task='Play',
     [string]$Engine="$HOME\Epic Games\UE_5.9\Engine",
+    [string]$Archive="$PSScriptRoot\Saved\Release48",
     [string]$Godot="$HOME\Downloads\Godot_v4.7.1-stable_win64.exe\Godot_v4.7.1-stable_win64_console.exe"
 )
 $ErrorActionPreference='Stop'
@@ -52,7 +53,7 @@ switch($Task){
         }
     }
     'Package' {
-        & "$Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun "-project=$project" -nop4 -platform=Win64 -clientconfig=Development -build -cook -stage -pak -archive "-archivedirectory=$PSScriptRoot\Saved\Release" -unattended "-ubtargs=-NoHotReloadFromIDE -MaxParallelActions=2" "-additionalcookeroptions=-corelimit=4"
+        & "$Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun "-project=$project" -nop4 -platform=Win64 -clientconfig=Development -build -cook -stage -pak -archive "-archivedirectory=$Archive" -unattended "-ubtargs=-NoHotReloadFromIDE -MaxParallelActions=2" "-additionalcookeroptions=-corelimit=4"
         Assert-StationExit
     }
 }

@@ -12,3 +12,28 @@ __pycache__/
 Build/Windows/FileOpenOrder/
 
 /Content/ValleyChecks/
+
+# Local editor bridge
+/.mcp.json
+
+# Stored separately. See ../assets-manifest.json and ../tools/project_assets.py.
+/Art/
+/Reference/Finale/
+/References/
+/Graminea01.png
+/from Leha/
+/Content/BlackAlder/
+/Content/NorwayMaple/
+/Content/FreeWastelandProps_Meshingun/
+/Content/FreeIndustrialPipesSample/
+/Content/IBuilding_49/
+/Content/MSPresets/
+/Content/Fab/
+/Content/NeonGrid/
+/Content/PoleTowe_single/
+/Content/Environment/ValleyArt/
+/Content/Station/Cast/
+/Content/Station/Field48/
+/Content/Station/Finale/
+/Content/Station/UI48/
+/Content/Station/Valley.umap

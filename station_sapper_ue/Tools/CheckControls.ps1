@@ -1,4 +1,4 @@
-param([string]$Build='Saved\Release\Windows',[string]$Output='Reference')
+param([string]$Build='Saved\Release48\Windows',[string]$Output='Saved\Parallel48\Controls')
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 $dir=Join-Path $root $Build

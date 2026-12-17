@@ -1,5 +1,6 @@
 #include "StationMode.h"
 #include "Camera/CameraComponent.h"
+#include "Materials/MaterialInterface.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SpotLightComponent.h"
 #include "Components/HierarchicalInstancedStaticMeshComponent.h"
@@ -10,6 +11,7 @@
 #include "Animation/AnimMontage.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/LocalPlayer.h"
+#include "ContentStreaming.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/GameUserSettings.h"
 #include "EnhancedInputComponent.h"
@@ -20,6 +22,11 @@
 #include "EngineUtils.h"
 #include "UnrealClient.h"
 #include "InputKeyEventArgs.h"
+#include "Components/ExponentialHeightFogComponent.h"
+#if WITH_EDITOR
+#include "AssetCompilingManager.h"
+#include "ShaderCompiler.h"
+#endif
 
 using namespace StationData;
 AStationMode::AStationMode(){ DefaultPawnClass=AStationWalker::StaticClass(); }
@@ -57,8 +64,10 @@ void AStationWalker::SetupPlayerInputComponent(UInputComponent* Input)
     PC->SetShowMouseCursor(true);
     PC->SetInputMode(FInputModeGameAndUI().SetHideCursorDuringCapture(false));
     Mapping=NewObject<UInputMappingContext>(this);
+    Directions.Reset();
     auto Bind=[&](FKey Key,FVector Direction){
         UInputAction* Action=NewObject<UInputAction>(Mapping);
+        Directions.Add(Action);
         Mapping->MapKey(Action,Key);
         CastChecked<UEnhancedInputComponent>(Input)->BindAction(Action,ETriggerEvent::Triggered,this,&AStationWalker::Move,Direction);
     };
@@ -68,7 +77,7 @@ void AStationWalker::SetupPlayerInputComponent(UInputComponent* Input)
 }
 void AStationWalker::Move(const FInputActionValue&,FVector Direction)
 {
-    if(Active() && Phase==EThrow::Ready) AddMovementInput(Direction);
+    if(Active()) AddMovementInput(Direction);
 }
 void AStationWalker::BeginPlay()
 {
@@ -84,73 +93,62 @@ void AStationWalker::BeginPlay()
     GConfig->GetFloat(TEXT("StationCamera"),TEXT("Zoom"),Zoom,GGameUserSettingsIni);
     Config=Read(TEXT("free.json"));
     Story.Script=Read(TEXT("station.json"));
-    Story.Start(TEXT("van"));
+    // The title camera owns the level until the player starts or resumes.
     // Interchange preserves the authored glTF forward axis (-Y in mesh space).
     GetMesh()->SetRelativeRotation(FRotator(0,90,0));
-    GetMesh()->SetSkeletalMeshAsset(LoadObject<USkeletalMesh>(nullptr,*Path(TEXT("Sapper"),TEXT("SkeletalMesh"))));
-    if(auto* Graph=LoadClass<UAnimInstance>(nullptr,TEXT("/Game/Station/ABP_Sapper.ABP_Sapper_C"))){
-        GetMesh()->SetAnimInstanceClass(Graph);
-        UseGraph=true;
-    }
-    for(int I=0;I<3;I++) Clips.Add(LoadObject<UAnimSequence>(nullptr,*Path(TEXT("Sapper"),TEXT("AnimSequence"),I)));
-    UE_LOG(LogTemp,Display,TEXT("Sapper bounds %s"),*GetMesh()->Bounds.BoxExtent.ToString());
+    InitCast();
     Populate();
     FFileHelper::LoadFileToArray(Surfaces,*(FPaths::ProjectContentDir()/TEXT("Data/steps.bin")));
-    for(const TCHAR* Part:{TEXT("BenchLegs"),TEXT("BenchCoat"),TEXT("BenchHead"),TEXT("BenchSleeve"),TEXT("BenchArm")})
-        Bench.Add(Piece(Part));
+    PlaceCast();
     DirectOperator(0);
     if(!NativeValley) for(auto* Item:{&Bike,&Boards}){
         *Item=Piece(Item==&Bike?TEXT("Roadster"):TEXT("Boards"));
         (*Item)->SetWorldRotation(FRotator(0,90,0));
     }
     for(auto V:Scene->GetArrayField(TEXT("goals"))) Goals.Add(Anchor(FName(*FString::Printf(TEXT("Goal_%02d"),Goals.Num())),Vector(V)));
-    int TargetIndex=0;
-    for(auto V:Scene->GetArrayField(TEXT("targets"))){
-        FVector Point=Anchor(FName(*FString::Printf(TEXT("Site_%02d"),TargetIndex++)),Vector(V->AsArray()[0]));
-        if(V->AsArray()[1]->AsNumber()>0) Targets.Add(Point);
-        SurveyPoints.Add(Point);
-    }
-    for(auto V:Scene->GetArrayField(TEXT("props"))){
-        auto* Prop=Piece(FString::Printf(TEXT("KitRelic%d"),Relics.Num()<3?0:Relics.Num()<6?1:2));
-        Prop->SetWorldLocation(Anchor(FName(*FString::Printf(TEXT("Object_%02d"),Relics.Num())),Vector(V)));
-        Prop->SetWorldScale3D(FVector(.7));
-        Relics.Add(Prop);
-    }
-    Hook=Piece(TEXT("KitGrapple"));
-    Cable=Piece(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
-    Probe=Piece(TEXT("KitCoil"));
-    Stem=Piece(TEXT("KitStem"));
-    Grip=Piece(TEXT("KitGrip"));
-    Crossbar=Piece(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
-    Support=Piece(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
-    for(auto* Handle:{Crossbar.Get(),Support.Get()}){
-        Handle->SetMaterial(0,Grip->GetMaterial(0));
-        Handle->SetVisibility(false);
-    }
+    Probe=Piece(TEXT("/Game/Station/Field48/Works/Coil48/Coil48/StaticMeshes/Coil48.Coil48"));
+    Stem=Piece(TEXT("/Game/Station/Field48/Works/Shaft48/Shaft48/StaticMeshes/Shaft48.Shaft48"));
+    Grip=Piece(TEXT("/Game/Station/Field48/Works/Scanner48/Scanner48/StaticMeshes/Scanner48.Scanner48"));
     GetCharacterMovement()->bOrientRotationToMovement=false;
     GetCharacterMovement()->MaxWalkSpeed=WalkSpeed;
     GetMesh()->VisibilityBasedAnimTickOption=EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
     GetMesh()->AddTickPrerequisiteActor(this);
+    Ending.Setup(this);
     Spawn=GetActorLocation();
-    Checkpoint();
+    Survey.Init(this);
+    Field.Init(*this);
+    if(auto* Clarity=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Environment/ValleyArt/Finishes/M_ClearView.M_ClearView"))){
+        View->PostProcessSettings.AddBlendable(Clarity,1.f);
+    }
     CameraTick(0);
     Panel=CreateWidget<UStationPanel>(GetWorld(),UStationPanel::StaticClass());
     Panel->AddToViewport();
     Panel->SetVisibility(ESlateVisibility::HitTestInvisible);
+#if WITH_EDITOR
+    // OpenLevel may resolve the map before its landscape, static meshes and material shaders.
+    if(!GIsEditor && !FParse::Param(FCommandLine::Get(),TEXT("nullrhi"))){
+        FAssetCompilingManager::Get().FinishAllCompilation();
+        if(GShaderCompilingManager)GShaderCompilingManager->FinishAllCompilation();
+    }
+#endif
+    if(PC)Shell.Setup(this);
     Light(0);
     UE_LOG(LogTemp,Display,TEXT("STATION_READY %s"),*Spawn.ToString());
 }
 void AStationWalker::CameraTick(float Dt)
 {
     FVector P=Foot();
-    bool Indoor=P.Y>14685 && P.Y<15915 && P.X>10240 && P.X<11210;
+    bool Indoor=P.Y>14685 && P.Y<15915 && P.X>10402 && P.X<11210;
     if(Indoor!=Inside){
         Inside=Indoor;
-        for(TActorIterator<AActor> I(GetWorld());I;++I) if(I->ActorHasTag(TEXT("Cutaway"))) I->SetActorHiddenInGame(Inside);
+        Ending.SyncDoor();
+        for(TActorIterator<AActor> I(GetWorld());I;++I) if(I->ActorHasTag(TEXT("Cutaway"))) I->SetActorHiddenInGame(true);
     }
     float Frame=(Indoor?900.f:1500.f)-(Story.Mode==TEXT("talk")?180:0);
     float Alpha=Dt<=0?1:1-FMath::Exp(-FollowRate*Dt);
     FVector Focus=GetActorLocation(), Forward=FRotator(-43,-21,0).Vector();
+    // See past the overhead supply line from the entrance and the first pump.
+    if(Indoor) Forward=(P.X>10800 && P.Y<15078?FRotator(-72,-8,0):FRotator(-61,-14,0)).Vector();
     float Range=Perspective?Distance*Frame/1500:5000;
     for(auto Post:LinePosts) if(Post->IsHidden()!=(Story.Id==TEXT("van"))) Post->SetActorHiddenInGame(Story.Id==TEXT("van"));
     if(Poles) Poles->SetVisibility(Story.Id!=TEXT("van"));
@@ -164,13 +162,14 @@ void AStationWalker::CameraTick(float Dt)
             Focus=FVector(12600,14100,2900); Forward=FVector(1100,-500,-900);
             Frame=1200*Zoom; Range=Perspective?684:2400;
         }
-    }else if(Story.Done()){
+    }else if(Story.Done() && !Ending.Began){
         Focus=FVector(10500,15300,3200); Forward=Focus-FVector(9300,14500,3500);
         Frame=1000*Zoom; Range=2400;
     }
     View->SetWorldRotation(FMath::Lerp(View->GetComponentRotation(),Forward.Rotation(),Alpha));
     FVector Target=Focus-Forward.GetSafeNormal()*Range;
     CameraPos=FMath::Lerp(CameraPos,Target,Alpha);
+    if(Indoor && Story.Id!=TEXT("operator"))CameraPos=Focus-View->GetForwardVector()*Range;
     View->SetWorldLocation(CameraPos);
     View->SetAutoCalculateOrthoPlanes(false);
     View->SetUpdateOrthoPlanes(false);
@@ -179,73 +178,63 @@ void AStationWalker::CameraTick(float Dt)
     View->SetProjectionMode(Perspective?ECameraProjectionMode::Perspective:ECameraProjectionMode::Orthographic);
     View->SetOrthoWidth(FMath::Lerp(View->OrthoWidth,Frame/Zoom,Alpha));
     View->SetFieldOfView(90);
+    Ending.Camera(Dt);
+    Survey.Camera(Dt);
+    UpdateMist(false);
 }
 void AStationWalker::InputTick(float Dt)
 {
     auto Key=[this](FKey K){return PC->WasInputKeyJustPressed(K);};
-    if(Key(EKeys::V)) Light(Look+1);
+    if(Key(EKeys::Escape)){
+        if(Map){Map=false;return;}
+        Shell.ScreenTo(E48Page::Pause);return;
+    }
+#if !UE_BUILD_SHIPPING
     if(Key(EKeys::F10)) Debug=!Debug;
     if(Debug){
         if(Key(EKeys::F1)) Immune=!Immune;
         if(Key(EKeys::F2)) Shapes=!Shapes;
         if(Key(EKeys::F3)) Retry();
-        if(Key(EKeys::F4)) UGameplayStatics::OpenLevel(this,TEXT("Valley"));
+        if(Key(EKeys::F4)) Shell.StartTravel(TEXT("new"));
+        if(Key(EKeys::F5)){Survey.Trigger(true);return;}
+        if(Key(EKeys::F6)) Ending.Jump(TEXT("DoorInspection"));
     }
-    if(Key(EKeys::F6)||Key(EKeys::F7)||Key(EKeys::F8)){
-        auto* G=UGameUserSettings::GetGameUserSettings();
-        G->SetOverallScalabilityLevel(Key(EKeys::F6)?0:Key(EKeys::F7)?1:2);
-        G->ApplyNonResolutionSettings();
-    }
-    if(Story.Done()){ if(Key(EKeys::Enter)) UGameplayStatics::OpenLevel(this,TEXT("Valley")); return; }
-    if(Failed){ Delay-=Dt; if(Delay<=0 && (Key(EKeys::R)||Key(EKeys::Enter))) Retry(); return; }
-    if(Settings){
-        if(Key(EKeys::K)||Key(EKeys::Enter)){
-            Settings=false;
-            GConfig->SetBool(TEXT("StationCamera"),TEXT("Perspective"),Perspective,GGameUserSettingsIni);
-            GConfig->SetFloat(TEXT("StationCamera"),TEXT("Distance"),Distance,GGameUserSettingsIni);
-            GConfig->SetFloat(TEXT("StationCamera"),TEXT("Zoom"),Zoom,GGameUserSettingsIni);
-            GConfig->Flush(false,GGameUserSettingsIni);
-        }
-        if(Key(EKeys::Escape)){
-            Settings=false; Perspective=false; Distance=500; Zoom=1.5;
-            GConfig->GetBool(TEXT("StationCamera"),TEXT("Perspective"),Perspective,GGameUserSettingsIni);
-            GConfig->GetFloat(TEXT("StationCamera"),TEXT("Distance"),Distance,GGameUserSettingsIni);
-            GConfig->GetFloat(TEXT("StationCamera"),TEXT("Zoom"),Zoom,GGameUserSettingsIni);
-        }
-        if(Key(EKeys::One)){Perspective=false;Zoom=1.5;}
-        if(Key(EKeys::Two)){Perspective=true;Distance=500;}
-        float Wheel=PC->GetInputAnalogKeyState(EKeys::MouseWheelAxis);
-        if(Perspective) Distance=FMath::Clamp(Distance-Wheel*40,220.f,1600.f);
-        else Zoom=FMath::Clamp(Zoom+Wheel*.1f,.5f,3.f);
+#endif
+    if(Story.Done()||Failed||Ending.Busy()||Survey.Busy())return;
+    if(Key(EKeys::K)){Shell.ScreenTo(E48Page::Pause);Shell.Perform(TEXT("options"));return;}
+    if(Story.Puzzle){
+        if(Key(Shell.Binding(E48Action::Radio)))Story.Radio=!Story.Radio;
+        if(!Story.Radio && (Key(EKeys::Enter)||Key(EKeys::SpaceBar)||Key(EKeys::LeftMouseButton)))Story.Radio=true;
+        RadioInput(Dt);
         return;
     }
-    if(Key(EKeys::R) && !Paused && !Map && Story.Mode!=TEXT("talk")){
-        Story.Radio=!Story.Radio;
-        if(Story.Radio && Story.Id==TEXT("call") && Story.Index==0) Story.Advance();
+    if(Story.FullDialogue()){
+        Panel->Feed.Dialogue.Input(*this);
+        return;
     }
+    // Consume the closing gesture until the panel has faded back to gameplay.
+    if(Panel->Feed.Dialogue.Fade>0)return;
+    if(Key(Shell.Binding(E48Action::Radio)) && !Map)Story.Radio=!Story.Radio;
     bool InRadio=Story.Radio;
     RadioInput(Dt);
     if(InRadio){ OpenLast=Story.Radio; return; }
-    if(Story.Mode==TEXT("hud") && Story.Line && Story.Line->HasField(TEXT("choices"))){
-        int Option=Key(EKeys::U)?0:Key(EKeys::I)?1:Key(EKeys::O)?2:-1;
-        if(Option>=0){ Story.Advance(Option); return; }
+    int Choice=Key(EKeys::Two)?1:Key(EKeys::Three)?2:-1;
+    if(Key(Shell.Binding(E48Action::Map))||Key(EKeys::Tab)){
+        Map=!Map;Survey.UsedMap=true;Shell.Running=false;
     }
-    int Choice=Key(EKeys::One)?0:Key(EKeys::Two)?1:Key(EKeys::Three)?2:Key(EKeys::Four)?3:-1;
-    if(Story.Locked()){
-        if(Story.Mode!=TEXT("radio") && (Key(EKeys::SpaceBar)||Key(EKeys::Enter)||Choice>=0||Key(EKeys::LeftMouseButton))){
-            Story.Advance(Choice); Sound(TEXT("click0"),Foot());
-        }
-        return;
+    if(!Active())return;
+    if(Key(EKeys::H))ShowSignal=!ShowSignal;
+    float Z=PC->GetInputAnalogKeyState(EKeys::MouseWheelAxis);
+    if(!FMath::IsNearlyZero(Z)){
+        if(Perspective)Distance=FMath::Clamp(Distance-Z*55,320.f,1200.f);
+        else Zoom=FMath::Clamp(Zoom+Z*.13f,.85f,2.4f);
     }
-    if(Key(EKeys::Escape)){if(Map) Map=false; else Paused=!Paused;}
-    if(Key(EKeys::K)) Settings=true;
-    if(!Paused && (Key(EKeys::M)||Key(EKeys::Tab))) Map=!Map;
-    if(!Active()){ Phase=EThrow::Ready; return; }
-    if(Key(EKeys::H)) ShowSignal=!ShowSignal;
-    if(Key(EKeys::L)) Torch->ToggleVisibility();
-    if(Choice>=0){Tool=Choice+1;Phase=EThrow::Ready;}
-    if(Key(EKeys::E) && Story.Events.Contains(TEXT("yard_reached")) && FVector::Dist(Foot(),Anchor(TEXT("operator"),FVector(9593,14414,3057)))<330){
-        if(Story.Id==TEXT("hello")) Story.Advance();
+    if(Key(Shell.Binding(E48Action::Lamp))) Torch->ToggleVisibility();
+    if(Shell.Live.ToggleRun && Key(Shell.Binding(E48Action::Run)))Shell.Running=!Shell.Running;
+    if(Key(Shell.Binding(E48Action::Scanner)))Tool=1;
+    else if(Choice==1||Choice==2)Tool=Choice+1;
+    if(Key(Shell.Binding(E48Action::Interact)) && !Ending.Began && Story.Events.Contains(TEXT("yard_reached")) && FVector::Dist(Foot(),Anchor(TEXT("operator"),FVector(9593,14414,3057)))<330){
+        if(Story.Id==TEXT("hello"))Story.Advance();
         Story.Start(TEXT("operator"));
     }
 }
@@ -253,36 +242,141 @@ void AStationWalker::Tick(float Dt)
 {
     Super::Tick(Dt);
     if(!PC || !Panel) return;
+    if(!Shell.W)Shell.Setup(this);
+    if(Panel->Starting){
+        // Feed streaming from the actual first view after travel before exposing the new world.
+        const int32 Frame=Panel->Starting++;
+        if(Frame==5){
+            IStreamingManager::Get().StreamAllResources(3.f);
+        }
+#if WITH_EDITOR
+        if(Frame==13){
+            FAssetCompilingManager::Get().FinishAllCompilation();
+            if(GShaderCompilingManager)GShaderCompilingManager->FinishAllCompilation();
+        }
+        if(Frame<55)return;
+#else
+        if(Frame<10)return;
+#endif
+        Panel->Starting=0;
+        PC->FlushPressedKeys();
+    }
+#if !UE_BUILD_SHIPPING
+    // Same camera poses as the handoff captures. Only for a standalone review process.
+    if(!GIsEditor && FParse::Param(FCommandLine::Get(),TEXT("P48Audit"))){
+        if(FParse::Param(FCommandLine::Get(),TEXT("CastViews"))){
+            const int32 T=Playback.Frame++, Group=T/64, Within=T%64;
+            if(Group>=3+Clips.Num()){FPlatformMisc::RequestExit(false);return;}
+            if(T==0){
+                Panel->SetVisibility(ESlateVisibility::Collapsed);
+                View->SetProjectionMode(ECameraProjectionMode::Perspective);
+                View->SetFieldOfView(65);
+            }
+            if(Within==0){
+                const FVector Pivot=Foot()+FVector(0,0,94);
+                FVector Aim=Group==0?FVector(1690,2470,190):Group<3?Watchman->GetComponentLocation()+FVector(0,0,32):Pivot;
+                FVector Eye=Group==0?FVector(1300,3060,307):Group==1?Aim+FVector(-264,71,41):Group==2?Aim+FVector(-133,-238,4):Aim+FVector(278,159,9);
+                View->SetWorldLocationAndRotation(Eye,(Aim-Eye).Rotation());
+                if(Group>=3){
+                    GetMesh()->SetVisibility(true,true);
+                    SetActorRotation(FRotator(0,-29,0));
+                    Clip=Group-3;
+                    if(auto* Anim=GetMesh()->GetAnimInstance()){
+                        Motion=Anim->PlaySlotAnimationAsDynamicMontage(Clips[Clip],TEXT("DefaultSlot"),.14f,.15f,1.f,10000);
+                    }
+                }
+            }
+            if(Within==23 || Within==37 || Within==55){
+                FString Key=Group==0?TEXT("Van"):Group<3?FString::Printf(TEXT("Seat%d"),Group):Clips[Clip]->GetName();
+                UE_LOG(LogTemp,Display,TEXT("CAST view %s frame=%d L=%s R=%s"),*Key,Within,*(GetMesh()->GetSocketLocation(TEXT("mixamorig_LeftToeBase"))-Foot()).ToString(),*(GetMesh()->GetSocketLocation(TEXT("mixamorig_RightToeBase"))-Foot()).ToString());
+                FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("Cast_%s_%02d.png"),*Key,Within),false,false);
+            }
+            return;
+        }
+        struct FPhoto {const TCHAR* Id; FVector Eye; float Pitch,Yaw;};
+        static const FPhoto Tour[]={
+            {TEXT("overview"),{7000,10000,20500},-90,90},
+            {TEXT("entry"),{8400,13700,3210},-2,32},
+            {TEXT("yard"),{8460,15750,3550},-12,-12},
+            {TEXT("verge"),{3000,4610,582},-9,21},
+            {TEXT("track"),{4950,8180,1000},-8,83},
+            {TEXT("station"),{9300,15690,3390},-11,-19},
+            {TEXT("soil"),{5050,9190,1018},-32,37},
+            {TEXT("edge"),{5950,8560,1370},-10,62},
+            {TEXT("start"),{1110,2860,430},-14,-13},
+            {TEXT("field"),{4920,9130,1120},-10,26},
+            {TEXT("slope"),{4440,7900,2500},-19,15}
+        };
+        static const FPhoto Detail[]={
+            {TEXT("Start_Front"),{1290,3250,395},-14,-49},
+            {TEXT("Start_Road"),{2560,3890,499},-10,32},
+            {TEXT("Route_Fence"),{5050,9190,1130},-12,-26},
+            {TEXT("Route_Wall"),{4950,9720,1192},-13,-15},
+            {TEXT("Station_Gate"),{8390,13970,3550},-6,29},
+            {TEXT("Station_Hall"),{9000,15850,3570},-9,-22},
+            {TEXT("Station_Tanks"),{9290,17120,3890},-16,-29},
+            {TEXT("Station_Roof"),{9350,13860,4270},-23,41},
+            {TEXT("Start_Lane"),{2270,1950,385},-14,138},
+            {TEXT("Start_Van"),{2325,3140,315},-9,-131},
+            {TEXT("Road_Crossing"),{3850,4120,850},-11,49}
+        };
+        bool More=FParse::Param(FCommandLine::Get(),TEXT("HeroViews"));
+        int32 TickNumber=Playback.Frame++;
+        int32 Index=TickNumber/85;
+        if(Index>=(More?UE_ARRAY_COUNT(Detail):UE_ARRAY_COUNT(Tour))){FPlatformMisc::RequestExit(false);return;}
+        if(TickNumber==0){
+            Panel->SetVisibility(ESlateVisibility::Collapsed);
+#if WITH_EDITOR
+            FAssetCompilingManager::Get().FinishAllCompilation();
+#endif
+        }
+        const auto& Item=More?Detail[Index]:Tour[Index];
+        if(TickNumber%85==0){
+            View->SetWorldLocationAndRotation(Item.Eye,FRotator(Item.Pitch,Item.Yaw,0));
+            View->SetProjectionMode(ECameraProjectionMode::Perspective);
+            View->SetFieldOfView(75);
+            if(ValleyMist.IsValid())ValleyMist->SetVisibility(More || Index!=0);
+        }
+        if(TickNumber%85==80){
+            UE_LOG(LogTemp,Display,TEXT("P48 frame %s"),Item.Id);
+            FScreenshotRequest::RequestScreenshot(FString(Item.Id)+TEXT(".png"),false,false);
+        }
+        return;
+    }
+    if(!Playback.Test.IsEmpty())Playback.Run(this,Dt);
+#endif
+    Shell.Update(Dt);
+    if(Shell.Consumes())return;
+    if(Story.Done() && !Shell.PlayTest){
+        HUDTick();
+        if(Panel->Feed.Dialogue.Fade>0)Panel->Feed.Update(*this,Dt);
+        return;
+    }
+    if(Failed){Recover(Dt);return;}
     InputTick(Dt);
+    if(Shell.Consumes())return;
+    Ending.Update(Dt);
+    if(Shell.Consumes())return;
     CameraTick(Dt);
+    // Reveal only the player's own obscured silhouette during traversal.
+    GetMesh()->SetRenderCustomDepth(!Ending.Busy() && !Survey.Busy() && !Story.Locked() && !Story.Done());
     if(Active()) ReadCursor();
     else Scan=false;
     if(!Paused && !Settings && !Map && !Failed){
         EquipmentTick(Dt);
         MissionTick(Dt);
     }
+    if(Story.FullDialogue() && Panel->Feed.Dialogue.Fade<=0){
+        ConsumeMovementInputVector();
+        GetCharacterMovement()->StopMovementImmediately();
+    }
     float Speed=GetVelocity().Size2D();
-    const bool Shift=PC->IsInputKeyDown(EKeys::LeftShift)||PC->IsInputKeyDown(EKeys::RightShift);
-    Sprinting=Active() && Shift && Phase==EThrow::Ready && !Scan;
+    const bool Shift=Shell.Live.ToggleRun?Shell.Running:(PC->IsInputKeyDown(Shell.Binding(E48Action::Run))||PC->IsInputKeyDown(EKeys::RightShift));
+    Sprinting=Active() && Shift && !Scan;
     RunTime=Sprinting && Speed>1?RunTime+Dt:0;
     GetCharacterMovement()->MaxWalkSpeed=Sprinting?FMath::Lerp(314.6f,SprintSpeed,FMath::SmoothStep(.45f,.9f,RunTime)):WalkSpeed;
-    int Next=Speed<12?0:Speed<250?2:1;
-    float Rate=FMath::Clamp(Next==0?1.f:Next==2?Speed/140:Speed*.7f/263.4f,.08f,1.8f);
     UpdatePose(Dt,Speed);
-    auto* Anim=GetMesh()->GetAnimInstance();
-    if(Next!=Clip || (UseGraph && Anim && Motion && !Anim->Montage_IsActive(Motion))){
-        float Cycle=0;
-        if(Clip>0 && Next>0 && Anim && Motion)
-            Cycle=FMath::Fmod(Anim->Montage_GetPosition(Motion)/Clips[Clip]->GetPlayLength(),1.f);
-        if(UseGraph && Anim){
-            Motion=Anim->PlaySlotAnimationAsDynamicMontage(Clips[Next],TEXT("DefaultSlot"),Clip<0?0.f:.16f,.16f,Rate,10000,-1.f,Cycle*Clips[Next]->GetPlayLength());
-            if(!Motion) UseGraph=false;
-        }
-        if(!UseGraph) GetMesh()->PlayAnimation(Clips[Next],true);
-        Clip=Next;
-    }
-    if(UseGraph && Anim && Motion) Anim->Montage_SetPlayRate(Motion,Rate);
-    else GetMesh()->SetPlayRate(Rate);
+    StepAnimation(Dt,Speed);
     if(Story.Id==TEXT("van")) SetActorRotation(FRotator(0,-135,0));
     if(Story.Id==TEXT("operator")){
         auto Offset=Anchor(TEXT("operator"),FVector(9593,14414,3057))-Foot();
@@ -291,7 +385,9 @@ void AStationWalker::Tick(float Dt)
     DirectOperator(Dt);
     Mix(Dt,Speed);
     HUDTick();
+    if(!Failed)Shell.Departure(Dt,Speed);
 #if !UE_BUILD_SHIPPING
+    if(Ending.Auto && Playback.Test.IsEmpty()) Ending.Test(Dt);
     if(FParse::Param(FCommandLine::Get(),TEXT("StationControls"))) ControlTest();
     if(FParse::Param(FCommandLine::Get(),TEXT("StationRoute"))) RouteTest();
     if(FParse::Param(FCommandLine::Get(),TEXT("StationReview")))

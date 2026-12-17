@@ -4,7 +4,7 @@ public class Station : ModuleRules
     public Station(ReadOnlyTargetRules target) : base(target)
     {
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
-        PublicDependencyModuleNames.AddRange(new[] { "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "Json", "PhysicsCore", "UMG", "Slate", "SlateCore" });
+        PublicDependencyModuleNames.AddRange(new[] { "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "Json", "PhysicsCore", "UMG", "Slate", "SlateCore", "AudioMixer", "AudioExtensions", "DeveloperSettings" });
         // The optional brush regression test uses UE 5.9 editor implementation headers.
         bool brushes = target.bBuildEditor && System.IO.File.Exists(System.IO.Path.Combine(ModuleDirectory, "../../Saved/TestBrushes.flag"));
         PrivateDefinitions.Add("STATION_BRUSH_TEST=" + (brushes ? "1" : "0"));

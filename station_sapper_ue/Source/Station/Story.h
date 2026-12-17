@@ -16,6 +16,11 @@ struct FStationStory
     void Enter(int N);
     void Advance(int Choice=-1);
     void Update(float Delta,FVector Foot,int Stage,bool AtYard,bool EastOpen);
-    bool Locked() const { return Radio || Mode==TEXT("talk") || Id==TEXT("report") || Done(); }
-    bool Done() const { return Events.Contains(TEXT("station_incident_reported")) && Events.Contains(TEXT("door_learned")) && Events.Contains(TEXT("yard_reached")); }
+    bool HasChoices() const { return Line && Line->HasField(TEXT("choices")); }
+    bool FullDialogue() const {
+        return Line && (Mode==TEXT("talk") || Mode==TEXT("radio") || Id==TEXT("call") ||
+            Id==TEXT("report") || Id==TEXT("hall_report") || HasChoices());
+    }
+    bool Locked() const { return Radio || FullDialogue() || Done(); }
+    bool Done() const { return Events.Contains(TEXT("chapter_closed")) || Events.Contains(TEXT("hall_reported")); }
 };

@@ -1,4 +1,5 @@
 #include "StationMode.h"
+#include "Camera/CameraComponent.h"
 #include "Components/HierarchicalInstancedStaticMeshComponent.h"
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -28,7 +29,8 @@ void AStationWalker::Populate()
     auto* World=GetWorld();
     for(TActorIterator<AActor> It(World);It;++It){
         if(It->ActorHasTag(TEXT("NativeValley"))) NativeValley=true;
-        if(It->ActorHasTag(TEXT("Pole"))) LinePosts.Add(*It);
+        if(It->ActorHasTag(TEXT("Pole"))||It->ActorHasTag(TEXT("P48_Grid"))) LinePosts.Add(*It);
+        if(*It!=this)Field.Index(*It);
         if(It->ActorHasTag(TEXT("StationPoint")) && It->Tags.Num()>1) Anchors.Add(It->Tags[0],It->GetActorLocation());
     }
     UE_LOG(LogTemp,Display,TEXT("VALLEY native=%d posts=%d anchors=%d"),NativeValley,LinePosts.Num(),Anchors.Num());
@@ -49,6 +51,7 @@ void AStationWalker::Populate()
     Root->RegisterComponent();
     if(!NativeValley) for(auto& Pair:Scene->GetObjectField(TEXT("instances"))->Values)
     {
+        if(Pair.Key==TEXT("Batch0") || Pair.Key==TEXT("Batch1") || Pair.Key==TEXT("Batch2") || Pair.Key==TEXT("Batch3"))continue;
         auto* Model=LoadObject<UStaticMesh>(nullptr,*Path(FString(Pair.Key)));
         if(!Model) continue;
         auto* Group=NewObject<UHierarchicalInstancedStaticMeshComponent>(Base);
@@ -60,8 +63,11 @@ void AStationWalker::Populate()
         Group->SetCullDistances(6500,9000);
         Group->RegisterComponent();
         TArray<FTransform> Transforms;
-        for(auto& V:Pair.Value->AsArray())
-            Transforms.Add(FTransform(FRotator(0,90,0))*ConvertTransform(V));
+        for(auto& V:Pair.Value->AsArray()){
+            auto T=FTransform(FRotator(0,90,0))*ConvertTransform(V);
+            if(Pair.Key==TEXT("Batch4") && T.GetScale3D().GetAbsMax()>1.5)continue;
+            Transforms.Add(T);
+        }
         Group->AddInstances(Transforms,false,true,false);
     }
     if(!NativeValley) for(auto& V:Scene->GetArrayField(TEXT("boxes")))
@@ -85,26 +91,14 @@ void AStationWalker::Populate()
         Shape->SetCollisionProfileName(TEXT("BlockAll"));
         Shape->RegisterComponent();
     }
-    for(auto& Pair:Scene->GetObjectField(TEXT("actors"))->Values)
-    {
-        if(Pair.Key==TEXT("hero") || Pair.Key==TEXT("operator")) continue;
-        auto* NPC=NewObject<USkeletalMeshComponent>(Base);
-        NPC->SetupAttachment(Root);
-        NPC->SetSkeletalMeshAsset(GetMesh()->GetSkeletalMeshAsset());
-        NPC->SetRelativeLocation(Anchor(FName(*FString(Pair.Key)),Vector(Pair.Value)));
-        NPC->SetRelativeRotation(FRotator(0,Pair.Key==TEXT("krest")?180:0,0));
-        NPC->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-        NPC->RegisterComponent();
-        NPC->PlayAnimation(Clips[0],true);
-    }
 }
 void AStationWalker::Light(int Index)
 {
     Look=Index%3;
-    const float Sun[]={3.2f,2.95f,2.7f}, Sky[]={2.4f,2.6f,1.9f}, Fog[]={.044f,.15f,.065f}, Pitch[]={-42,-24,-14};
+    const float Sun[]={2.65f,2.95f,2.7f}, Sky[]={2.65f,2.6f,1.9f}, Fog[]={.225f,.15f,.065f}, Pitch[]={-18,-24,-14};
     for(TActorIterator<ADirectionalLight> I(GetWorld());I;++I){
         if(I->ActorHasTag(TEXT("Fill"))){
-            I->GetLightComponent()->SetIntensity(Look==2?1.85f:2.4f);
+            I->GetLightComponent()->SetIntensity(Look==2?1.85f:1.55f);
             continue;
         }
         I->SetActorRotation(FRotator(Pitch[Look],125,0));
@@ -112,9 +106,36 @@ void AStationWalker::Light(int Index)
         I->GetLightComponent()->SetIntensity(Sun[Look]);
         I->GetLightComponent()->SetShadowBias(.14f);
         I->GetLightComponent()->SetShadowSlopeBias(.24f);
-        I->GetLightComponent()->SetLightColor(Look==2?FLinearColor(1,.71f,.46f):FLinearColor(.91f,.96f,1));
+        I->GetLightComponent()->SetLightColor(Look==2?FLinearColor(1,.71f,.46f):FLinearColor(1,.90f,.77f));
     }
     for(TActorIterator<ASkyLight> I(GetWorld());I;++I) I->GetLightComponent()->SetIntensity(Sky[Look]);
-    for(TActorIterator<AExponentialHeightFog> I(GetWorld());I;++I) I->GetComponent()->SetFogDensity(Fog[Look]);
+    for(TActorIterator<AExponentialHeightFog> I(GetWorld());I;++I){
+        auto* Mist=I->GetComponent();
+        ValleyMist=Mist;
+        Mist->SetFogDensity(Fog[Look]);
+        Mist->SetFogHeightFalloff(.034f);
+        Mist->SetFogInscatteringColor(FLinearColor(.25f,.31f,.345f));
+        Mist->SetStartDistance(430);
+        Mist->SetVolumetricFog(true);
+        Mist->SetVolumetricFogDistance(10500);
+        Mist->SetVolumetricFogStartDistance(380);
+        Mist->SetVolumetricFogNearFadeInDistance(420);
+        Mist->SetVolumetricFogExtinctionScale(1.35f);
+        Mist->SetVolumetricFogScatteringDistribution(.18f);
+    }
+}
+
+void AStationWalker::UpdateMist(bool Vista)
+{
+    auto* Mist=ValleyMist.Get();
+    if(!Mist || Look!=0)return;
+    const bool Indoors=Inside && !Vista;
+    // The ortho rig backs away by 50 metres. Leave that empty space out of the optical path.
+    float DistanceToSubject=Vista?0.f:float(FVector::Dist(View->GetComponentLocation(),GetActorLocation()));
+    const float Near=FMath::Max(420.f,DistanceToSubject-1440.f);
+    Mist->SetStartDistance(Near);
+    Mist->SetVolumetricFogStartDistance(Near);
+    Mist->SetFogDensity(Indoors?.001f:Vista?.225f:.17f);
+    Mist->SetVolumetricFogExtinctionScale(Indoors?.01f:Vista?1.35f:.89f);
 }
 

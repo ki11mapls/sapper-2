@@ -29,9 +29,13 @@ def spawn(cls, name, pos=(0,0,0), yaw=0, pitch=0):
     return a
 
 for key in scene["groups"]:
-    if key.startswith(("Batch","Kit","Sapper")):
+    if key.startswith(("Batch","Kit","Sapper")) or key=="CollisionOutcrops":
         continue
-    mesh = assets.load_asset(files[key]["StaticMesh"][0])
+    model=files[key]["StaticMesh"][0]
+    decor={"Background0":"WoodWest","Background1":"WoodEast","Background2":"WoodFar","Terraces":"TankBase","Ruins":"Brickworks"}
+    if key in decor:
+        model=json.loads((data/"slice_assets.json").read_text())[decor[key]]
+    mesh = assets.load_asset(model)
     actor = spawn(u.StaticMeshActor,key,yaw=90)
     comp = actor.static_mesh_component
     comp.set_static_mesh(mesh)
